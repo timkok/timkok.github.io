@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法 · 中国数据地图</title>
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">中国数据地图</a><nav><a href="index.html">首页</a><a href="topic/three-province-population.html">专题</a><a href="indicators/index.html">指标</a><a href="provinces/index.html">省份</a><a href="explorer.html">探索器</a><a href="sources.html">原表索引</a><a href="methods.html" aria-current=page>方法</a><a href="downloads.html">下载</a></nav></header>
+<main>
+<h1>方法与局限</h1>
+<h2>数据版本</h2><p>当前版本 <strong>2026-12-10a</strong>。官方发布截止：2026-11-26 00:00（北京时间）；检索日期 2026-12-10。每个版本的数据文件放在 <code>data/2026-12-10a/</code>，记录页放在 <code>r/2026-12-10a/</code>，以后发布新版本不覆盖旧版本。</p>
+<h2>取数原则</h2><ul>
+<li>只用政府官方来源：国家统计局《中国统计年鉴》、教育部教育统计数据、省统计局统计公报、北京市卫生健康委员会统计公报。</li>
+<li>每个值记录：地区代码、统计年份、指标全称、原始值和单位、展示值和单位、版次、来源网址和原表行列、核实状态、检索日期。</li>
+<li>缺失留空，不填 0；0 就是 0。派生值写明公式和输入值。同一单元格有多个版次时都保留（例如广东 2015 年人口的早期值与修订值）。</li>
+<li>统计公报数为初步数，标为“已核对原表（初步数）”。</li></ul>
+<h2>口径说明</h2><ul><li><strong>年末常住人口</strong>（万人）：常住人口口径（不是户籍人口）。国家统计局分地区数据不含现役军人，全国合计含现役军人，所以31省相加不等于全国。</li><li><strong>人口出生率</strong>（‰）：年出生人数与年平均人口之比，千分数。年鉴分地区值来自年度人口变动抽样调查推算。</li><li><strong>常住人口城镇化率</strong>（%）：年末城镇常住人口占年末常住人口比重（国家统计局表名“年末城镇人口比重”）。</li><li><strong>65岁及以上人口占比</strong>（%）：65岁及以上人口占常住人口比重。2024年分地区值由年鉴表2-11抽样调查样本人数计算（派生），不是年鉴直接印出的比重。</li><li><strong>地区生产总值（现价）</strong>（亿元）：按当年价格计算的地区生产总值（初步核算或最终核实数，以版次为准）。</li><li><strong>人均地区生产总值（现价）</strong>（元）：按当年价格计算，按年平均常住人口计算的人均值。</li><li><strong>居民人均可支配收入</strong>（元）：全体居民人均可支配收入（城乡一体化住户调查口径）。</li><li><strong>社会消费品零售总额</strong>（亿元）：全口径社会消费品零售总额（不是限额以上单位，也不是网上零售额）。</li><li><strong>普通、职业本专科在校生数</strong>（人）：普通本科、职业本科、专科在校生合计；不含研究生、成人本专科、网络本专科。</li><li><strong>普通、职业高等学校数</strong>（所）：普通、职业高校合计（普通本科学校＋本科层次职业学校＋高职（专科）学校）；不含成人高等学校。教育部分地区数按学校所在地统计，含中央部门所属高校。</li><li><strong>每千人口执业（助理）医师数</strong>（人）：执业医师和执业助理医师合计，每千常住人口。若官方未直接公布比值，本站用官方医师总数÷官方年末常住人口派生，并标为派生值。</li><li><strong>每千人口医疗卫生机构床位数</strong>（张）：全部医疗卫生机构床位（不是仅医院），优先实有床位，每千常住人口。若官方未直接公布比值，则派生并标注。</li></ul>
+<h2>覆盖报告（分母 12 × 31 × 11 = 4,092）</h2>
+<div class="scroll"><table class="data"><thead><tr><th>指标</th><th>有值单元格（/341）</th><th>已核对原表</th><th>派生</th><th>可发布</th><th>2025年省份覆盖</th><th>31省齐全的最新年份</th></tr></thead><tbody><tr><td><a href="indicators/pop.html">年末常住人口</a></td><td class="num">313</td><td class="num">313</td><td class="num">0</td><td class="num">313</td><td class="num">3/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/birth.html">人口出生率</a></td><td class="num">34</td><td class="num">34</td><td class="num">0</td><td class="num">34</td><td class="num">3/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/urban.html">常住人口城镇化率</a></td><td class="num">313</td><td class="num">313</td><td class="num">0</td><td class="num">313</td><td class="num">3/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/age65.html">65岁及以上人口占比</a></td><td class="num">33</td><td class="num">1</td><td class="num">32</td><td class="num">33</td><td class="num">2/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/gdp.html">地区生产总值（现价）</a></td><td class="num">34</td><td class="num">34</td><td class="num">0</td><td class="num">34</td><td class="num">3/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/gdppc.html">人均地区生产总值（现价）</a></td><td class="num">34</td><td class="num">34</td><td class="num">0</td><td class="num">34</td><td class="num">3/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/income.html">居民人均可支配收入</a></td><td class="num">219</td><td class="num">219</td><td class="num">0</td><td class="num">219</td><td class="num">2/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/retail.html">社会消费品零售总额</a></td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">2/31</td><td class="num">无</td></tr><tr><td><a href="indicators/students.html">普通、职业本专科在校生数</a></td><td class="num">31</td><td class="num">31</td><td class="num">0</td><td class="num">31</td><td class="num">0/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/hei.html">普通、职业高等学校数</a></td><td class="num">33</td><td class="num">33</td><td class="num">0</td><td class="num">33</td><td class="num">2/31</td><td class="num">2024</td></tr><tr><td><a href="indicators/doctors.html">每千人口执业（助理）医师数</a></td><td class="num">4</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">3/31</td><td class="num">无</td></tr><tr><td><a href="indicators/beds.html">每千人口医疗卫生机构床位数</a></td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">2/31</td><td class="num">无</td></tr></tbody></table></div>
+<p>合计有值 1053 / 4,092 个单元格（25.7%）。覆盖较全的是年末常住人口、城镇化率（2015—2024 年 31 省齐全）和居民人均可支配收入（2018—2024 年）；其余指标本版只取得 2024 年全国分省表或少数省份的 2025 年公报值。社会消费品零售总额和两项卫生指标本版只有少数省份，因为国家统计局 2025 年版年鉴没有分省社零和每千人口医师、床位表，需要逐省查卫健委和统计局公报，本版未完成。<a href="data/2026-12-10a/coverage.csv">覆盖报告 CSV</a></p>
+<h2>为什么原文件没有哈希</h2><p>构建环境的网络代理拦截政府网站，原文件（年鉴 JPG、公报 PDF）无法下载进构建环境。数值是在浏览器里打开原表后人工转录的，并对放大截图逐格核对；部分表做了合计校验（例如在校生 31 省之和等于全国、高校数 31 省之和等于总计）。截图与转录文件的 SHA-256 见 <a href="data/2026-12-10a/sources.csv">来源台账</a>，原文件可按台账网址重新抓取。</p>
+<h2>已知局限</h2><ul>
+<li>江苏、浙江统计局网站拒绝了构建用的云浏览器（403 / 超时），这两份公报是在用户本机 Chrome 中读取的；浙江公报未另存截图，以转录原句为证据。</li>
+<li>65 岁及以上人口占比（2024 年）由抽样样本人数派生，不是年鉴印出的比重。</li>
+<li>国家统计局年鉴页面没有标注上线日期，“截止日前可得”标为推定、未核实。</li></ul>
+<p><a href="acceptance.html">公开站现场验收记录</a> · <a href="downloads.html">下载与源代码</a></p>
+</main>
+<footer>数据版本 <strong>2026-12-10a</strong> · 官方发布截止 2026-11-26 00:00（北京时间） · 检索日期 2026-12-10 · 所有数值来自政府官方原表，可从每个数值点回原表。<a href="methods.html">方法与局限</a></footer>
+
+</body>
+</html>
