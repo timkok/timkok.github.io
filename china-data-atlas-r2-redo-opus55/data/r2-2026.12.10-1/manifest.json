@@ -1,7 +1,7 @@
 {
  "data_version": "r2-2026.12.10-1",
  "run_id": "CDA-R2R-20261210-2115Z",
- "built_at_utc": "2026-12-10T23:00:02Z",
+ "built_at_utc": "2026-12-10T23:36:02Z",
  "cutoff": "2026-11-26T00:00:00+08:00",
  "baseline_window": [
   2015,
@@ -452,8 +452,8 @@
    "sha256": "4e82722f8b70bd14f5e10d50f66fb7d190369f4a54e0c52e8d0cd587695f5ad6"
   },
   "fixed_sample_60_results.json": {
-   "bytes": 35810,
-   "sha256": "e74813c1eff9aef6acd54ba19fca7e4a6cd69f8550be88bb1b0d8d710dcf556b"
+   "bytes": 35813,
+   "sha256": "2f772e517f30549d3aea97400f7c0c0c87204999c2524724f533d0029fe6c109"
   },
   "national_vs_province_sum.json": {
    "bytes": 14076,
