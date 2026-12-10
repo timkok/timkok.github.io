@@ -10,7 +10,33 @@
 <body>
 <header class="top"><a class="brand" href="index.html">中国数据地图</a><nav><a href="index.html">首页</a><a href="topic/three-province-population.html">专题</a><a href="indicators/index.html">指标</a><a href="provinces/index.html">省份</a><a href="explorer.html">探索器</a><a href="sources.html">原表索引</a><a href="methods.html">方法</a><a href="downloads.html">下载</a></nav></header>
 <main>
-<h1>公开站现场验收</h1><p>验收尚未运行。</p>
+<h1>公开站现场验收记录</h1>
+<p>运行时间：2026-12-10 16:45—16:55（美国东部时间，即 2026-12-11 05:45—05:55 北京时间）。被测站点：<a href="index.html">https://timkok.github.io/china-data-map-20261210/</a>，数据版本 2026-12-10a。所有结论都来自对公开网址的真实请求；唯一的“模拟”步骤单独标出且<strong>未运行</strong>。</p>
+<h2>测试环境</h2>
+<ul>
+<li><strong>环境甲（远程浏览器）</strong>：云端 Chromium 浏览器，新开窗口，未登录任何网站，时区 UTC。视口 1280×800；窄屏测试用 500×800（该浏览器允许的最小宽度，<strong>不是 390 像素，也不是真机</strong>）。JavaScript 开启（此浏览器不能关闭 JS）。</li>
+<li><strong>环境乙（用户电脑上的 Chrome）</strong>：通过 Claude in Chrome 扩展打开的新标签页，桌面窗口。用于下载 CSV、计算哈希、逐行核对和探索器测试。JavaScript 开启。</li>
+</ul>
+<h2>结果总表</h2>
+<div class="scroll"><table class="data"><thead><tr><th>步骤</th><th>状态</th><th>动作与观察</th><th>证据</th></tr></thead><tbody>
+<tr><td>1 教育部原表正常访问</td><td>已运行，通过</td><td>环境甲 1280×800：首页 → 原表索引 → 点“教育部原表”。真实打开 hudong.moe.gov.cn 原页，“广东 Guangdong”行读到 165、4、69、4、92、14、0：普通、职业高校合计 165 所，成人高等学校 14 所另列。</td><td><a href="acceptance/screens/t1_sources_index_1280.png">原表索引</a> · <a href="acceptance/screens/t1_moe_live_header_1280.png">原页表头</a> · <a href="acceptance/screens/t1_moe_live_guangdong_row.png">广东行</a></td></tr>
+<tr><td>2a 模拟教育部地址返回 HTTP 403</td><td><strong>未运行</strong></td><td>两个测试浏览器都没有“只拦截单个网址并返回 403”的能力（不能改请求、不能装代理扩展）。因此没有观察到 403，也不声称看到过。替代做法：直接从原表索引打开“条目二”静态摘录，验证原页打不开时读者仍有可用路径。</td><td>—</td></tr>
+<tr><td>2b 原表索引 → 本站摘录（窄屏）</td><td>已运行，部分通过</td><td>环境甲 500×800：从原表索引点“广东高校原表摘录”。表格上方显示“左右滑动查看完整分类”。聚焦表格后按右方向键横向滚动，看到“成人高等学校 Adult HEIs”“合计”“14”和第二个“#中央部门”0。发现页面级横向溢出（原页长网址不换行），已在本版加换行样式修复（不影响数据）。390 像素与真机<strong>未运行</strong>。</td><td><a href="acceptance/screens/t2_excerpt_500_hint.png">提示可见</a> · <a href="acceptance/screens/t2_excerpt_500_scrolled_adult14.png">滚动后见成人高校 14</a> · <a href="acceptance/screens/t2_excerpt_500_scrolled_end.png">滚动到最右</a></td></tr>
+<tr><td>2c 摘录页 1280 宽</td><td>已运行，通过</td><td>环境甲 1280×800：两层表头、广东整行 7 个数全部可见，滑动提示隐藏。</td><td><a href="acceptance/screens/t2_excerpt_1280_full.png">截图</a></td></tr>
+<tr><td>3 两份 CSV 下载与逐行核对</td><td>已运行，通过</td><td>环境乙：在 downloads.html 上按页面链接抓取两份 CSV（无缓存、不带 Cookie）。<br>33 行文件 three-province-population-2015-2025.csv：HTTP 200，12,839 字节，UTF-8 带 BOM、CRLF，不是 HTML；SHA-256 ada703f77c28d4a2f46dc2548c23ab271ceef4ad31c7bc46bf0f129ac9827142；33 行，唯一键（地区代码+年份+指标）33 个；地区 江苏/浙江/广东，年份 2015—2025，指标 仅年末常住人口；必填字段缺失 0。<br>18 行文件 three-province-filter-sample-2019-2021.csv：HTTP 200，6,781 字节，SHA-256 ed80267009b72cd51d4d21837816ddb633a83e6eeb84feb5cfadb6c863a00fff；18 行，唯一键 18 个；年份 2019—2021，指标 年末常住人口、居民人均可支配收入。<br>逐行打开 51 个记录页（33+18）：全部 HTTP 200，指标、地区、年份、数值与单位、数据版次、官方来源网址 6 项全部一致，51/51。</td><td><a href="acceptance/csv_row_verification.csv">逐行核对结果 CSV</a></td></tr>
+<tr><td>4 用下载的 CSV 复算</td><td>已运行，通过</td><td>环境乙，用 33 行 CSV 的值按全精度计算：广东 11678→12859，+1181 万人，增长率 10.113033053605069%；江苏 8315→8518，+203，2.4413710162357183%；浙江 5985→6701，+716，11.963241436925648%。与专题页表格（1181/10.11%、203/2.44%、716/11.96%）一致。广东 2015 旧版次记录页读到 10849 万人（中国统计年鉴2016），与专题的修订说明一致。</td><td><a href="topic/three-province-population.html">专题</a></td></tr>
+<tr><td>5a 无 JS 阅读：指标、省份、方法</td><td>等效检查已运行；真正关闭 JS 的浏览器<strong>未运行</strong></td><td>两个浏览器都不能关闭 JS。等效做法：抓取页面 HTML 后用 DOMParser 解析（不执行脚本），并统计脚本标签。指标索引、省份索引、方法、人口指标页、广东省份页的 &lt;script&gt; 数量都是 0，所以关闭 JS 时内容相同。各取一项：指标索引首行“年末常住人口 / 万人 / 313/341 / 2025 年省份 3/31 / 31 省齐全最新 2024”；省份矩阵 31 个链接，其中“广东 12780 万人”（2024 年末）；方法页覆盖表首行“年末常住人口 有值 313，已核对 313，派生 0”。</td><td>—</td></tr>
+<tr><td>5b 分享链接在新会话中恢复</td><td>已运行，通过</td><td>在环境乙生成筛选链接（指标 年末常住人口+居民人均可支配收入，地区 江苏、浙江、广东，2019—2021，表格视图，数据版本 2026-12-10a），在另一台浏览器（环境甲，未登录）打开，复选框、年份、表格视图和“有值 18 条”全部恢复。</td><td><a href="acceptance/screens/t5_share_link_restored_remote_1280.png">截图</a></td></tr>
+<tr><td>5c JS 开启：搜索、切换年份、多省对比、筛选导出</td><td>已运行，通过</td><td>环境乙：在搜索框输入“收入”，指标列表只剩“居民人均可支配收入”（匹配 1 项）；勾选后清空搜索；起止年份改为 2019—2021；切到表格视图，三省并列显示；点“导出筛选结果 CSV”。导出文件名 china-data-map_2026-12-10a_filtered.csv，6,781 字节，18 行，SHA-256 与静态 18 行 CSV 完全相同。导出内容在测试中由页面内拦截读取，没有写入用户电脑。</td><td><a href="acceptance/screens/t5_explorer_search_chrome.jpg">搜索</a> · <a href="acceptance/screens/t5_explorer_filtered_table_chrome.jpg">筛选后表格</a></td></tr>
+</tbody></table></div>
+<h2>未运行与发现的问题</h2>
+<ul>
+<li><strong>未运行</strong>：单地址 403 模拟；390 像素宽度；真机；真正关闭 JavaScript 的浏览器。</li>
+<li><strong>访问失败</strong>：本次验收没有出现。</li>
+<li><strong>数据不一致</strong>：本次验收没有出现（51/51 一致，复算一致，导出与静态文件哈希相同）。</li>
+<li>已修复：窄屏下长网址造成整页横向滚动（样式修复，数据版本不变）。</li>
+</ul>
+
 </main>
 <footer>数据版本 <strong>2026-12-10a</strong> · 官方发布截止 2026-11-26 00:00（北京时间） · 检索日期 2026-12-10 · 所有数值来自政府官方原表，可从每个数值点回原表。<a href="methods.html">方法与局限</a></footer>
 
