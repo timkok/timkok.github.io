@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002Findicators\u002F[slug]","\u002Fprovinces\u002F[code]","\u002Fstories\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
