@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffefa">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="圈出一片地图，带上小狐狸，出发找身边的宝藏。Create a bilingual scavenger hunt for your next family walk.">
+<title>TrailPop · 圈圈寻宝</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2082%2080%22%3E%3Cpath%20fill%3D%22%23f87926%22%20d%3D%22M12%2042Q4%2020%208%205q11%202%2023%2014%2011-3%2020%200Q63%206%2075%205q3%2013-6%2036l7%2010q-9%2016-34%2022Q18%2068%205%2051Z%22%20stroke%3D%22%23153e39%22%20stroke-width%3D%223.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20fill%3D%22%239e4124%22%20d%3D%22M14%2015q5%202%2012%2010l-10%207ZM67%2015q-4%202-11%2010l9%207Z%22%2F%3E%3Cpath%20fill%3D%22%23fff3ce%22%20d%3D%22M9%2051q11-8%2023%202l9%205%209-5q11-10%2022-2-9%2015-30%2020Q20%2066%209%2051%22%2F%3E%3Cg%20fill%3D%22%23153e39%22%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%2241%22%20rx%3D%223.5%22%20ry%3D%225.3%22%2F%3E%3Cellipse%20cx%3D%2255%22%20cy%3D%2241%22%20rx%3D%223.5%22%20ry%3D%225.3%22%2F%3E%3Cpath%20d%3D%22M35%2053q6-3%2012%200%200%207-6%207t-6-7%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M34%2061q7%207%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%23153e39%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2047h5m36%200h5%22%20stroke%3D%22%23ffb584%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}html{--ink:#133e36;--green:#126649;--mint:#e6f6ea;--edge:#d6e3dc;--muted:#526b62;--gold:#ffcd4c;--paper:#fffefa;--soft:#f1f6ef;--sh:0 3px 15px #153e3920,0 1px 3px #153e391a;font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;background:var(--soft);color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}body{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select,a{-webkit-tap-highlight-color:transparent}button{border:0;background:none;border-radius:13px;padding:0 13px;font-size: .9375rem;line-height:1.3;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;transition:background .13s,transform .13s}button:hover{background:#e6f2e7}button:active{transform:scale(.975)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #2584cf;outline-offset:2px}input,select{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px;min-height:43px}a{color:var(--green)}.ic{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.23;text-wrap:balance}h1{font-size:1.75rem;letter-spacing:-.04em;font-weight:850}h2{font-size:1.375rem;letter-spacing:-.025em}h3{font-size:1.05rem}.row,header,nav,.logo,.between,.label,.tool,.mrow,.pair,.step,.line,.lead{display:flex;align-items:center;gap:9px}.between,header{justify-content:space-between}.stack{display:grid;gap:12px}.fill{flex:1;min-width:0}.wide{width:100%}.center{text-align:center}.muted,small,.help{color:var(--muted)}small,.help{font-size:.875rem;line-height:1.55}.small{font-size:.8125rem}.wrap{flex-wrap:wrap}.strong{font-weight:750}.icbtn{width:44px;padding:0;flex:none}.pill{border-radius:100px}.white,.surface{background:var(--paper)}.outline{border:1px solid var(--edge);background:white}.primary,.gold{min-height:54px;font-size:1.08rem;border-radius:16px;font-weight:800}.primary,.solid{color:white;background:var(--green)}.primary:hover,.solid:hover{background:#0b513b}.gold{color:#1d392d;background:var(--gold);box-shadow:0 3px 0 #da9f1a}.gold:hover{background:#ffdc67}.tint{background:var(--mint);color:var(--green)}.plain{color:var(--muted)}.tiny{font-size:.875rem;min-height:38px;padding:0 9px}.bubble{display:inline-flex;flex:none;align-items:center;justify-content:center;border-radius:50%;width:42px;height:42px;background:#def3df;color:#18664b}.bubble.b1{background:#ffefbf;color:#925118}.bubble.b2{background:#dbf0fc;color:#145b74}.bubble.b3{background:#fce3d3;color:#a64419}.tag{display:inline-flex;align-items:center;gap:5px;background:var(--mint);color:var(--green);border-radius:10px;padding:5px 10px;font-size:.875rem;font-weight:700}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}[hidden]{display:none!important}
+header{height:70px;padding:0 clamp(16px,3vw,52px);position:relative;z-index:9;background:var(--paper);border-bottom:1px solid var(--edge)}.logo{font-weight:950;font-size:1.56rem;letter-spacing:-.055em;padding:0;gap:7px}.logo:hover{background:transparent}.logo em{color:#d95616;font-style:normal}.logo b{font-size:1.02rem;letter-spacing:0;border-left:1px solid #cbded1;padding-left:15px;margin-left:8px}.lang{font-size:.85rem;border:1.5px solid #c7d8ce;min-height:38px;border-radius:12px;padding:0 11px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,33%,475px);height:calc(100dvh - 70px);min-height:530px;max-width:2200px;margin:auto}#area,#canvas,#tiles,#marks,.mapLayer{position:absolute;inset:0;overflow:hidden}#area{isolation:isolate;position:relative;background:#e7efdc;min-width:0}#canvas{touch-action:none;user-select:none;cursor:grab;background-image:linear-gradient(#5c896515 1px,transparent 1px),linear-gradient(90deg,#5c896515 1px,transparent 1px);background-size:40px 40px;outline-offset:-3px}#canvas:active{cursor:grabbing}#canvas.drawing{cursor:crosshair}#tiles,#marks,.mapLayer{pointer-events:none}#tiles{filter:saturate(.78) contrast(.97)}#tiles img{position:absolute;top:0;left:0}.failtile{opacity:0}#marks{width:100%;height:100%}#searchbox{position:absolute;z-index:5;left:22px;top:21px;width:min(480px,calc(100% - 100px))}#search{background:white;box-shadow:var(--sh);padding:6px 6px 6px 17px;border-radius:17px;gap:6px}#query{border:0;background:none;width:100%;padding:6px 3px;min-height:40px}#query:focus{outline:none}#search:focus-within{outline:3px solid #16856e44}#results{margin-top:6px;border-radius:16px;overflow:auto;padding:7px;max-height:min(345px,58vh);background:white;box-shadow:var(--sh)}#results button{width:100%;text-align:left;justify-content:flex-start;font-weight:600;line-height:1.4;padding:10px;overflow-wrap:anywhere}#results p{padding:9px 12px;font-size:.9rem}#results small{display:block;font-weight:450}.mapBtn,.tool{position:absolute;z-index:3;background:var(--paper);box-shadow:var(--sh);border-radius:15px;padding:4px}.tool{bottom:38px;left:50%;transform:translateX(-50%);gap:3px;white-space:nowrap}.tool button{padding:0 15px}.tool .active,.choose .sel,.sel:hover,.toggle.active{background:var(--green);color:white}#zoom{right:22px;bottom:95px;display:grid}#zoom button{min-height:42px}#zoom button+button{border-top:1px solid var(--edge);border-radius:0 0 12px 12px}#gps{right:22px;top:22px;width:54px;height:54px}#focusArea{right:22px;bottom:199px;width:52px;height:52px}.attr{position:absolute;right:0;bottom:0;background:#ffffffe8;font-size:.75rem;padding:2px 7px;z-index:2;color:#33473d}.attr a{color:inherit}#scale{position:absolute;left:12px;bottom:8px;padding:0 5px;border:2px solid #335042;border-top:0;text-align:center;background:#ffffffda;font-size:.75rem;white-space:nowrap;pointer-events:none}#mapNote,#errMap{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;text-align:center;max-width:calc(100% - 32px);background:#143e36f7;color:white;font-size:.905rem;font-weight:650;box-shadow:var(--sh);padding:9px 17px;bottom:108px;width:max-content;pointer-events:none}#errMap{top:93px;bottom:auto;background:#fff4cf;color:#503d10;z-index:1}.mapLabel{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #173a3240);text-align:center}.mapLabel svg{display:block;margin:auto}.mapLabel b{display:block;font-size:.84rem;font-weight:800;white-space:nowrap;max-width:205px;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:var(--ink);color:white;padding:6px 12px;margin:0 auto 5px;width:max-content}.marker{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border:3px solid white;border-radius:100%;min-width:35px;min-height:35px;padding:0 5px;font-size:.93rem;font-weight:850;color:#143c32;background:#ffcd4c;box-shadow:var(--sh)}.marker.hit{background:#e57131;color:white;z-index:2}.mrow{flex-wrap:wrap;gap:6px}.mrow button{font-size:.875rem;min-height:36px;border-radius:12px;background:#fff;border:1px solid var(--edge);padding:5px 10px}.mrow button.sel,.mrow button:hover{border-color:#42896e;background:#e5f3e7}
+#side{background:var(--paper);position:relative;z-index:4;display:flex;flex-direction:column;box-shadow:-2px 0 20px #133e360f;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-bottom:110px}#panel{padding:24px clamp(22px,2vw,33px) 14px;flex:1}#bar{background:var(--paper);position:sticky;bottom:0;padding:13px clamp(22px,2vw,33px) max(17px,env(safe-area-inset-bottom));z-index:4;border-top:1px solid #e2eae0;box-shadow:0 -5px 18px #133e3606}#bar:empty{display:none}.lead{position:relative;min-height:82px;padding:7px 0;justify-content:space-between}.lead .heroart{width:34%;max-width:146px;flex:none}.lead h1{font-size:1.65rem}.lead p{margin-top:5px}.place{border-radius:17px;background:#eef5ee;margin-top:12px;padding:14px 16px;overflow-wrap:anywhere}.place h3{font-size:1rem}.place .mrow{margin-top:10px}.field{margin-top:21px}.label{font-weight:800;font-size:1rem;gap:7px;margin-bottom:10px}.label .ic{color:var(--green)}.choose{display:flex;gap:7px}.choose button{padding:0 4px;font-size:.94rem;font-weight:650;border-radius:12px;background:#f0f4ee;color:#345445;flex:1;min-width:0;line-height:1.2;min-height:45px}.choose button:hover{background:#d7ebda}.choose .sel:hover{background:var(--green)}.choose .sel{font-weight:800}.level button{flex-direction:column;gap:5px;min-height:64px}.fold{margin-top:22px;border-top:1px solid var(--edge)}.fold summary{list-style:none;cursor:pointer;font-weight:750;padding:16px 0;display:flex;align-items:center;gap:8px}.fold summary::-webkit-details-marker{display:none}.fold[open] summary>.ic:last-child{transform:rotate(180deg)}.fold label,.check{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:41px}.check input,.fold input[type=checkbox]{min-height:unset;width:20px;height:20px;accent-color:var(--green)}select{appearance:none;padding:9px 28px 9px 12px;background:white url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23133e36' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;background-size:13px}.footnote{font-size:.825rem;text-align:center;margin-bottom:9px;color:var(--muted)}.line{align-items:flex-start;border-top:1px solid var(--edge);padding:14px 0}.line .icbtn{min-height:38px;width:36px}.line small,.line p{display:block;margin-top:4px}.line p{font-size:.95rem}.line button:first-child{padding:0;min-height:42px}.line h3{overflow-wrap:anywhere}.notice{padding:12px 14px;border-radius:14px;background:#fff3cd;font-size:.9rem;color:#684510}.byline{margin:15px 0;color:var(--muted);font-size:.875rem;line-height:1.6}.miles{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0}.sub{font-size:.875rem;text-align:left;font-weight:650;color:var(--green);min-height:32px;padding:0 6px}.fade{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.wait{display:grid;align-content:center;justify-items:center;gap:18px;min-height:370px;text-align:center}.spin{height:42px;width:42px;border-radius:100%;border:4px solid #d7e9db;border-top-color:var(--green);animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+dialog{border:none;background:var(--paper);padding:24px;border-radius:24px;width:min(430px,calc(100vw - 26px));color:var(--ink);box-shadow:0 20px 100px #153e392c;max-height:90dvh;overflow:auto}dialog::backdrop{background:#0e332e73;backdrop-filter:blur(3px)}dialog h2{font-size:1.35rem}dialog .between{margin-bottom:15px}dialog p+*,dialog h3+*{margin-top:10px}.saved{padding:14px;background:#edf5ec;border-radius:17px;margin:12px 0}.saved .row{margin-top:8px}.saved button{flex:1}#toast{position:fixed;z-index:90;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 17px;background:#153e39;color:#fff;border-radius:15px;width:max-content;max-width:90vw;box-shadow:var(--sh);pointer-events:none}#qr svg{display:block;width:min(78vw,255px);height:auto;margin:14px auto}#copyText{font-size:1rem;width:100%;background:#f4f7f2;margin:9px 0}.zoneRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.zoneRow .sel{background:#deefe0;border-color:#51926f}
+#play{min-height:calc(100dvh - 70px);background:radial-gradient(#17664a11 1.1px,transparent 1.2px) 0 0/22px 22px,#e8f3e8;padding:clamp(16px,4vh,40px) 14px 40px}#play>section{max-width:580px;margin:auto}.playcard{background:var(--paper);border:1px solid #d6e7d6;border-radius:30px;box-shadow:0 8px 0 #cbdccb55;padding:clamp(20px,4vw,34px)}.playcard h1{font-size:clamp(1.72rem,5vw,2.3rem)}.playcard .heroart{width:205px;margin:6px auto 11px;display:block}.task{font-size:clamp(1.25rem,3.7vw,1.48rem);font-weight:660;line-height:1.55;letter-spacing:-.015em;margin:17px 0 20px;text-wrap:pretty}.stamp{display:grid;place-items:center;width:82px;height:82px;border:3px solid white;box-shadow:0 0 0 2px currentColor;transform:rotate(-8deg);margin:8px 0 19px}.stamp .ic{stroke-width:1.65}.playcard .miles{justify-content:center;margin:15px 0 18px}.playcard .tag{max-width:100%;overflow-wrap:anywhere}.playcard .help{font-size:.96rem}.playcard .gold{min-height:61px;font-size:1.2rem}.steps{display:flex;gap:6px;margin:12px 0 20px}.steps div{flex:1;background:#c9ddce;height:10px;border-radius:6px}.steps .got{background:#197258}.steps .now{background:#f4ab24}.steps .skip{background:#9aafa8}.options{display:grid;gap:10px}.options button{width:100%;justify-content:flex-start;background:#f1f6ee;border:1.5px solid #cedecc;min-height:55px;font-size:1.075rem}.options button:hover{background:#e2f2df}.options button.tried{background:#fff1c8;color:#755607;border-color:#ebc957}.prizes{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:18px auto}.prizes .bubble{width:46px;height:46px}.played{display:flex;align-items:center;gap:8px;margin:10px 0;text-align:left}.playcard .bonus{margin:12px 0 17px;background:#eaf4e8;padding:16px;border-radius:17px}.safetip{padding:12px 2px;text-align:center;font-size:.89rem;color:#4b6559}.clip{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badges{margin:0 0 15px}.badges .bubble{background:#ffdb78;color:#62440b}.nospace{padding:0}.subdued{font-size:.95rem;line-height:1.6}
+@media(max-width:940px){#layout{grid-template-columns:minmax(0,1fr) 370px}#panel{padding:18px}#bar{padding:14px 18px}.tool button{padding:0 10px}.tool{gap:0}#searchbox{left:14px;top:15px;width:calc(100% - 90px)}#gps{right:14px;top:15px}#focusArea,#zoom{right:14px}.logo b{display:none}}
+@media(max-width:760px){html{scroll-padding-top:8px}header{height:58px;padding:0 13px;gap:3px}.logo{font-size:1.32rem;gap:4px}.logo svg{width:36px;height:38px}.hideM{display:none!important}nav{gap:3px}nav button{padding:0 9px;min-width:39px}#layout{display:block;height:auto;min-height:0}#area{height:clamp(335px,47dvh,500px)}#side{overflow:visible;min-height:55vh;overscroll-behavior:auto;box-shadow:none}#panel{padding:17px 18px 9px}#bar{padding:11px 18px max(env(safe-area-inset-bottom),14px);margin-top:auto;box-shadow:0 -5px 18px #133e3609}#bar .footnote{margin-bottom:6px}.lead{min-height:54px;padding:0}.lead h1{font-size:1.43rem}.lead .heroart{width:95px}.lead .help{margin-top:2px}.place{margin-top:10px;padding:11px 13px}.mrow button{min-height:37px}#query{font-size:1rem;padding:5px 0}#search{padding:4px 5px 4px 12px;gap:5px;border-radius:14px}#search button,#gps{min-height:40px}#searchbox{left:10px;top:10px;width:calc(100% - 69px)}#gps{top:10px;right:10px;width:48px;height:48px}#zoom,#focusArea{right:10px;padding:1px;border-radius:13px}#zoom{bottom:91px}#zoom button{min-height:39px;width:39px}#focusArea{bottom:179px;width:41px;height:41px;min-height:41px}.tool{bottom:27px;border-radius:15px;padding:4px;gap:2px}.tool button{font-size:.9rem;min-height:40px;padding:0 12px;gap:5px}.tool button svg{width:18px}#scale{bottom:4px;left:5px}#mapNote{bottom:83px;max-width:78vw;font-size:.85rem;padding:8px 11px}#errMap{top:65px;font-size:.8rem;padding:6px 11px}.mapLabel b{font-size:.78rem;padding:5px 9px;max-width:185px}.mapLabel>svg{width:43px;height:52px}.field{margin-top:17px}.label{margin-bottom:8px}.choose{gap:6px}.choose button{min-height:45px}.level button{min-height:60px}.level button svg{height:19px}.review #area{height:clamp(240px,33dvh,380px)}.review #zoom{bottom:22px}.review #focusArea{bottom:110px}.review #errMap{top:10px}.review #side{min-height:67dvh}#play{min-height:calc(100dvh - 58px);padding:17px 12px max(26px,env(safe-area-inset-bottom))}.playcard{border-radius:24px;padding:21px}.playcard .heroart{width:164px}.stamp{width:70px;height:70px}.stamp .ic{width:37px}.task{margin:12px 0 17px}#results{max-height:230px;width:calc(100vw - 20px)}.lang{font-size:.825rem;min-width:36px;padding:0 9px}.fold summary{font-size:.95rem}#query::placeholder{font-size:.9rem}}
+@media(max-width:376px){.tool button{padding:0 9px}.choose{gap:4px}.choose button{font-size:.87rem}#panel,#bar{padding-left:13px;padding-right:13px}.lead .heroart{width:78px}.lead h1{font-size:1.25rem}.mrow button{font-size:.8125rem}.playcard{padding:18px}#query::placeholder{font-size:.85rem}.logo{font-size:1.18rem}.row{gap:5px}.tiny{padding:0 6px}.tool button{font-size:.825rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,#area,#bar,.plain,button,dialog,#toast,.safetip{display:none!important}#layout{display:block;height:auto}#side{overflow:visible}.line,.playcard{break-inside:avoid}}
+</style></head>
+<body>
+<header></header>
+<main id="layout">
+<section id="area">
+<div id="canvas" role="application" tabindex="0">
+<div id="tiles"></div><svg id="marks" xmlns="http://www.w3.org/2000/svg"></svg><div id="pins" class="mapLayer"></div>
+</div>
+<div id="searchbox"><form class="row" id="search" autocomplete="off"><span id="sq"></span><input id="query" type="search" maxlength="165" enterkeyhint="search" class="fill"><button class="solid" type="submit" id="go"></button></form><div id="results" hidden></div></div>
+<button id="gps" class="mapBtn"></button><button id="focusArea" class="mapBtn"></button>
+<div id="zoom" class="mapBtn"><button id="zi" class="icbtn"></button><button id="zo" class="icbtn"></button></div>
+<div class="tool" id="tool"></div>
+<div id="mapNote" hidden></div><div id="errMap" hidden></div><div id="scale"></div>
+<div class="attr">© <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a></div>
+</section>
+<section id="side"><div id="panel"></div><div id="bar"></div></section>
+</main>
+<main id="play" hidden></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请启用 JavaScript。Please enable JavaScript to play.</noscript>
+<script id="trail">(function(){
+"use strict";
+function engine(){
+ const spots=[
+  ['纽约 · 中央公园','Central Park · NYC',40.77432,-73.97094,'park','Bethesda Fountain','纽约中央公园|贝塞斯达喷泉|中央公园|central park|bethesda (?:terrace|fountain)','n'],
+  ['查尔斯顿 · 海滨公园','Waterfront Park · Charleston',32.77814,-79.92523,'coast','Pineapple Fountain','查尔斯顿|查尔斯敦|菠萝喷泉|charleston|pineapple fountain|joe riley waterfront','c'],
+  ['萨凡纳 · 福赛斯公园','Forsyth Park · Savannah',32.06924,-81.09559,'park','Forsyth Park Fountain','萨凡纳|萨凡那|萨瓦纳|福赛斯公园|savannah|forsyth park','s'],
+  ['波多黎各 · 雨林入口','El Yunque · Puerto Rico',18.3395,-65.762,'forest','El Portal de El Yunque','波多黎各.{0,6}雨林|云雀雨林|云盖雨林|el yunque|el portal de el yunque','p']
+ ];
+ const deg=Math.PI/180, clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), mod=(x,m)=>(x%m+m)%m;
+ function xy(p,z){const w=256*2**z;return [(p[1]+180)/360*w,(1-Math.asinh(Math.tan(clamp(p[0],-85.05,85.05)*deg))/Math.PI)*w/2]}
+ function ll([x,y],z){const w=256*2**z;return [clamp(Math.atan(Math.sinh(Math.PI*(1-2*y/w)))/deg,-85.05,85.05),mod(360*x/w,360)-180]}
+ function diff(x,c,w){return mod(x-c+w/2,w)-w/2}
+ function dist(a,b){return 12742000*Math.asin(Math.sqrt(Math.min(1,Math.sin((a[0]-b[0])*deg/2)**2+Math.cos(a[0]*deg)*Math.cos(b[0]*deg)*Math.sin((a[1]-b[1])*deg/2)**2)))}
+ function mpp(p,z){return Math.cos(p[0]*deg)*40075016.68/(256*2**z)}
+ function contains(s,p){
+  if(!s.poly)return dist(s.anchor,p)<=s.rad+0.01;
+  let b=false;
+  for(let i=0,j=s.poly.length-1;i<s.poly.length;j=i++){
+   const [y,x]=s.poly[i],[v,u]=s.poly[j];
+   if((y>p[0])!==(v>p[0])&&p[1]<(u-x)*(p[0]-y)/(v-y)+x)b=!b;
+  }
+  return b
+ }
+ function center(poly){
+  const s={poly},x=poly.map(p=>p[1]),y=poly.map(p=>p[0]),v=[Math.min(...y),Math.min(...x)],w=[Math.max(...y),Math.max(...x)];
+  const c=v.map((a,i)=>(a+w[i])/2); if(contains(s,c))return c;
+  let pick=null,best=Infinity;
+  for(let i=0;i<29;i++){
+   const lat=v[0]+(w[0]-v[0])*(i+.5)/29,edges=[];
+   for(let j=0;j<x.length;j++){let k=(j+1)%x.length;if((y[j]>lat)!==(y[k]>lat))edges.push(x[j]+(lat-y[j])*(x[k]-x[j])/(y[k]-y[j]))}
+   edges.sort((a,b)=>a-b);
+   for(let j=0;j+1<edges.length;j+=2){
+    const p=[lat,(edges[j]+edges[j+1])/2],sc=dist(p,c)-.42*dist([lat,edges[j]],[lat,edges[j+1]]);
+    if(sc<best&&contains(s,p)){pick=p;best=sc}
+   }
+  }
+  return pick
+ }
+ function parse(q){
+  const out={},a=q.match(/(?:ages?\s*)?(\d{1,2})\s*(?:岁)?\s*(?:到|至|[-—~–]|to|和|跟|、|and)\s*(\d{1,2})\s*(?:岁|years?|yo|yrs?)/i)||q.match(/ages?\s*(\d{1,2})\s*(?:-|–|to|and)\s*(\d{1,2})/i)||q.match(/(\d{1,2})\s*(?:岁|years? old|yo|yrs? old)/i)||q.match(/\bage(?:d|s)?\s*(\d{1,2})\b/i);
+  if(a&&+a[1]>=3&&+a[1]<=18&&(!a[2]||(+a[2]<=18&&+a[2]>=3)))out.age=[Math.min(+a[1],+(a[2]||a[1])),Math.max(+a[1],+(a[2]||a[1]))];
+  let t=q.match(/(\d{1,3})\s*(?:分(?:钟|鐘)?|min(?:ute)?s?\b)/i);
+  if(t)out.time=clamp(+t[1],10,120);
+  else if(/半小时|half (?:an )?hour|三十分钟/i.test(q))out.time=30;
+  else if(/一小时|1\s*(?:个?小时|hour)|六十分钟/i.test(q))out.time=60;
+  else if(/([一二三四五六七八九]?)十([一二三四五六七八九]?)分钟/.test(q)){
+   const match=q.match(/([一二三四五六七八九]?)十([一二三四五六七八九]?)分钟/),cn='零一二三四五六七八九';out.time=10*(cn.indexOf(match[1])||1)+cn.indexOf(match[2])
+  }
+  if(/简单|轻松|入门|easy|simple/i.test(q))out.level=0;
+  else if(/困难|烧脑|挑战|很难|较难|更难|难点|高难|hard|expert/i.test(q))out.level=2;
+  else if(/标准|中等|normal|medium/i.test(q))out.level=1;
+  out.tags=[/安静|怕吵|降噪|不要声音|不要听|怕声音|怕噪|无声|不听|不说话|quiet|noise|nonverbal|silent/i,/短句|短指令|少字|简短|一步|单步|one step|short text|dyslex/i,/原地|少走|轮椅|步行困难|推车|wheelchair|no walking|stay put|stroller/i,/休息|慢走|慢慢|breaks?|slow pace/i,/远离水|怕水|避开水|不要靠水|避水|不靠水|不近水|不要水|avoid water|no water/i].map(r=>r.test(q));
+  if(/雨林|森林|林地|树林|forest|woodland|jungle|yunque/i.test(q))out.theme='forest';
+  else if(/海边|海滨|海岸|港口|沙滩|河边|waterfront|coast|beach|harbou?r/i.test(q))out.theme='coast';
+  else if(/公园|花园|草坪|park\b|garden/i.test(q))out.theme='park';
+  else if(/老街|历史街区|市区|小镇|城市|街道|downtown|historic|old town|city|street/i.test(q))out.theme='city';
+  return out
+ }
+ const types=['park','city','forest','coast','any'];
+ function tag(p){
+  if(!p||/^(private|customers|no|permit|members)$/i.test(p.access||'')||p.indoor==='yes'||p.disused==='yes'||p.construction)return '';
+  if(p.amenity==='fountain')return 'water';
+  if(p.amenity==='clock'||p.man_made==='clock_tower')return 'clock';
+  if(p.amenity==='bench')return 'bench';
+  if(p.natural==='tree')return 'tree';
+  if(p.tourism==='information'&&/^(board|map|guidepost)$/.test(p.information))return 'sign';
+  if(p.tourism==='artwork'||['memorial','monument'].includes(p.historic))return 'art';
+  if(p.leisure==='garden'||p.leisure==='park')return 'garden';
+  if(p.amenity==='library'||p.tourism==='museum'||p.historic==='building')return 'house';
+  if(p.leisure==='playground')return 'play';
+  return ''
+ }
+ function geoList(data,s){
+  const result=[];
+  for(const f of data.elements||[]){
+   let k=tag(f.tags),p=f.center||f,pt=[p.lat,p.lon]; if(!k||!pt.every(Number.isFinite)||!contains(s,pt))continue;
+   const name=String(f.tags['name:en']||f.tags.name||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,53);
+   if((k==='garden'||k==='house')&&!name)continue;
+   result.push({k,p:pt,n:name,d:dist(s.anchor,pt)})
+  }
+  return result.sort((a,b)=>a.d-b.d)
+ }
+ function radius(t){return clamp(Math.round((t*8+30)/10)*10,80,850)}
+ function count(o){return clamp(Math.round(o.time/10)+2-(o.tags[3]&&o.time>=20?1:0)-(o.age[0]<7&&o.time>=40?1:0),3,10)}
+ function limit(o){return (o.tags[2]?0:Math.min(650,Math.floor(o.time*(o.age[0]<8?18:25)*(o.tags[3]?.62:1))))}
+ function rand(seed){let x=seed|0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
+ function shuffle(a,r){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor((i+1)*r());[b[i],b[j]]=[b[j],b[i]]}return b}
+ return {spots,clamp,mod,xy,ll,diff,dist,mpp,contains,center,parse,types,geoList,radius,count,limit,rand,shuffle}
+}
+function planner(E,raw){
+ const {rand,shuffle,count,limit,dist,contains,spots}=E;
+ const bank={};for(const line of raw.trim().split('\n')){
+   const [id,icon,...f]=line.split(';');bank[id]={icon,words:f.map(x=>x.split('|'))}
+ }
+ const pools={park:['tree','bench','garden','f1','f4','f3','f2','sign','play'],city:['house','u1','u2','u3','u4','sign','bench','art'],forest:['f1','f2','f3','f4','tree','garden'],coast:['b1','b2','b3','tree','bench','sign'],any:[]};
+ const plain=Object.keys(bank).filter(k=>/^a\d/.test(k));
+ const groups={n:['n1','n2','n3'],s:['s1','s2','s3'],c:['c1','c2','c3'],p:['p1','p2','p3']};
+ const blocked=['n1','n2','s1','s2','c1','c2','water','b2'];
+ function choose(s,o,places,seed){
+   const r=rand(seed),n=count(o),cap=limit(o),list=[],used=new Set();
+   let last=s.anchor,length=0,landmarks=0;
+   const ok=k=>bank[k]&&!used.has(k)&&!(o.tags[0]&&k==='a13')&&!(o.tags[4]&&blocked.includes(k));
+   const add=(k,place)=>{
+    if(list.length>=n||!ok(k))return false;
+    if(place){
+     const dd=dist(last,place.p);
+     if(!cap||!contains(s,place.p)||(length+dd+dist(place.p,s.anchor))*1.35>cap)return false;
+     if(o.tags[4]&&/water|river|lake|pond|beach|bridge|canal|pier|fountain|喷泉|河|湖|海|池/i.test(place.n))return false;
+     last=place.p;length+=dd;landmarks++
+    }
+    used.add(k);list.push({k,place});return true
+   };
+   let loc=spots.map((b,i)=>({id:i,n:b[5],p:b.slice(2,4),key:b[7]})).filter(x=>contains(s,x.p)&&(!o.tags[4]||x.key==='p')).sort((a,b)=>dist(s.anchor,a.p)-dist(s.anchor,b.p))[0];
+   const ext=places.filter(p=>!loc||dist(loc.p,p.p)>28).filter(p=>!o.tags[2]);
+   if(loc&&!o.tags[2]){
+    const g=groups[loc.key]; if(add(g[0],loc)&&n>=3){add(g[1],loc);if(n>=5)add(g[2],loc)}
+   }
+   const mapped=shuffle(ext.slice(0,36),r).sort((a,b)=>(a.n?0:45)+a.d-((b.n?0:45)+b.d));
+   let pool=shuffle(pools[o.theme]||[],r);
+   for(const p of mapped){
+    if(landmarks>=Math.min(n-1,6))break;
+    if(loc&&p.k==='water')continue;
+    add(p.k,p)
+   }
+   const field=[...pool.slice(0,Math.max(1,Math.ceil((n-list.length)*.6))),...shuffle(plain,r),...pool];
+   for(const k of field){if(list.length>=n)break;add(k)}
+   const split=o.tags[1]||o.age[0]<7;
+   const basic=o.level===0||(o.level===1&&o.age[0]<9);
+   const extra=(o.level===2?2:o.level===1?1:0)+(o.age[0]>=12?1:0);
+   const game={v:1,t:o.time,l:o.lang,z:seed>>>0,m:basic?0:1,e:extra,j:split?1:0,r:o.tags[3]?1:0,b:o.tags[2]?1:0,q:o.tags[0]?1:0,w:o.tags[4]?1:0,c:list.map(x=>[x.k,x.place?.n||''])};
+   return {list,game,length:Math.round((length+dist(last,s.anchor))*1.35),landmarks}
+ }
+ function alt(g,i,arr){
+  const r=rand((g.z+i*113+arr[i][0].charCodeAt(0)*17+arr[i][0].charCodeAt(1)*31)>>>0),keys=shuffle(plain,r);
+  return [keys.find(k=>!arr.some(a=>a[0]===k)&&(!g.q||k!=='a13'))||'a1','']
+ }
+ function valid(g){
+  if(!g||g.v!==1||![0,1].includes(g.l)||!Number.isInteger(g.z)||g.z<0||g.z>4294967295||!Number.isInteger(g.t)||g.t<10||g.t>120||![0,1,2,3].includes(g.e)||![g.m,g.j,g.b,g.q,g.w,g.r].every(x=>x===0||x===1)||!Array.isArray(g.c)||g.c.length<1||g.c.length>10)return false;
+  return g.c.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&Object.prototype.hasOwnProperty.call(bank,x[0])&&typeof x[1]==='string'&&x[1].length<60&&!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(x[1]))
+ }
+ const extra=[
+  ['再找一处相似的细节。','Find another similar detail.'],['换个角度，哪里看起来不一样？','Change your viewing angle. What looks different?'],['用一个手势表现它的样子。','Show its shape with one gesture.'],['找一个和它正好相反的例子。','Find an example of its opposite.'],['用两条线索证明你的猜想。','Find two clues that support your idea.'],['想象它变成两倍大，哪里会不同？','Imagine it twice as big. What would change?'],['想一个别的解释，再找证据排除它。','Try another explanation. Can you rule it out?']
+ ];
+ function info(g,i,l,arr=g.c){
+   const [k,name]=arr[i],f=bank[k],w=f.words.map(a=>a[l]),r=rand(g.z+i*3331);
+   const step=g.j||!g.m?1:2;
+   let more=g.j&&g.m?w[2]:'';
+   if(g.e&&(g.e>1||!g.m||g.j)){
+     const ex=extra[g.e===1?(i+g.z)%3:g.e===2?3+(i+g.z)%3:4+(i+g.z)%3][l];
+     more+=(more?' ':'')+ex
+   }
+   return {k,name,icon:f.icon,title:w[0],task:w[step],more,hint:w[3],quiz:w[4]?{q:w[4],choices:shuffle([0,1,2],r).map(x=>({key:x,label:w[x+5]}))}:null}
+ }
+ const encode=g=>btoa(unescape(encodeURIComponent(JSON.stringify(g)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ function decode(t){try{if(t.length>4500||!/^[\w-]+$/.test(t))return null;const g=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));return valid(g)?g:null}catch{return null}}
+ return {bank,choose,alt,valid,info,encode,decode}
+}
+function design(){
+ const glyphs={
+  search:'M19 19l-4.5-4.5 M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z',
+  pin:'M19.5 10c0 5.4-7.5 11.5-7.5 11.5S4.5 15.4 4.5 10a7.5 7.5 0 1 1 15 0ZM14.6 10a2.6 2.6 0 1 0-5.2 0 2.6 2.6 0 0 0 5.2 0',
+  locate:'M12 2v4m0 12v4M2 12h4m12 0h4m-2 0a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  draw:'M8 18a10 7 0 1 1 4 .8c-3 0-4-4 0-4 5 0 4 8-3 7',
+  hand:'M7 13V6a1.5 1.5 0 0 1 3 0v5-7.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-13 4l-3.5-6A1.7 1.7 0 0 1 5 11Z',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',x:'M6 6l12 12M18 6 6 18',ok:'M4 12l5 5L20 6',down:'M6 9l6 6 6-6',
+  map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15',
+  leaf:'M4 17C0 6 11 8 20 3c1 11-2 20-13 16M3 21 15 10',
+  wing:'M3 19C2 9 4 4 12 6q3-5 9-2-2 1-2 5c0 9-8 12-16 10Zm2-2q10 0 10-7M17 6h.1',
+  drop:'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 15q0 2 2 2',
+  sign:'M12 2v20M3 5h15l3 3-3 3H3Zm18 9H6l-3 3 3 3h15Z',
+  bench:'M5 11V5h14v6M3 14h18v3H3ZM6 17v4m12-4v4M4 9h16',
+  tree:'M12 2l6 8h-3l5 7H4l5-7H6Zm0 15v5',
+  grid:'M3 3h18v18H3ZM3 12h18M12 3v18',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  ear:'M4 10a8 8 0 1 1 15 4c-2 3-5 2-6 6-1 3-6 2-6-2M8 10a4 4 0 1 1 7 3m-7-2q4-1 3 3',
+  arch:'M3 21V11a9 9 0 1 1 18 0v10h-5V11a4 4 0 1 0-8 0v10ZM2 12h6m8 0h6M12 2v5',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+  eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  compass:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 10l8-3-3 8-7 2Z',
+  bag:'M4 20V10a8 8 0 1 1 16 0v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM7 21v-7h10v7M9 8h6',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 1-2 3m0 3h.1',
+  user:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2q0-5 8-5t8 5v2',
+  level:'M4 20v-4m7 4V10m7 10V4',adjust:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  spark:'M12 2l3.3 6.5 7.2 1.1-5.2 5.1 1.2 7.2-6.5-3.4-6.5 3.4 1.2-7.2-5.2-5.1 7.2-1.1Z',
+  play:'M7 4l13 8-13 8Z',refresh:'M20 10a8 8 0 1 0-2 8m2-14v6h-6',
+  flag:'M5 22V3q4-2 8 0t7 0v11q-4 2-7 0t-8 0',
+  share:'M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l8-5m0 12-8-5',
+  light:'M9 17C9 14 5 13 5 9a7 7 0 1 1 14 0c0 4-4 5-4 8Zm1 4h4',
+  sound:'M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q6 7 0 14',
+  medal:'M18 9A6 6 0 1 1 6 9a6 6 0 0 1 12 0ZM8 14 6 22l6-3 6 3-2-8',
+  heart:'M12 21 4 13C-3 5 7-1 12 6c5-7 15-1 8 7Z',
+  file:'M5 3h14v18H5ZM8 8h8M8 12h8M8 16h5',
+  stop:'M5 5h14v14H5Z',pen:'M3 21l1-5L17 3l4 4L8 20Zm11-15 4 4'
+ };
+ function I(k,size=21){return `<svg class="ic" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[k]||glyphs.compass}"/></svg>`}
+ const head=`<path fill="#f87926" d="M12 42Q4 20 8 5q11 2 23 14 11-3 20 0Q63 6 75 5q3 13-6 36l7 10q-9 16-34 22Q18 68 5 51Z" stroke="#153e39" stroke-width="3.8" stroke-linejoin="round"/><path fill="#9e4124" d="M14 15q5 2 12 10l-10 7ZM67 15q-4 2-11 10l9 7Z"/><path fill="#fff3ce" d="M9 51q11-8 23 2l9 5 9-5q11-10 22-2-9 15-30 20Q20 66 9 51"/><g fill="#153e39"><ellipse cx="27" cy="41" rx="3.5" ry="5.3"/><ellipse cx="55" cy="41" rx="3.5" ry="5.3"/><path d="M35 53q6-3 12 0 0 7-6 7t-6-7"/></g><path d="M34 61q7 7 14 0" fill="none" stroke="#153e39" stroke-width="2.6" stroke-linecap="round"/><path d="M18 47h5m36 0h5" stroke="#ffb584" stroke-width="4" stroke-linecap="round"/>`;
+ function fox(size=44){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 82 80">${head}</svg>`}
+ function art(done=false){return `<svg aria-hidden="true" viewBox="0 0 210 134" class="heroart">
+ <circle cx="126" cy="68" r="57" fill="${done?'#ffcf4e':'#ffdb75'}"/>
+ <path fill="#91c7a4" d="M3 114Q39 62 78 82L141 66Q176 54 208 110Z"/>
+ <path fill="#4a9b77" d="M180 21l-16 32h8l-17 31h10l-16 21h62l-15-21h9l-17-31h8ZM47 45 30 77h8l-18 28h52L56 77h8Z"/>
+ <path d="M181 70v42M47 80v28" stroke="#245b4a" stroke-width="4"/>
+ <path d="M18 106c-4-36 21-58 44-43-17 0-16 26 14 26l27 26q-60 24-85-9Z" fill="#ef7029" stroke="#163c35" stroke-width="3"/><path fill="#fff4cf" d="M26 77q17-22 35-14-16 5-7 21L39 77l-3 8Z"/>
+ <path fill="#146658" stroke="#153e39" stroke-width="3" d="M63 120q0-53 43-53t43 53Z"/>
+ <g transform="translate(51 3) rotate(-5 45 45) scale(1.29)">${head}</g>
+ ${done?'<path fill="#ffca3a" stroke="#153e39" stroke-width="3" d="m109 73 9 17 21 3-15 15 3 20-18-9-18 9 3-20-15-15 21-3z"/>':'<path fill="#fff8e0" stroke="#153e39" stroke-width="3" d="M56 82l36 8 32-9 35 9-5 32-34-6-32 8-35-8Z"/><path d="M92 90l-4 34m36-43-4 35" stroke="#c6b783" stroke-width="2"/><path d="M70 102q8-10 29 1t37-3" fill="none" stroke="#27856c" stroke-dasharray="4 3" stroke-width="3"/><path d="M132 94l12 12m-12 0 12-12" stroke="#ef7029" stroke-width="4"/>'}
+ <g fill="#ff8a32" stroke="#153e39" stroke-width="3"><ellipse cx="61" cy="99" rx="9" ry="10"/><ellipse cx="154" cy="103" rx="9" ry="10"/></g></svg>`}
+ return {I,fox,art}
+}
+function mountMap(E,D,api){
+ const {xy,ll,mpp,clamp,mod,center,contains,diff}=E, {I,fox}=D;
+ const {el,T,html,esc,toast}=api, box=el('canvas'),layer=el('tiles'),marks=el('marks'),pins=el('pins'),tiles=new Map();
+ let ctr=[0,0],z=16,w=0,h=0,mode='pan',pen=[],first=null,pinch,raf=0,hit=-1,painted=false;
+ const fingers=new Map(), pack=()=>256*2**z;
+ const position=p=>{const [x,y]=xy(p,z),c=xy(ctr,z);return [diff(x,c[0],pack())+w/2,y-c[1]+h/2]};
+ const geo=([u,v])=>{const [x,y]=xy(ctr,z);return ll([x+u-w/2,y+v-h/2],z)};
+ function lock(p,pixel){const [x,y]=xy(p,z);ctr=ll([x-pixel[0]+w/2,y-pixel[1]+h/2],z)}
+ function size(){w=box.clientWidth;h=box.clientHeight}
+ function fit(){
+  const a=api.zone();size();if(!w||!h)return;
+  ctr=a.anchor.slice();let span;
+  if(a.poly){
+   let pts=a.poly.map(p=>xy(p,0)),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
+   ctr=ll([(x0+x1)/2,(y0+y1)/2],0);span=[x1-x0,y1-y0]
+  }else{const u=a.rad*2/mpp(ctr,0);span=[u,u]}
+  const r=api.review();
+  z=clamp(Math.log2(Math.min(Math.max(100,w-103)/span[0],Math.max(105,h-(r?55:Math.min(188,h*.45)))/span[1])),2,19);
+  paint()
+ }
+ function checkTiles(){
+  const arr=[...tiles.values()];
+  el('errMap').hidden=arr.length===0||arr.some(t=>t.naturalWidth)||!arr.every(t=>t.dataset.bad);
+  el('errMap').textContent=T('底图暂时不可用，可切换示例或直接玩观察题。','Map unavailable. Try a sample or play observation clues.')
+ }
+ function paint(){
+  raf=0;size();if(!w||!h)return;
+  const n=clamp(Math.round(z),2,19),scale=2**(z-n),unit=256*scale,[cx,cy]=xy(ctr,z),x0=cx-w/2,y0=cy-h/2;
+  const keep=new Set();
+  for(let j=Math.max(0,Math.floor(y0/unit));j<Math.min(2**n,Math.ceil((y0+h)/unit));j++){
+   for(let i=Math.floor(x0/unit);i<Math.ceil((x0+w)/unit);i++){
+    let key=n+'/'+i+'/'+j;keep.add(key);let img=tiles.get(key);
+    if(!img){
+     img=new Image();img.alt='';img.draggable=false;img.decoding='async';img.onload=checkTiles;img.onerror=()=>{img.dataset.bad='1';img.className='failtile';checkTiles()};
+     img.src='https://tile.openstreetmap.org/'+n+'/'+mod(i,2**n)+'/'+j+'.png';
+     layer.append(img);tiles.set(key,img)
+    }
+    img.style.transform=`translate3d(${i*unit-x0}px,${j*unit-y0}px,0)`;img.style.width=img.style.height=(unit+.65)+'px'
+   }
+  }
+  for(const [key,img] of tiles){if(!keep.has(key)){img.remove();tiles.delete(key)}}
+  const pix=mpp(ctr,z),d=pix*82,pow=10**Math.floor(Math.log10(d)),q=[5,2,1].find(r=>pow*r<=d)*pow;
+  el('scale').style.width=(q/pix)+'px';el('scale').textContent=q>=1000?q/1000+' km':Math.round(q)+' m';
+  draw();checkTiles();painted=true
+ }
+ function redraw(){if(!raf)raf=requestAnimationFrame(paint)}
+ function draw(){
+  const s=api.zone(),review=api.review(),[x,y]=position(s.anchor);
+  const attr='stroke="#087454" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" fill="#46c477" fill-opacity=".16"';
+  const path=a=>a.map(p=>position(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const shapes=api.all().filter(a=>a!==s).map(a=>a.poly?`<polygon points="${path(a.poly)}"/>`:`<circle cx="${position(a.anchor)[0]}" cy="${position(a.anchor)[1]}" r="${a.rad/mpp(a.anchor,z)}"/>`).join('');
+  let shape=s.poly?`<polygon points="${path(s.poly)}" ${attr}/>`:`<circle cx="${x}" cy="${y}" r="${s.rad/mpp(s.anchor,z)}" ${attr}/>`;
+  marks.innerHTML=`<g opacity=".65" stroke="#3c6a60" stroke-dasharray="4 5" fill="#90b9a933" stroke-width="2.5">${shapes}</g>`+(pen.length?`<polyline points="${path(pen)}" ${attr}/>`:shape);
+  const label=api.title(s);
+  let out=pen.length?'':`<div class="mapLabel" style="left:${x}px;top:${y+3}px">${review?'':`<b>${esc(label)}</b>`}<svg width="58" height="72" viewBox="0 0 58 72"><path fill="#ffcf53" stroke="white" stroke-width="3.4" d="M29 69Q3 45 3 29a26 26 0 1 1 52 0q0 17-26 40Z"/><g transform="translate(8 8)">${fox(42)}</g></svg></div>`;
+  if(review){
+   let groups=new Map();
+   review.list.forEach((a,i)=>{if(a.place){let k=a.place.p.join(',');if(!groups.has(k))groups.set(k,{p:a.place.p,ids:[]});groups.get(k).ids.push(i)}});
+   for(const {p,ids} of groups.values()){
+    const [u,v]=position(p);out+=`<div class="marker ${ids.includes(hit)?'hit':''}" style="left:${u}px;top:${v}px">${ids.map(i=>i+1).join('·')}</div>`
+   }
+  }
+  pins.innerHTML=out
+ }
+ function modeSet(k){
+  mode=k;pen=[];first=null;fingers.clear();pinch=null;
+  box.classList.toggle('drawing',k!=='pan');
+  const b=[['pan','hand',T('移动','Move')],['draw','draw',T('手绘圈选','Draw')],['point','pin',T('放起点','Start')]];
+  html('tool',b.map(([v,i,n])=>`<button data-mode="${v}" aria-pressed="${v===k}" class="${v===k?'active':''}">${I(i)}${n}</button>`).join(''));
+  el('mapNote').hidden=k==='pan';
+  el('mapNote').textContent=k==='draw'?T('一笔圈出区域，松手自动闭合','Draw one loop. Release to close.'):T('点击设起点，圈外会建新圆','Tap to set the start. Outside resets the area.');
+  if(painted)draw()
+ }
+ function zoom(amount,at=[w/2,h/2]){const c=geo(at);z=clamp(z+amount,2,19);lock(c,at);redraw()}
+ const pointer=e=>{const b=box.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ function two(){const [a,b]=[...fingers.values()];return [[(a[0]+b[0])/2,(a[1]+b[1])/2],Math.max(5,Math.hypot(b[0]-a[0],b[1]-a[1]))]}
+ box.onpointerdown=e=>{
+  if(e.button!==0||fingers.size>=2||mode!=='pan'&&fingers.size)return;
+  const p=pointer(e);box.setPointerCapture(e.pointerId);fingers.set(e.pointerId,p);
+  if(fingers.size===2){const [mid,d]=two();pinch=[geo(mid),d,z];first=null;return}
+  first={x:p,p:geo(p),moved:false};
+  if(mode==='draw'){pen=[first.p];el('mapNote').hidden=true;draw()}
+ };
+ box.onpointermove=e=>{
+  if(!fingers.has(e.pointerId))return;
+  const v=pointer(e);fingers.set(e.pointerId,v);
+  if(pinch&&fingers.size===2){const [mid,d]=two();z=clamp(pinch[2]+Math.log2(d/pinch[1]),2,19);lock(pinch[0],mid);redraw();return}
+  if(!first)return;
+  if(Math.hypot(v[0]-first.x[0],v[1]-first.x[1])>6)first.moved=true;
+  if(mode==='draw'){
+   const l=position(pen[pen.length-1]);if(Math.hypot(l[0]-v[0],l[1]-v[1])>3){pen.push(geo(v));draw()}
+  }else if(mode==='pan'){lock(first.p,v);redraw()}
+ };
+ function end(e){
+  if(!fingers.has(e.pointerId))return;
+  const v=pointer(e);fingers.delete(e.pointerId);
+  if(pinch){pinch=null;const p=[...fingers.values()][0];first=p?{x:p,p:geo(p),moved:true}:null;return}
+  if(!first)return;
+  const tapped=!first.moved;first=null;
+  if(e.type!=='pointerup'){modeSet('pan');return}
+  if(mode==='draw'){
+   const a=pen.slice();let c=a.length>=5?center(a):null;
+   let area=a.reduce((v,p,i)=>{const b=position(p),d=position(a[(i+1)%a.length]);return v+b[0]*d[1]-b[1]*d[0]},0);
+   pen=[];modeSet('pan');
+   if(tapped){api.setPoint(geo(v),true);return}
+   if(!c||Math.abs(area)<540||a.some(p=>Math.abs(p[1]-c[1])>175)){toast(T('圈太窄或跨过日期线，请画一个更清楚的圈。','Draw a clearer loop within one side of the date line.'));return}
+   const old=api.zone();if(contains({poly:a},old.anchor))c=old.anchor;
+   api.setPoly(a,c)
+  }else if(mode==='point'&&tapped){modeSet('pan');api.setPoint(geo(v),false)}
+ }
+ box.onpointerup=box.onpointercancel=end;box.onlostpointercapture=end;
+ box.onwheel=e=>{if(mode!=='pan')return;e.preventDefault();zoom(clamp(-e.deltaY*.007,-1,1),pointer(e))};
+ box.onkeydown=e=>{
+  if(['+','=','-'].includes(e.key)){e.preventDefault();zoom(e.key==='-'?-1:1);return}
+  let d={ArrowUp:[0,-70],ArrowDown:[0,70],ArrowLeft:[-70,0],ArrowRight:[70,0]}[e.key];
+  if(d){e.preventDefault();ctr=geo([w/2+d[0],h/2+d[1]]);redraw()}
+  if(e.key==='Enter'&&!api.review()){modeSet('pan');api.setPoint(ctr,true)}
+ };
+ el('tool').onclick=e=>{let a=e.target.closest('[data-mode]');if(a)modeSet(a.dataset.mode)};
+ el('zi').onclick=()=>zoom(1);el('zo').onclick=()=>zoom(-1);el('focusArea').onclick=fit;
+ function update(){
+  const review=api.review();el('searchbox').hidden=el('tool').hidden=el('gps').hidden=!!review;hit=-1;modeSet('pan');
+  for(const [id,k,label] of [['zi','plus',T('放大','Zoom in')],['zo','minus',T('缩小','Zoom out')],['gps','locate',T('用我的位置','My location')],['focusArea','map',T('回到选区','Fit area')]]){
+   el(id).setAttribute('aria-label',label);el(id).title=label;html(id,I(k,22))
+  }
+  box.setAttribute('aria-label',T('地图。方向键移动，加减缩放，回车在中心选区。','Map. Arrow keys move, plus and minus zoom. Enter selects the center.'));
+  fit()
+ }
+ window.addEventListener('resize',()=>{if(painted)redraw()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(painted)redraw()}).observe(box);
+ return {fit,update,modeSet,paint,focus:(p,i)=>{hit=i;ctr=p;z=Math.max(17,z);paint()}}
+}
+function qrFor(url){
+ // Byte mode, level L. Keep the whole game on this device while drawing its QR.
+ const model=[[10,274,18,2,68,2,[6,28,50]],[15,523,22,5,87,1,[6,26,48,70]],[20,861,28,3,107,5,[6,34,62,90]],[30,1735,30,5,115,10,[6,26,52,78,104,130]]].find(x=>url.length<=x[1]-3);
+ if(!model||/[^\x00-\x7f]/.test(url))return '';
+ const [v,capacity,ec,n1,L,n2,align]=model,sz=17+4*v;
+ let bits=[];const put=(x,n)=>{for(let j=n-1;j>=0;j--)bits.push(x>>>j&1)};
+ put(4,4);put(url.length,16);for(const c of url)put(c.charCodeAt(0),8);put(0,4);
+ let bytes=[];for(let i=0;i<bits.length;i+=8)bytes.push(bits.slice(i,i+8).reduce((z,b)=>z*2+b,0));
+ for(let i=0;bytes.length<capacity;i++)bytes.push(i%2?17:236);
+ function mul(a,b){let x=0;for(;b;b>>=1){if(b&1)x^=a;a=(a<<1)^(a&128?285:0)}return x}
+ let poly=[1];
+ for(let j=0,a=1;j<ec;j++,a=mul(a,2)){const t=new Array(poly.length+1).fill(0);poly.forEach((b,i)=>{t[i]^=b;t[i+1]^=mul(b,a)});poly=t}
+ const blocks=[],ecc=[];
+ for(let i=0;i<n1+n2;i++){
+  const b=bytes.splice(0,L+(i>=n1?1:0)),rem=new Array(ec).fill(0);blocks.push(b);
+  for(const x of b){let k=rem.shift()^x;rem.push(0);for(let j=0;j<ec;j++)rem[j]^=mul(poly[j+1],k)}
+  ecc.push(rem)
+ }
+ bits=[];for(const arr of [blocks,ecc])for(let j=0;j<arr[arr.length-1].length;j++)for(const a of arr)if(j<a.length)put(a[j],8);
+ const grid=Array.from({length:sz},()=>Array(sz).fill(null));
+ function dot(x,y,b){if(x>=0&&y>=0&&x<sz&&y<sz)grid[y][x]=Number(b)}
+ for(let i=0;i<sz;i++){dot(i,6,1-(i&1));dot(6,i,1-(i&1))}
+ for(const [cx,cy] of [[3,3],[sz-4,3],[3,sz-4]])for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){const d=Math.max(Math.abs(x),Math.abs(y));dot(cx+x,cy+y,d!==2&&d!==4)}
+ for(let x of align)for(let y of align){
+  if((x===6&&(y===6||y===sz-7))||(y===6&&x===sz-7))continue;
+  for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)dot(x+a,y+b,Math.max(Math.abs(a),Math.abs(b))!==1)
+ }
+ let rem=v;for(let i=0;i<12;i++)rem=rem*2^((rem>>11)*0x1f25);
+ for(let i=0;i<18;i++){const s=(v*4096+rem)>>i&1,a=sz-11+i%3,b=Math.floor(i/3);dot(a,b,s);dot(b,a,s)}
+ const f=0x77c4; // L, mask 0
+ for(let i=0;i<15;i++){
+   const k=f>>i&1;
+   if(i<8){dot(8,i===7?8:i>=6?i+1:i,k);dot(sz-1-i,8,k)}
+   else{dot(i===8?7:14-i,8,k);dot(8,sz-15+i,k)}
+ }
+ dot(8,sz-8,1);
+ let idx=0,up=true;
+ for(let x=sz-1;x>0;x-=2){
+   if(x===6)x--;
+   for(let a=0;a<sz;a++){
+    let y=up?sz-1-a:a;
+    for(let j=x;j>=x-1;j--)if(grid[y][j]===null)dot(j,y,(bits[idx++]||0)^Number((j+y)%2===0))
+   }
+   up=!up
+ }
+ if(idx<bits.length||idx-bits.length>7)return '';
+ const path=grid.map((r,y)=>r.map((b,x)=>b?`M${x} ${y}h1v1h-1z`:'').join('')).join('');
+ return `<svg aria-label="QR" role="img" viewBox="-4 -4 ${sz+8} ${sz+8}" shape-rendering="crispEdges"><rect x="-4" y="-4" width="100%" height="100%" fill="white"/><path fill="#102f28" d="${path}"/></svg>`
+}
+const CLUES="n1;wing;翅膀的主人|A pair of wings;从小径看喷泉顶端，找一对翅膀。|Find a pair of wings at the very top of the fountain from the path.;哪两处轮廓让这尊雕像看起来快要飞起来了？|Which two parts of the silhouette make the figure look ready to fly?;从肩膀往两边找。|Look out from each shoulder.;顶端的人物有什么？|What does the figure have?;一对翅膀|Wings;一艘船|A boat;一把伞|An umbrella\nn2;drop;水的阶梯|A staircase for water;从远处找喷泉大池子上方叠起来的小水盘。|From a distance, spot the stacked bowls above the large pool.;想象一滴水从天使脚下出发。它在大池子上方会经过几层水盘？|Follow an imaginary drop from the angel’s feet. How many bowls are above the large pool?;从最小的水盘往下数，最底下的大池不算。|Start with the smallest bowl. Leave out the big pool at the bottom.;大池上方有几层水盘？|How many bowls sit above the pool?;两层|Two;一层|One;四层|Four\nn3;arch;石头画框|A frame of stone;从露台上找一个拱形。|Look for an arch at the terrace.;找一个石拱，把它当画框。框里能同时装下人造物和自然物吗？|Frame a scene through a stone arch. Can you fit both nature and something built inside?;找两根柱子中间的弧线。|Look for a curved line between two columns.\nc1;leaf;巨型水果|Giant fruit;抬头找一颗长着尖尖叶子的大水果。|Spot a giant fruit topped with spiky leaves.;只看顶部叶冠和表皮纹路，找出这座喷泉模仿的水果。|Use the crown of leaves and the texture of its skin to identify the fruit.;它的表面像一格格小菱形。|Look for little diamonds on its skin.;造型像什么水果？|What fruit does it look like?;菠萝|Pineapple;苹果|Apple;西瓜|Watermelon\nc2;grid;石头鳞片|Stone scales;找一个斜斜的小方格。|Find a tilted square on the giant fruit.;用眼睛沿菠萝上的斜线找两组相交的花纹。它们围出了什么形状？|Trace two crossing rows on the pineapple with your eyes. What shape do they outline?;站在小径上看果实中部。|Look at the middle of the fruit from the path.;最像哪种形状？|Which shape is closest?;菱形|Diamond;圆形|Circle;心形|Heart\nc3;tree;会长大的扇子|Growing fans;在公园里找一片像扇子的叶子。|Find a fan-shaped leaf in the park.;比较棕榈叶和附近另一种叶子，找出叶脉展开方向的不同。|Compare a palm leaf with another leaf. How do the veins fan out differently?;看看步道旁边的树冠。|Look at the treetops along the promenade.\ns1;drop;谁在吹海螺？|Who has a shell?;站在围栏外找一个拿着海螺的雕像。|From outside the fence, find a figure holding a shell.;观察池边雕像的姿势，找出哪种东西像号角一样被举到嘴边。|Look at the figures around the pool. What are they holding to their lips like a horn?;看下面一圈雕像的手和嘴。|Look at the hands and mouths of the lower figures.;雕像拿着什么？|What is the figure holding?;海螺|A shell;书|A book;风筝|A kite\ns2;wing;白色的秘密|White wings;从小路上找喷泉里的长脖子小鸟。|From the path, find a long-necked bird in the fountain.;观察喙、脖子和身体的比例，判断这里藏着哪一种动物。|Look at the beak, neck and body. Which animal is hidden in the fountain?;在下层水池周围找，不用靠近。|Scan the lower pool without moving closer.;哪种动物藏在这里？|Which animal is here?;鹅|Goose;猫头鹰|Owl;松鼠|Squirrel\ns3;tree;树的隧道|A tunnel of trees;找两边树枝在空中相遇的地方。|Find branches that meet above the path.;把树冠当成屋顶。找出一处树枝交叠的地方和一处漏光的缝隙。|Imagine the canopy is a roof. Spot an overlap and a gap that lets light through.;沿小径往远处看树梢。|Follow the treetops along the path with your eyes.\np1;arch;雨林大门|Rainforest gateway;站在入口步道上找屋顶里的三角形。|From the entrance walk, spot a triangle in the roof.;观察入口上方的支架。哪个形状反复出现，像一排山峰？|Look above the entrance. What repeating shape in the supports looks like mountain peaks?;看两根斜梁相遇的位置。|Look where two sloping beams meet.;两根斜梁和一条底边围成了什么？|What do two sloping beams and a base form?;三角形|Triangle;五边形|Pentagon;圆形|Circle\np2;leaf;叶尖滑梯|Raindrop slide;在步道旁找一片尖尖的叶子。|Spot a pointed leaf from the walkway.;比较两片不同形状的叶子，预测雨滴会从哪里滑落。|Compare two leaf shapes. Predict where a raindrop would slide off each one.;想象雨滴沿着中间的叶脉移动。|Imagine a drop following the center vein.\np3;tree;绿色楼层|Green floors;在原地找一高一低两种植物。|From one spot, find a tall plant and a short one.;把森林分成上、中、下三层，找每一层不同的光线或叶片。|Divide the forest into high, middle and low layers. Spot a difference in light or leaves at each level.;从地面附近的小叶子看到树顶。|Scan from low leaves to treetops.\nwater;drop;寻找水的舞台|Water stage;从小路上找喷泉的外轮廓。|Spot the outline of a fountain from the path.;假装它没开。只看结构，你能推测水从哪儿出来，最后又落在哪儿吗？|Even if it is off, can you infer where water starts and lands from the structure?;先找高处的出口和低处的盆。|Find a high outlet and a lower basin.\nart;wing;有故事的轮廓|Story in a silhouette;找一件户外作品，指一指它最突出的部分。|Find the part of an outdoor artwork that sticks out most.;找一个设计细节，猜猜作者想让人先注意什么。用另一个细节验证。|Find a design clue to what the artist wants you to notice first. Look for a second clue to check your idea.;从造型、大小或表面的纹路入手。|Look at shape, size or surface texture.\nhouse;arch;建筑的眉毛|Building eyebrows;从公共小路看这栋建筑，找一个窗户或入口的上沿。|From the public path, find the top edge of a window or entrance.;找两处重复的外墙装饰，再找出一处不一样的地方。|Spot two repeated details on the outside, then an exception.;只看外墙，留意门窗上方。|Stay outside. Look above doors and windows.\nsign;sign;不用说话的向导|Silent guide;找路牌上的一个图案。|Find a symbol on a sign.;如果把字全遮住，哪两个线索还能告诉你它的意思？|If the words were hidden, what two details would still give away its meaning?;找轮廓、方向或颜色。|Look for outlines, directions or colors.\nbench;bench;休息站的密码|Bench code;找一把长椅，看它的脚是什么形状。|Find a bench. What shape are its feet?;研究长椅座面和支架，找两种不同用途的部件。|Study the seat and supports. Find two parts with different jobs.;用眼睛找支撑它和让人坐的地方。|Look for what holds it up and where people sit.\ntree;tree;枝丫字母|Branch letters;找一根像字母 Y 的树枝。|Spot a branch shaped like a Y.;在同一棵树上找两次分叉，比较两个分叉的开口大小。|Find two forks in one tree and compare their angles.;沿树干往上看树枝分开的地方。|Follow the trunk up to where the branches split.\ngarden;leaf;绿色边界|Green border;找到绿地和小路相遇的地方。|Spot where the path meets the greenery.;沿绿地的边缘看，找一段人为修整和一处自然生长的痕迹。|Trace the border with your eyes. Find a sign of human care and a sign of wild growth.;看看边缘是笔直、整齐还是参差不齐。|Is the edge tidy, straight or uneven?\nclock;clock;时间守卫|Time keeper;找一座钟，看看它的外框。|Find a clock. Notice its frame.;观察钟面，猜它能从多远的地方看清。哪种设计让它好认？|Look at the clock face. Which design details help people read it from far away?;留意数字大小和背景的明暗。|Look at number size and contrast.\nplay;grid;几何乐园|Shapes at play;从外面找游乐设施上的圆形。|From outside the play area, spot a circle on the equipment.;找一个装饰用的形状，再找一个能支撑东西的形状。|Spot one shape for decoration and another that supports something.;看器材本身，别拍照。|Look at the equipment. No photos needed.\na1;eye;找个圆朋友|Round and round;找一个圆。|Find a circle.;找两个大小不同的圆，判断哪个在更远的地方。|Find two different-sized circles. Decide which one is farther away.;看看标志、花朵或小路边缘。|Look at signs, flowers or path edges.\na2;grid;条纹暗号|Secret stripes;找三条并排的线。|Find three lines side by side.;找一个重复图案，在心里补上接下来的两格。|Find a repeating pattern. Predict the next two parts.;看看地面、树皮或者衣服。|Try the ground, bark or clothing.\na3;sun;颜色捉迷藏|Color twins;找一样和你衣服颜色相近的东西。|Find something close to the color of your clothes.;找同一种颜色的两个深浅，猜猜差别来自光线还是材料。|Spot two shades of one color. Is the difference due to light or material?;可以用背包或鞋子当样本。|Try a shoe or bag as your sample.\na4;eye;迷你世界|Pocket world;找一样比你的小拇指还小的东西。|Find something smaller than your pinky.;用小指当尺，估计一个小图案能沿着一条边排几次。|Use your pinky as a ruler in the air. Estimate how often a small pattern fits along one edge.;不用碰，隔空比一比。|Compare from where you are, without touching.\na5;wing;看得见的风|Wind detective;找一样正在轻轻动的东西。|Spot something moving gently.;找两样东西，用它们的运动推测风向是否相同。|Use two moving objects to decide if the wind is going the same way.;看看衣角、旗子或树叶。没有风也能猜。|Try a sleeve, flag or leaf. You can predict on a still day.\na6;sun;明暗开关|Light switch;找一块亮处和一块暗处。|Find one bright patch and one dark patch.;找一个影子，用形状推断是谁挡住了光线。|Find a shadow. Use its outline to infer what blocked the light.;看地面，不用看太阳。|Look at the ground, never at the sun.\na7;grid;镜子游戏|Mirror game;找一个左右两边很像的东西。|Find something with matching sides.;想象在中间画一条线。找出两边相似和不同的各一处。|Imagine a line down the middle. Find one match and one mismatch.;试试一片叶子、窗户或鞋面。|Try a leaf, a window or the top of a shoe.\na8;eye;会藏起来的脸|Hidden face;找一个看起来像笑脸的图案。|Find a pattern that looks like a face.;找三样互不相干的东西，换个观察角度把它们拼成一张脸。|Frame three unrelated things as a face by changing your viewing angle.;两点像眼睛，一条线像嘴。|Two dots for eyes and a line for a mouth.\na9;sign;昨天的线索|Clues from yesterday;找一样看起来用过很多次的东西。|Find something that looks well used.;从褪色、划痕或磨损里找两条证据，猜哪一部分最常被使用。|Use fading, scratches or wear to guess which part gets the most use. Find two clues.;留意边缘和中间的差别。|Compare the edges with the middle.\na10;arch;天空画框|Sky frame;找一个能框住一小块天空的空隙。|Find a gap that frames a patch of sky.;不挪脚，用手指框出一个有前景和背景的画面。|Stay in place. Frame a view with a foreground and background using your fingers.;树枝和屋檐之间也能藏着画框。|Branches and rooflines can make frames.\na11;eye;记忆快照|Memory snapshot;看一样东西，移开视线后想想它的颜色。|Look at something. Look away and remember its color.;看三个细节，再移开视线默想它们的左右顺序。回头核对。|Notice three details. Look away and recall the order from left to right, then check.;先记最左边和最右边。|Remember the two ends first.\na12;grid;纹理交换|Texture swap;找一样看起来粗糙的东西。|Spot something that looks rough.;不用触摸，找两种看上去手感完全不同的表面，猜哪种更容易积灰。|Without touching, compare two very different surfaces. Which might collect more dust?;看表面的凹凸和光泽。|Look at bumps and shine.\na13;ear;藏起来的声音|Hidden sound;站定，听一个远处的声音。|Stop safely and listen for a distant sound.;分辨两个方向的声音，猜哪个声源正在移动。|Separate sounds from two directions. Which source might be moving?;不用闭眼，也不用发出声音。|Keep your eyes open. No need to make noise.\na14;leaf;自然和人造|Made or grown;找一件来自大自然的东西。|Find something that came from nature.;找一对形状相似的物品，一件是长出来的，一件是造出来的。|Find similar shapes in one thing that grew and one that was built.;树干和柱子可能像一对。|A trunk and a column might be twins.\nf1;leaf;雨滴高速路|Leaf highways;找一片能看见细线的叶子。|Look for tiny lines on a leaf.;只用眼睛从主叶脉追到最细的一条，看看它像什么交通网。|Trace the veins from thick to thin with your eyes. What kind of network do they resemble?;试试背后透光的叶子。|Try a leaf with light behind it.\nf2;tree;树皮地图|Bark map;找一段有裂纹的树皮。|Spot a crack in tree bark.;把树皮当地图，找一条主路、一个岔口和一条死胡同。|Imagine bark as a map. Find a main road, a fork and a dead end.;顺着一条较深的线看。|Follow a deep line with your eyes.\nf3;leaf;天然小伞|Tiny umbrellas;找一片比旁边的叶子大的叶子。|Find one leaf larger than its neighbor.;如果突然下雨，哪一片叶子能给小虫遮雨？找两个理由。|Which leaf would make a good umbrella for a bug? Find two reasons.;比较叶子的宽度和倾斜方向。|Compare width and tilt.\nf4;wing;谁来过这里|A tiny visitor;找一片边缘有小缺口的叶子。|Look for a leaf with a notch.;找一个可能由小动物留下的痕迹，想想还有什么别的解释。|Find a possible trace of an animal. Think of a second explanation.;留在路上看小孔、缺口或者弯曲的草。|Look from the path for holes, notches or bent grass.\nu1;sign;字母猎人|Letter scout;找两个相同的字母或汉字。|Spot the same letter twice.;找两个字体不一样的招牌，比较哪一个从远处更好读。|Compare two sign styles. Which would be easier to read from far away?;从同一侧人行道看，不用过街。|Stay on your side of the sidewalk.\nu2;arch;窗户节奏|Window rhythm;找两扇形状一样的窗。|Find two matching windows.;用窗户的排列推测楼层，再找一处打破规律的细节。|Use the window pattern to estimate floor count. Find a detail that breaks the pattern.;只看外面的窗框和排列。|Look only at the exterior frames and rows.\nu3;grid;砖块解谜|Brick puzzle;找一排砖块或地砖。|Find a row of bricks or tiles.;上下两排的缝有没有对齐？试着把这个规律在脑子里多铺一排。|Do the joints line up? Extend the pattern by one row in your head.;先看接缝像十字还是像 T。|Check if the joints look like crosses or Ts.\nu4;clock;时间藏在墙上|Time on a wall;找一个刻在建筑外面的数字。|Spot a number on the outside of a building.;找两种用途不同的数字，猜一个表示时间、位置还是数量。|Find two numbers with different uses. Decide if one shows a time, a place or an amount.;从公共小路看门牌或纪念牌。|Look for an address or plaque from the public path.\nb1;wing;乘风的形状|Wind catchers;在陆地上找一个像帆的三角形。|From dry land, find a triangle that looks like a sail.;找一处被风吹动的细节，再找一处抵挡风的设计。|Find something moved by wind and a design that resists it.;可以看旗子、遮阳篷或树冠。|Try flags, awnings or treetops.\nb2;drop;浪花的替身|Wave lookalikes;在步道旁找一条像海浪的曲线。|Spot a wavy line beside the path.;在陆地上找两条起伏的线，哪一条重复得更密？|Compare two wavy lines on land. Which repeats more often?;看看栏杆的花纹或树枝轮廓。|Try a railing pattern or the outline of a branch.\nb3;sun;海边调色盘|Coastal palette;在身边找一样蓝色的东西。|Spot something blue nearby.;找一深一浅两种蓝色，再找一种能让蓝色特别显眼的颜色。|Find light and dark blue. Which other color makes the blue stand out?;提示牌和衣物也算。|Signs and clothes count too.";
+
+ 'use strict';
+ const E=engine(),P=planner(E,CLUES),D=design(),{I,fox,art}=D;
+ const el=id=>document.getElementById(id),html=(id,t)=>el(id).innerHTML=t;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const range=(n,min=0)=>Array.from({length:n},(_,i)=>min+i);
+ const pickSeed=()=>window.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296);
+ const online=/^https?:$/.test(location.protocol);
+ const source='<!doctype html>\n'+document.documentElement.outerHTML.replace(/ data-game="[\w-]+"/,'');
+ let lang=0,mode='edit',map,plan=null,playing=null,ui={},loaded={},queryId=0,job=0,geoId=0,stage=0,suggest=[],live=[],usedNet=false,toastTimer,advanced=false,customAge=false,customTime=false;
+ const T=(a,b)=>lang?b:a,txt=a=>a[lang],unit=()=>T(' 分钟',' min'),min=t=>t+unit();
+ const opt={age:[8,10],time:20,level:1,tags:[false,false,false,false,false],lang:0,theme:'park'};
+ const seedZone=i=>{const p=E.spots[i];return {anchor:p.slice(2,4),rad:E.radius(opt.time),idx:i,theme:p[4]}};
+ let zones=[seedZone(0)],active=0;const zone=()=>zones[active],title=s=>s.idx!=null?E.spots[s.idx][lang]:s.name||T('自选区域','Custom area');
+ const themes=[['公园花园','Park'],['街区建筑','City'],['森林步道','Forest'],['海滨河岸','Coast'],['随处可玩','Anywhere']];
+ const tags=[['安静模式','Quiet mode'],['短句分步','One step at a time'],['原地观察','Stay in one spot'],['留出休息','Rest breaks'],['避开水景题','No water clues']];
+ const explain=[['只用眼睛找，不出听音题，也不自动朗读。','Visual clues only. No listening tasks or autoplay.'],['先给一个短任务，再展开进阶问题。','Start small. Reveal harder prompts separately.'],['取消地标打卡，所有任务都能在一个地方尝试。','No landmark stops. Try everything from one place.'],['减少长局题量，每两题提醒停一下。','Fewer clues on longer hunts. Pause every two clues.'],['过滤水景任务，沿途水域仍需家长核实。','Filters out water clues. Adults still check the surroundings.']];
+ const levels=[['简单','Easy'],['标准','Classic'],['烧脑','Expert']];
+ const note=msg=>`<p class="notice">${msg}</p>`;
+ const button=(id,title,ic='',cl='',attr='')=>`<button type="button" data-act="${id}" class="${cl}" ${attr}>${ic?I(ic):''}${title}</button>`;
+ const iconBtn=(id,label,ic,cl='')=>button(id,'',ic,'icbtn '+cl,`aria-label="${esc(label)}" title="${esc(label)}"`);
+ const bag=(icon,i,cl='')=>`<span class="bubble b${i%4} ${cl}">${I(icon,cl?40:23)}</span>`;
+ const lbl=(icon,s,side='')=>`<div class="between label"><span class="row">${I(icon,20)}${s}</span>${side}</div>`;
+ const lead=(a,b)=>`<div class="lead"><div class="fill"><h1>${a}</h1><p class="help">${b}</p></div>${art()}</div>`;
+ const choice=(name,items,sel,cl='')=>`<div class="choose ${cl}">${items.map(([v,label])=>button(name+'-'+v,label,'',v===sel?'sel':'',`aria-pressed="${v===sel}"`)).join('')}</div>`;
+ function toast(s){const t=el('toast');clearTimeout(toastTimer);t.textContent=s;t.hidden=false;toastTimer=setTimeout(()=>t.hidden=true,3350)}
+ function modal(heading,body){
+   html('dlg',`<div class="between"><h2 id="dialogTitle">${heading}</h2>${iconBtn('close',T('关上','Close'),'x','tint')}</div>${body}`);
+   el('dlg').setAttribute('aria-labelledby','dialogTitle');
+   if(!el('dlg').open)el('dlg').showModal()
+ }
+ function close(){if(el('dlg').open)el('dlg').close()}
+ function scrollTop(){el('side').scrollTop=0;window.scrollTo(0,0)}
+ function jumpToPanel(){if(window.innerWidth<=760)el('side').scrollIntoView({block:'start'});else el('side').scrollTop=0}
+ function header(){
+  const play=mode==='play';
+  document.documentElement.lang=T('zh-CN','en');
+  document.title=T('TrailPop · 圈圈寻宝','TrailPop · Scavenger hunts');
+  document.querySelector('header').innerHTML=`<button class="logo" data-act="home">${fox(44)}<span>Trail<em>Pop</em></span><b>${T('圈圈寻宝','Scavenger hunts')}</b></button><nav>${play?button('pause',T('暂停','Pause'),'stop','tiny'):button('saved',`<span class="hideM">${T('我的寻宝','My hunts')}</span>`,'bag','',`aria-label="${T('我的寻宝','My hunts')}"`)}${iconBtn('help',T('怎么玩','How to play'),'help')}${button('lang',T('EN','中文'),'','lang')}</nav>`;
+  el('layout').hidden=play;el('play').hidden=!play;
+  el('layout').classList.toggle('review',mode==='review');
+  if(!play){
+   const q=el('query');q.placeholder=T('地名或描述，如去雨林玩10分钟','A place or a plan for a walk');q.setAttribute('aria-label',T('搜索地名、经纬度，或描述一次散步','Enter a place, coordinates or a plan'));
+   html('sq',I('search'));html('go',T('搜索','Go'));
+   el('area').setAttribute('aria-label',T('圈选地图','Area map'));el('side').setAttribute('aria-label',T('寻宝设置','Hunt settings'))
+  }
+ }
+ function editPanel(){
+  opt.theme=zone().theme;opt.lang=lang;
+  const ages=[[5,7],[8,10],[10,12],[12,14],[15,18]],cur=ages.findIndex(a=>String(a)===String(opt.age)),dur=[10,20,30,45,60,90];
+  const zoneName=title(zone()),autoRad=!zone().poly&&!zone().fixed;
+  const marked=zone().poly?T('手绘选区','Drawn area'):(T('半径 ','Radius ')+zone().rad+' m');
+  const selOpt=(v,str,on)=>`<option value="${v}"${on?' selected':''}>${esc(str)}</option>`;
+  const ageSelect=(id,v)=>`<select id="${id}" class="fill" aria-label="${id==='minage'?T('最小年龄','Minimum age'):T('最大年龄','Maximum age')}">${range(16,3).map(a=>selOpt(a,a+T(' 岁',' yrs'),a===v)).join('')}</select>`;
+  const n=opt.tags.filter(Boolean).length;
+  const placeIdx=zone().idx;
+  const multiple=zones.length>1?`<div class="zoneRow">${zones.map((a,i)=>button('zone-'+i,esc((i+1)+' · '+title(a).slice(0,12)),'','outline tiny '+(i===active?'sel':''))).join('')}${iconBtn('removeArea',T('移除选区','Remove area'),'x','tiny outline')}</div><p class="help">${T('每次只为当前选区出题。','One hunt per selected area.')}</p>`:'';
+  html('panel',`${lead(T('定制你的寻宝','Plan a hunt'),T('圈一块地方，找身边的宝藏。','Draw a loop. Discover what’s here.'))}
+  <div class="place"><div class="between"><div class="fill"><h3 class="row">${I('pin',19)}<span>${esc(zoneName)}</span></h3><small>${marked} · ${txt(themes[E.types.indexOf(opt.theme)])}</small></div>${button('addArea',T('加选区','Area'),'plus','white tiny',zones.length>=5?'disabled':'')}</div>
+  ${multiple}<div class="mrow">${[0,1,2,3].map(i=>button('spot-'+i,txt([['纽约','NYC'],['查尔斯顿','Charleston'],['萨凡纳','Savannah'],['雨林','Rainforest']][i]),'',placeIdx===i?'sel':'' )).join('')}</div></div>
+  <div class="field">${lbl('user',T('孩子年龄','Ages'),button('ageToggle',customAge||cur<0?T('用预设','Presets'):T('自定义','Custom'),'','sub'))}
+  ${customAge||cur<0?`<div class="row">${ageSelect('minage',opt.age[0])}${T('到','to')}${ageSelect('maxage',opt.age[1])}</div>`:choice('age',ages.map((a,i)=>[i,a.join('–')]),cur)}</div>
+  <div class="field">${lbl('clock',T('想玩多久？','How long?'),button('timeToggle',min(opt.time), 'pen','sub'))}
+  ${customTime||!dur.includes(opt.time)?`<input id="duration" type="range" class="wide" min="10" max="120" step="1" value="${opt.time}" aria-label="${T('分钟','Minutes')}"><div class="between help"><span>10</span><b id="mins">${min(opt.time)}</b><span>120</span></div>`:choice('time',dur.map(t=>[t,String(t)]),opt.time)}</div>
+  <div class="field">${lbl('level',T('难度','Difficulty'))}${choice('level',levels.map((a,i)=>[i,I(['leaf','compass','medal'][i],21)+txt(a)]),opt.level,'level')}</div>
+  <details class="fold" id="prefs" ${advanced?'open':''}><summary>${I('adjust')}<span class="fill">${T('场景和特别需要','Setting & preferences')}</span>${n?`<span class="tag">${n}</span>`:''}${I('down',18)}</summary>
+  <div class="stack"><div class="between"><label for="theme">${T('观察场景','Setting')}</label><select id="theme">${themes.map((a,i)=>selOpt(E.types[i],txt(a),E.types[i]===opt.theme)).join('')}</select></div>
+  ${zone().poly?button('circle',T('改用起点周围的圆','Use a circle around the start'),'draw','outline'):`<div class="between"><label for="radius">${T('选区半径','Radius')}</label><select id="radius">${selOpt('auto',T('随时间调整','Auto'),autoRad)}${[50,100,200,300,500,800,1000].map(a=>selOpt(a,a+' m',!autoRad&&zone().rad===a)).join('')}</select></div>`}
+  ${tags.map((a,i)=>`<div><label class="strong"><input type="checkbox" data-tag="${i}" ${opt.tags[i]?'checked':''}>${txt(a)}</label><p class="help">${txt(explain[i])}</p></div>`).join('')}
+  <form id="notes" class="stack"><label for="needs" class="help">${T('也可以写下偏好，例如“怕吵，短句，多休息”。仅在本页识别关键词。','Or type preferences such as “quiet, short text, breaks”. Keywords stay on this page.')}</label><div class="row"><input class="fill" maxlength="120" id="needs" placeholder="${T('不用填姓名或诊断','No names or diagnoses')}"><button type="submit" class="tint">${T('应用','Apply')}</button></div></form>
+  <p class="help">${T('由大人全程陪同并选择可通行的公共步道。圈内可能有车道、私地和水面。','Stay together. Adults choose accessible public paths and check traffic, water and private boundaries.')}</p>
+  </div></details>`);
+  el('prefs').ontoggle=()=>{if(el('prefs'))advanced=el('prefs').open};
+  el('notes').onsubmit=e=>{e.preventDefault();const q=el('needs').value,ap=E.parse(q);if(!ap.tags.some(Boolean)&&!ap.age&&!ap.time&&ap.level==null&&!ap.theme){toast(T('没有识别到，请勾选上方需要。','No match. Use the options above.'));return} apply(ap);advanced=true;editPanel();map.fit();toast(T('已应用识别出的偏好，请核对。','Check the selected preferences.'))};
+  if(el('duration'))el('duration').oninput=e=>el('mins').textContent=min(+e.target.value);
+  html('bar',`<div class="footnote">${min(opt.time)} · ${E.count(opt)} ${T('个任务','clues')} · ${opt.tags[2]?T('原地玩','Stay put'):T('含步行时间','Walk included')}</div>${button('make',T('生成寻宝游戏','Create my hunt'),'compass','primary wide')}`)
+ }
+ function timeSet(t){opt.time=t;zones.forEach(s=>{if(!s.poly&&!s.fixed)s.rad=E.radius(t)})}
+ function apply(v){
+  if(v.age){opt.age=v.age;customAge=true}if(v.time){timeSet(v.time);customTime=false}
+  if(v.level!=null)opt.level=v.level;
+  if(v.theme)zone().theme=v.theme;
+  v.tags?.forEach((x,i)=>{if(x)opt.tags[i]=true});
+  if(v.tags?.some(Boolean))advanced=true
+ }
+ function setZone(s,keep=false){geoId++;zones[active]=s;cancelSearch();el('query').value='';editPanel();map.modeSet('pan');keep?map.paint():map.fit()}
+ function setPoint(p,force){
+   const s=zone();
+   if(!force&&s.poly&&E.contains(s,p)){s.anchor=p;setZone(s,true)}
+   else{setZone({anchor:p,theme:s.theme,rad:s.poly?E.radius(opt.time):s.rad,fixed:!s.poly&&s.fixed})}
+ }
+ function setPoly(poly,anchor){
+  const s=zone(),prev=s.idx!=null&&E.contains({poly},E.spots[s.idx].slice(2,4));
+  setZone({poly,anchor,theme:s.theme,idx:prev?s.idx:undefined},true);
+  if(poly.some(p=>E.dist(anchor,p)>1300))toast(T('范围很大，只会在起点附近出题。','Large area. Clues stay close to the start.'))
+ }
+ function edit(reset=false){el("area").inert=false;
+  job++;geoId++;mode='edit';plan=null;playing=null;cancelSearch();stopVoice();close();
+  if(reset&&location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  header();editPanel();map.update();scrollTop()
+ }
+
+
+ function cancelSearch(){queryId++;el('results').hidden=true;suggest=[]}
+ function results(x){html('results',x);el('results').hidden=false}
+ function listSuggestions(arr,pre=''){
+  suggest=arr;
+  results(pre+arr.map((s,i)=>button('result-'+i,`<span class="fill">${esc(s.label)}<small>${esc(s.detail||'')}</small></span>`,'pin')).join('')+button('dismiss',T('关闭','Close'),'x','plain tiny'))
+ }
+ async function request(url,ms){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{let r=await fetch(url,{signal:c.signal,credentials:'omit'});if(!r.ok)throw new Error('Network');return await r.json()}finally{clearTimeout(t)}
+ }
+ function searchFail(){
+   results(`<p>${T('没找到地点或服务暂不可用。试试当地地名加城市、输入经纬度，或直接在地图上圈选。','No match or service unavailable. Try a place plus city, coordinates, or draw on the map.')}</p>`+button('dismiss',T('回到地图','Back to map'),'map'))
+ }
+ function usePlace(s){
+   if(s.ap)apply(s.ap);
+   const a=s.idx!=null?seedZone(s.idx):{name:s.label,anchor:s.p,rad:E.radius(opt.time),theme:s.theme||'any'};
+   if(s.ap?.theme&&!(s.idx===1&&s.ap.theme==='park'))a.theme=s.ap.theme;
+   setZone(a);if(s.ap?.age||s.ap?.time||s.ap?.level!=null||s.ap?.tags?.some(Boolean))toast(T('已更新地点和设置，请核对。','Place and settings updated. Review below.'))
+ }
+ async function geocode(place,ap){
+  if(!place||place.length>92){searchFail();return}
+  const id=++queryId;results(`<p>${T('正在查找地点…','Finding places…')}</p>`);
+  try{
+   const data=await request('https://photon.komoot.io/api/?limit=6&q='+encodeURIComponent(place),6100);
+   if(id!==queryId)return;
+   const arr=(data.features||[]).map(f=>{
+     const p=f.properties||{},[lon,lat]=f.geometry.coordinates;
+     const name=p.name||p.city||p.street;
+     const t=p.osm_value||'';
+     return {label:name,p:[lat,lon],ap,theme:ap.theme||(/park|garden|playground/.test(t)?'park':/wood|forest/.test(t)?'forest':/beach|coast/.test(t)?'coast':'city'),detail:[p.street,p.city,p.state,p.country].filter((x,i,a)=>x&&x!==name&&a.indexOf(x)===i).join(' · ')}
+   }).filter(o=>o.label&&o.p.every(Number.isFinite)&&Math.abs(o.p[0])<85.05&&Math.abs(o.p[1])<=180);
+   if(!arr.length){searchFail();return}
+   listSuggestions(arr)
+  }catch{if(id===queryId)searchFail()}
+ }
+ function submitted(q){
+   cancelSearch();q=q.trim();
+   if(!q){listSuggestions(E.spots.map((a,i)=>({idx:i,label:a[lang],detail:a[5]})),`<p>${T('试试地点，或输「带 8 岁孩子去雨林玩 10 分钟，怕吵」','Try a place or “El Yunque, age 8, 10 min, quiet”')}</p>`);return}
+   let coord=q.match(/^([+-]?\d+(?:\.\d+)?)[,，\s]+([+-]?\d+(?:\.\d+)?)$/);
+   if(coord){
+    if(Math.abs(+coord[1])>85.05||Math.abs(+coord[2])>180){searchFail();return}
+    return usePlace({p:[+coord[1],+coord[2]],label:T('坐标选区','Coordinates')})
+   }
+   const ap=E.parse(q);
+   const ids=E.spots.map((s,i)=>new RegExp(s[6],'i').test(q)?i:-1).filter(i=>i>=0);
+   if(!ids.length&&/^(?:我想|我们|带|去|想去|\d|小孩|走|逛|雨林|在|玩|孩子|岁|到|游|，|、|\s|[一二三四五六七八九十])+/.test(q)&&q.includes('雨林')&&!/亚马逊|西双|热带|墨西哥|巴西|夏威夷|海南/.test(q))ids.push(3);
+   let generic=/^(?:纽约[ ·的]*中央公园|中央公园|纽约|nyc|new york(?: city)?|savannah|charleston|查尔斯顿|萨凡纳|波多黎各|puerto rico|雨林|rainforest|central park)$/i.test(q);
+   if(!ids.length&&generic)ids.push(/rico|雨林|rainforest|波多/.test(q.toLowerCase())?3:0);
+   const custom=ap.time||ap.age||ap.level!=null||ap.tags.some(Boolean);
+   if(ids.length===1&&(!generic&&(/pineapple fountain|forsyth park|el yunque|乔[· ]?赖利|菠萝喷泉|福赛斯公园|贝塞斯达喷泉|bethesda fountain|波多黎各.{0,6}雨林|纽约中央公园|central park.{0,4}nyc/i.test(q)||(custom&&ids[0]!==1&&ids[0]!==2)))){
+    return usePlace({idx:ids[0],ap})
+   }
+   const clean=q.replace(/^(?:我(?:想|们)?(?:要|想)?|带着?|跟|和|一个|[0-9到至、~–-]+岁(?:的)?|小孩|孩子|想要|在|去|走走|想去|到|请帮我|let['’]s |we want to |take me to |go to |walk (?:in|at|around) |in |at |\s)+/i,'').split(/(?:[，。；!！]|(?:散步|逛逛|附近|转转|游玩|步行|玩\d|走\d|适合|怕吵|带\d|有\d|简单一点|分钟|[，, ]+(?:(?:with|for|age|quiet|hard|easy|slow|no|kids)\b|\d+\s*(?:min|岁))))/i)[0].trim();
+   const edited=/孩子|岁|特殊|诊断|轮椅|autis|adhd|age[s ]|[0-9] *min|恐|不想|怕|安静|简单|难度|休息|需要|安靜|quiet|mobility|wheelchair|disab/i.test(clean)?'':clean;
+   if(ids.length||custom||q.length>75||edited!==q||/请|我|带|我们| with | walk |want|for my /i.test(q)){
+    const body=`<p>${custom?T('已识别部分偏好，选地点后生效。','Preferences detected. Choose a place to apply them.'):T('确认要找的地点','Confirm the place to find')}</p>`;
+    const arr=ids.map(i=>({idx:i,label:E.spots[i][lang],detail:E.spots[i][5],ap}));
+    if(custom)arr.push({here:true,label:T('沿用当前选区','Keep this area'),ap,detail:title(zone())});
+    loaded.ap=ap;
+    listSuggestions(arr,body+`<div class="row" style="padding:6px"><input class="fill" id="placeOnly" value="${esc(edited.slice(0,90))}" maxlength="92" placeholder="${T('仅输入地名','Place only')}" aria-label="${T('仅地名','Place only')}"><button type="button" class="tint" data-act="lookup" style="width:auto">${T('查地名','Find')}</button></div><p class="help">${T('此栏只填地名，将发给 Photon 搜索。','Only enter a place here. It goes to Photon search.')}</p>`);
+    el('placeOnly').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();geocode(e.target.value.trim(),loaded.ap)}};
+    return
+   }
+   geocode(q,ap)
+ }
+ const nearCache=new Map();
+ async function nearby(s,o){
+  const r=Math.min(520,Math.ceil(E.limit(o)/2.7),s.poly?520:s.rad);
+  if(!r)return [];
+  const lat=s.anchor[0].toFixed(5),lon=s.anchor[1].toFixed(5),around=`(around:${r},${lat},${lon})`,key=around;
+  if(nearCache.has(key))return E.geoList(nearCache.get(key),s);
+  const query=`[out:json][timeout:6];(nwr["tourism"~"^(artwork|information|museum)$"]${around};nwr["historic"~"^(monument|memorial|building)$"]${around};nwr["amenity"~"^(clock|library|fountain)$"]${around};nwr["leisure"~"^(park|garden|playground)$"]${around};node["amenity"="bench"]${around};node["natural"="tree"]["name"]${around};);out center qt 100;`;
+  const j=await request('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query),5200);
+  if(!j.elements||j.remark&&!j.elements.length)throw Error();
+  if(nearCache.size>15)nearCache.delete(nearCache.keys().next().value);nearCache.set(key,j);return E.geoList(j,s)
+ }
+ function generate(fresh=true){
+  const s=zone();opt.lang=lang;opt.theme=s.theme;
+  if(!fresh){finishPlan();return}
+  const hasPreset=E.spots.some((a,i)=>E.contains(s,a.slice(2,4))&&E.dist(s.anchor,a.slice(2,4))*2.7<=E.limit(opt)&&(!opt.tags[4]||i===3));
+  live=[];usedNet=false;loaded.failed=false;
+  if(hasPreset||opt.tags[2]){finishPlan();return}
+  const id=++job;mode='waiting';cancelSearch();map.modeSet('pan');
+  el('area').inert=true;
+  html('panel',`<div class="wait">${fox(86)}<div class="spin"></div><h2>${T('在圈内找线索…','Looking inside your area…')}</h2><p class="help">${T('正在查找公共地图上的地标。也可以直接玩观察题。','Looking for mapped landmarks. You can play observation clues right away.')}</p>${button('noNet',T('直接玩观察题','Use observation clues'),'eye','outline')}${button('cancel',T('返回设置','Edit settings'),'pen','plain')}</div>`);
+  html('bar','');jumpToPanel();
+  nearby(s,opt).then(list=>{if(id!==job)return;live=list;usedNet=true;finishPlan()}).catch(()=>{if(id!==job)return;loaded.failed=true;finishPlan()})
+ }
+ function finishPlan(){
+  job++;geoId++;el('area').inert=false;mode='review';plan=P.choose(zone(),opt,live,pickSeed());header();reviewPanel();map.update();scrollTop()
+ }
+ function reviewPanel(){
+  const g=plan.game,loc=plan.list.filter(x=>x.place),points=loc.filter((a,i,arr)=>arr.findIndex(b=>String(b.place.p)===String(a.place.p))===i);
+  const details=opt.tags[2]?T('原地观察，无需移动。','One spot, no walking needed.'):loc.length?T('编号表示观察目标，可调整顺序。请由大人现场选路。','Numbers mark targets. Adults choose the order and paths on site.'):loaded.failed?T('地标服务暂不可用。已改为选区内的观察题，不要求去特定地点。','Landmarks unavailable. Play observation clues anywhere in the area.'):T('这局只找身边的细节，不要求去指定地标。','Observe your surroundings. No specific stops required.');
+  html('panel',`<div class="between">${button('edit',T('修改设置','Edit'),'pen','tiny tint')}${button('reroll',T('换一组','Shuffle'),'refresh','tiny outline')}</div>
+  <div style="margin:17px 0 8px"><h1>${T('寻宝清单','Your hunt')}</h1><p class="help" style="margin-top:7px">${esc(title(zone()))} · ${opt.age.join('–')}${T(' 岁',' yrs')} · ${txt(levels[opt.level])}</p></div>
+  <div class="miles"><span class="tag">${I('clock',17)}${min(g.t)}</span><span class="tag">${g.c.length} ${T('个任务','clues')}</span>${points.length?`<span class="tag">${points.length} ${T('处地标','landmarks')}</span>`:''}</div>
+  ${note(details+(plan.length>0&&points.length?T(' 下方标记仅供远观，未核实步行路线。',' Pins are for viewing only. Paths are unverified.'):'') )}
+  <p class="byline">${T('预估时间包括步行和找线索。点题目左侧图标可看地图位置，不合适就换一道。','Time includes walking and looking. Tap a mapped clue icon to locate it, or swap the clue.')}</p>`+
+  plan.list.map((v,i)=>{
+   const a=P.info(g,i,lang),p=v.place;
+   return `<div class="line">${p?button('zoom-'+i,bag(a.icon,i),'','',`aria-label="${T('标记位置','Locate')} ${i+1}"`):bag(a.icon,i)}<div class="fill"><h3>${i+1}. ${esc(a.title)}</h3>
+   <small>${p?I('pin',15)+' '+esc(p.n||T('地图标记','Mapped feature'))+' · '+(Math.round(E.dist(zone().anchor,p.p)))+' m':T('随处观察','Look around')}</small><p>${esc(a.task)}</p>${a.more?`<small>${esc(a.more)}</small>`:''}</div>${iconBtn('swap-'+i,T('换一题','Swap clue'),'refresh','outline')}</div>`
+  }).join('')+`<div class="stack byline"><p>${T('米数为距起点的直线估算，非导航距离。任务可以跳过，不需要接近水边、车辆或进入私人区域。','Distances are straight lines from the start. Skip any clue. Stay away from traffic, water edges and private areas.')}</p>${button('print',T('打印任务清单','Print this list'),'file','outline')}</div>`);
+  html('bar',`<div class="row">${button('share',T('发到手机','Share'),'share','outline')}${button('start',T('开始寻宝','Play now'),'play','primary fill')}</div>`)
+ }
+
+
+ const vaultKey='trailpop-hunts-1';
+ let memory=[],canSave=true;
+ function loadSaved(){
+  if(!canSave)return memory;
+  try{
+   const a=JSON.parse(localStorage.getItem(vaultKey)||'[]');
+   return Array.isArray(a)?a.filter(v=>v&&P.valid(v.g)&&typeof v.id==='string'&&v.id===P.encode(v.g)&&Array.isArray(v.arr)&&P.valid({...v.g,c:v.arr})&&v.arr.length===v.g.c.length&&Array.isArray(v.log)&&v.log.length<=v.arr.length&&v.log.every(b=>[0,1].includes(b))).slice(0,12):[]
+  }catch{canSave=false;return memory}
+ }
+ function saveList(a){memory=a.slice(0,12);try{localStorage.setItem(vaultKey,JSON.stringify(memory))}catch{canSave=false}}
+ function remember(){if(!playing)return;const a=loadSaved().filter(p=>p.id!==playing.id);saveList([playing,...a])}
+ function library(){
+  const a=loadSaved();
+  modal(T('我的寻宝','My hunts'),`<p class="help">${canSave?T('只在这个浏览器保存最近 12 局，换设备不会同步。','Up to 12 games in this browser. Progress stays here.'):T('此浏览器未允许保存，关闭网页后进度会丢失。','Storage blocked. Progress lasts only on this page.')}</p>`+(a.length?a.map((p,i)=>`<div class="saved"><h3>${esc(p.g.c.find(x=>x[1])?.[1]||P.info(p.g,0,lang).title)}</h3><small>${min(p.g.t)} · ${p.log.length}/${p.g.c.length} ${T('已探索','explored')}</small><div class="row">${button('resume-'+i,p.log.length===p.g.c.length?T('看结果','Results'):T('继续','Resume'),'play','solid tiny')}${button('send-'+i,T('分享','Share'),'share','outline tiny')}${button('erase-'+i,T('删除','Delete'),'x','tiny')}</div></div>`).join(''):`<div class="wait" style="min-height:200px">${fox(68)}<p>${T('开始寻宝后，进度会出现在这里。','Start a hunt to see it here.')}</p></div>`)+button('close',T('返回','Close'),'','tint wide'))
+ }
+ const linkFor=id=>location.origin+location.pathname+'#hunt='+id;
+ function share(g){
+  loaded.shared=g;
+  modal(T('把游戏带上手机','Play on a phone'),`<p class="help">${T('游戏不含选区坐标、年龄或原始输入。链接持有人能看到题目和选中的公开地标，线索本身也可能透露地点。','No drawn coordinates, exact ages or notes. Anyone with the link can see clues and included public landmarks. Clues may reveal the area.')}</p>
+  ${g.c.some(x=>x[1])?`<label class="check"><input id="hiddenNames" type="checkbox">${T('隐藏地标名','Hide landmark names')}</label>`:''}
+  ${online?`<div id="qr"></div><input readonly id="copyText" aria-label="${T('游戏链接','Game link')}"><div class="row">${button('copy',T('复制链接','Copy link'),'share','primary fill')}${navigator.share?button('native',T('分享','Share'),'','outline'):''}</div>`:`<p class="notice">${T('当前是文件版。下载这一局的网页，发给家人用浏览器打开。在线版可用二维码。','This is a file. Download this game and open it in a browser. QR sharing works on a hosted page.')}</p>`}
+  <div style="margin-top:12px">${button('download',T('下载本局网页','Download this game'),'file','wide tint')}</div><p class="help">${T('接收方从第一题开始，设备之间不共享进度。','The recipient starts fresh on a new device.')}</p>`);
+  if(el('hiddenNames'))el('hiddenNames').onchange=refreshShare;
+  refreshShare()
+ }
+ function refreshShare(){
+  const g=loaded.shared,hide=el('hiddenNames')?.checked;
+  loaded.token=P.encode({...g,l:lang,c:g.c.map(([k,n])=>[k,hide?'':n])});
+  if(!online)return;
+  const link=linkFor(loaded.token);
+  el('copyText').value=link;
+  html('qr',qrFor(link)||`<p class="help">${T('请复制下方链接。','Copy the link below.')}</p>`)
+ }
+ function download(){
+   const s=source.replace(/<html\b/,`<html data-game="${loaded.token}"`);
+   const url=URL.createObjectURL(new Blob([s],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='TrailPop-hunt.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
+ }
+ function enter(g,resume=false,intro=true){
+   if(!P.valid(g))return;
+   close();cancelSearch();job++;geoId++;el('area').inert=false;
+   mode='play';const id=P.encode(g),old=loadSaved().find(a=>a.id===id);
+   if(resume)lang=g.l;
+   playing=resume&&old?old:{g,id,arr:g.c.map(a=>a.slice()),log:[]};
+   ui={intro,rest:false};stage=0;header();
+   if(online&&location.hash!=='#hunt='+id)try{history.replaceState(null,'','#hunt='+id)}catch{}
+   if(!intro)remember();showPlay()
+ }
+ function stopVoice(){try{window.speechSynthesis?.cancel()}catch{}}
+ function speak(){
+  if(!('speechSynthesis'in window)){toast(T('这台设备不支持朗读。','Speech is unavailable here.'));return}
+  stopVoice();
+  const s=new SpeechSynthesisUtterance(el('readable').innerText);
+  s.lang=T('zh-CN','en-US');s.rate=.9;
+  s.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast(T('朗读暂不可用。','Speech unavailable.'))};speechSynthesis.speak(s)
+ }
+ function showPlay(){
+  const {g,arr,log}=playing,i=log.length,n=arr.length,got=log.reduce((a,b)=>a+b,0),complete=i===n;
+  stopVoice();
+  const guard=T('和大人一起走，停稳再看屏幕。不方便就换题。','Stay with an adult. Stop to read. Swap anything tricky.');
+  const badges=`<div class="miles"><span class="tag">${I('clock',17)}${min(g.t)}</span><span class="tag">${n} ${T('个任务','clues')}</span>${g.b?`<span class="tag">${T('原地观察','Stay put')}</span>`:''}</div>`;
+  let top='',body='';
+  if(ui.intro&&!complete){
+    const loc=[...new Set(arr.map(x=>x[1]).filter(Boolean))];
+    body=`<div class="center">${art()}<h1>${T('狐狸的寻宝地图','The fox’s treasure map')}</h1>${badges}<p class="subdued">${T('我是小橘！帮我找回地图上丢失的印章，每找到一条线索，就能收集一枚。','I’m Pip! Help me fill my map. Each discovery earns a field stamp.')}</p>
+    ${loc.length?`<div class="bonus"><b>${T('先和大人确认地点','Check these places together')}</b><p style="overflow-wrap:anywhere">${loc.map(esc).join(' · ')}</p></div>`:''}
+    <p class="byline">${T('只走大人确认的路。不用靠近水面或车道，不摘、不碰，不用拍照。','Use paths your adult chooses. Stay back from traffic and water. No picking, touching or photos.')}</p>
+    ${button('begin',i?T('继续寻宝','Keep exploring'):T('出发找线索','Start exploring'),'compass','gold wide')}
+    ${i?button('again',T('从头开始','Restart'),'refresh','plain wide'):''}</div>`
+  }else if(complete){
+    const any=got>0;
+    body=`<div class="center">${art(any)}<h1>${any?(got===n?T('地图集齐啦！','Map complete!'):T('收获满满！','Look what you found!')):T('完成了这次尝试','A good try')}</h1>
+    <p class="task">${T('收集了 ','You earned ')}${got} / ${n}${T(' 枚印章',' stamps')}</p>
+    <div class="prizes">${arr.map((x,k)=>log[k]?bag(P.bank[x[0]].icon,k):'').join('')}</div>
+    <p>${any?T('闭上手机，带大人找一遍你最喜欢的细节吧。','Put the screen away. Show your favorite discovery to your grown-up.'):T('换个地方，或者选原地观察，再试一次吧。','Try again in a different spot or use stay-put mode.')}</p>
+    <div class="bonus">${arr.map(([k],j)=>`<div class="played">${I(log[j]?'ok':'minus',19)}<b class="fill">${esc(P.info(g,j,lang,arr).title)}</b><small>${log[j]?T('已找到','Found'):T('已跳过','Skipped')}</small></div>`).join('')}</div>
+    <div class="stack">${button('again',T('再玩一遍','Play again'),'refresh','primary wide')}${button('home',T('创建新寻宝','New hunt'),'map','outline wide')}</div></div>`
+  }else{
+    const a=P.info(g,i,lang,arr),bonus=a.more&&!g.j;
+    top=`<div class="between"><b>${T('线索','Clue')} ${i+1} / ${n}</b><span class="row strong">${I('medal')}${got} ${T('枚印章','stamps')}</span></div><div class="steps" role="progressbar" aria-label="${T('进度','Progress')}" aria-valuemin="0" aria-valuenow="${i}" aria-valuemax="${n}">${arr.map((_,j)=>`<div class="${j<i?log[j]?'got':'skip':j===i?'now':''}"></div>`).join('')}</div>`;
+    if(ui.rest){
+     body=`<div class="center">${art()}<h1>${T('停下来歇一歇','Time for a breather')}</h1><p class="task">${T('找个舒服的地方，和大人一起喝口水。','Find a comfortable place. Take a water break together.')}</p>${button('ready',T('准备好了','Ready'),'play','gold wide')}</div>`
+    }else if(ui.award){
+     body=`<div class="center">${art(true)}<h1>${T('拿到一枚印章！','Stamp collected!')}</h1><div class="prizes">${bag(a.icon,i)}</div><p class="task">${esc(a.title)}</p>${button('next',i+1===n?T('打开宝箱','Open the treasure'):T('下一条线索','Next clue'),'flag','gold wide')}</div>`
+    }else{
+     const quiz=stage===2&&a.quiz,step=stage===1;
+     body=`<div class="between">${bag(a.icon,i,'stamp')}${!g.q&&'speechSynthesis'in window?button('speak',T('听题','Listen'),'sound','tint'):''}</div>
+     <div id="readable">
+     ${a.name&&!a.quiz?`<p class="tag" style="margin-bottom:13px">${I('pin',17)}${esc(a.name)}</p>`:''}
+     <h1>${esc(a.title)}</h1>
+     <p class="task">${esc(quiz?a.quiz.q:step?a.more:a.task)}</p>
+     ${!quiz&&!step&&bonus?`<div class="bonus">${esc(a.more)}</div>`:''}
+     ${ui.hint?`<p class="notice" style="margin-bottom:14px">${esc(a.hint)}${a.quiz&&a.name?' · '+esc(a.name):''}</p>`:''}
+     </div>
+     ${quiz?`<div class="options">${a.quiz.choices.map(o=>button('answer-'+o.key,esc(o.label),'',ui.tried===o.key?'tried':'')).join('')}${ui.tried!=null?`<p role="status" class="help">${T('再观察一下，可以重选或看提示。','Take another look. Try again or use a hint.')}</p>`:''}</div>`:button('found',step?T('想好了','Got it'):T('找到了','I found it'),'ok','gold wide')}
+     <div class="between" style="margin-top:15px">${button('hint',ui.hint?T('收起提示','Hide hint'):T('看提示','Hint'),'light','tint')}${button('replace',T('换一道','Swap'),'refresh','tiny plain')}${button('skip',T('跳过','Skip'),'','tiny plain')}</div>`
+    }
+   }
+   html('play',`<section>${top}<div class="playcard">${body}</div>${complete?'':`<div class="safetip">${guard}</div>`}${!canSave?`<p class="safetip">${T('当前浏览器不支持保存进度。','Progress cannot be saved here.')}</p>`:''}</section>`);window.scrollTo(0,0)
+ }
+ function next(found){
+   const {g,log,arr}=playing;if(log.length>=arr.length)return;
+   log.push(found?1:0);ui={rest:g.r&&log.length%2===0&&log.length<arr.length};stage=0;remember();showPlay()
+ }
+ function pause(){
+  stopVoice();
+  modal(T('歇一会儿','Take a break'),`<div class="stack"><p class="help">${canSave?T('已完成的题目保存在这个浏览器里。','Finished clues stay in this browser.'):T('进度只能保留到本页关闭前。','Progress lasts only while this page is open.')}</p>${button('close',T('继续','Continue'),'play','primary')}${plan?button('returnPlan',T('回到家长清单','Parent checklist'),'file','outline'):''}${button('edit',T('回到地图','Back to map'),'map','outline')}</div>`)
+ }
+
+
+ function help(){
+  const p=mode==='play';
+  modal(T('怎么玩','How it works'),`<div class="stack">
+  ${p?'':`<h3>${T('选一片区域','Pick your patch')}</h3><p>${T('搜地点或输入经纬度，也能用手指画圈。先选「移动」拖动地图，双指缩放。选「手绘圈选」一笔画完，或点一下自动画圆。','Search by name or coordinates. Use Move to drag, pinch to zoom. Choose Draw and trace a loop, or tap once for a circle.')}</p><p>${T('「放起点」可在手绘范围内改起点；点在外面会重新画圆。「加选区」能保留不同地点，分别出题。','Start moves the anchor inside a drawn loop. Tapping outside resets the circle. Add an area to plan another independent hunt.')}</p>
+  <h3>${T('用一句话试试','Try one sentence')}</h3><p>${T('“带 8 到 10 岁孩子去波多黎各雨林散步 10 分钟，简单、安静。” 系统只匹配部分关键词，请核对年龄、时长、难度与场景。','“El Yunque, ages 8–10, 10 minutes, easy, quiet.” Only selected keywords are recognized. Check the settings after search.')}</p>`}
+  <h3>${T('和大人一起找','Explore together')}</h3><p>${T('观察题自己确认，有选项的题答对后拿章。无需拍摄、触摸或进入建筑物。缺少目标就换题，随时可以暂停。','Check off observations yourself. Solve multiple-choice clues to earn stamps. No camera, touching or entering buildings. Swap or pause at any time.')}</p>
+  ${note(T('家长需全程陪同并核对路径、开放状态和无障碍条件。地图范围只限制地标搜索，不提供步行导航或越界提醒。','Adults supervise, check opening hours and choose accessible paths. The area filters targets only. No walking navigation or boundary alerts.'))}
+  <p class="help">${T('题库和进度在本设备运行。地图用 OpenStreetMap，地名搜索用 Photon，地标查询用 Overpass。查询时会发送相应地名或地图范围。请勿输入姓名、住址、诊断或其他隐私。','Clues and progress stay on this device. OpenStreetMap serves maps, Photon searches places, and Overpass looks for features. These receive the relevant search or area. Keep names, home addresses and medical details out.')}</p>
+  <p class="help"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">${T('地图纠错','Report an issue')}</a></p>
+  ${button('close',T('知道了','Got it'),'ok','primary')}</div>`)
+ }
+ function locate(){
+  if(!navigator.geolocation){toast(T('无法使用定位，请搜索或画圈。','Location unavailable. Search or draw.'));return}
+  const task=++geoId;toast(T('正在请求一次定位…','Requesting your location…'));
+  navigator.geolocation.getCurrentPosition(pos=>{
+   if(task===geoId&&mode==='edit')setZone({anchor:[pos.coords.latitude,pos.coords.longitude],name:T('我的位置','My location'),theme:'any',rad:E.radius(opt.time)})
+  },()=>{if(task===geoId)toast(T('未获取位置，请搜索或画圈。','No location. Search or draw instead.'))},{timeout:7600,maximumAge:30000})
+ }
+ el('search').onsubmit=e=>{e.preventDefault();el('query').blur();submitted(el('query').value)};
+ el('gps').onclick=()=>modal(T('用我的位置','Use my location'),`<div class="stack"><p>${T('只定位一次。底图和地标查询会请求附近区域，不启用持续跟踪。也可自己画圈。','Get your location once. Map services see the nearby area. No continuous tracking. Drawing works too.')}</p>${button('locate',T('定位一次','Locate once'),'locate','primary')}${button('close',T('取消','Cancel'),'','plain')}</div>`);
+ el('query').oninput=cancelSearch;
+ el('query').onfocus=()=>{if(!el('query').value)submitted('')};
+ document.addEventListener('pointerdown',e=>{if(!el('searchbox').contains(e.target))cancelSearch()});
+ el('dlg').addEventListener('click',e=>{if(e.target===el('dlg')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){cancelSearch();if(mode==='edit')map.modeSet('pan')}});
+ el('panel').onchange=e=>{
+  const x=e.target,d=+x.value;
+  if(x.dataset.tag!=null){opt.tags[+x.dataset.tag]=x.checked;advanced=true}
+  else if(x.id==='theme'){zone().theme=x.value;advanced=true}
+  else if(x.id==='minage')opt.age=[d,Math.max(opt.age[1],d)];
+  else if(x.id==='maxage')opt.age=[Math.min(opt.age[0],d),d];
+  else if(x.id==='duration')timeSet(d);
+  else if(x.id==='radius'){zone().rad=d||E.radius(opt.time);zone().fixed=!!d}
+  else return;
+  editPanel();map.fit()
+ };
+ async function act(key){
+  const [what,v]=key.split('-'),j=Number(v);
+  if(what==='close'){close();return}
+  if(what==='help')return help();
+  if(what==='locate'){close();locate();return}
+  if(what==='lang'){
+   lang=1-lang;opt.lang=lang;cancelSearch();header();
+   if(mode==='play')showPlay();
+   else if(mode==='waiting'){el('area').inert=false;edit()}
+   else{if(mode==='review')reviewPanel();else editPanel();map.update()}
+   return
+  }
+  if(what==='home'){if(mode==='play'&&playing.log.length<playing.arr.length)return pause();el('area').inert=false;edit(true);return}
+  if(what==='edit'||what==='cancel'){el('area').inert=false;edit(true);return}
+  if(what==='saved')return library();
+  if(what==='resume'){const p=loadSaved()[j];if(p){plan=null;enter(p.g,true,false)}return}
+  if(what==='erase'){const a=loadSaved();if(a[j])modal(T('删除这局进度？','Remove progress?'),`<div class="stack">${button('eraseOK-'+j,T('仅从本机删除','Remove from this device'),'x','outline')}${button('saved',T('保留','Keep'),'','tint')}</div>`);return}
+  if(what==='eraseOK'){saveList(loadSaved().filter((_,i)=>i!==j));return library()}
+  if(what==='send'){const p=loadSaved()[j];if(p)share(p.g);return}
+  if(what==='copy'){
+    let x=el('copyText');
+    try{await navigator.clipboard.writeText(x.value);x.select();const b=document.querySelector('[data-act="copy"]');if(b)b.textContent=T('已复制','Copied')}
+    catch{x.select();x.setSelectionRange(0,x.value.length);const b=document.querySelector('[data-act="copy"]');if(b)b.textContent=T('长按框内复制','Select and copy')}
+    return
+  }
+  if(what==='native'){try{await navigator.share({title:'TrailPop',url:linkFor(loaded.token)})}catch{}return}
+  if(what==='download')return download();
+  if(what==='share')return share(plan.game);
+  if(what==='returnPlan'){close();stopVoice();mode='review';header();reviewPanel();map.update();scrollTop();try{history.replaceState(null,'',location.pathname+location.search)}catch{}return}
+  if(mode==='play'){
+    const {g,arr,log}=playing,i=log.length;
+    if(what==='pause')return pause();
+    if(what==='begin'){ui={};remember();showPlay();return}
+    if(what==='again'){if(i&&i<arr.length)return modal(T('重新开始？','Restart?'),`<div class="stack">${button('resetOK',T('重置这局进度','Restart this hunt'),'refresh','primary')}${button('close',T('取消','Cancel'),'','outline')}</div>`);return enter(g,false,false)}
+    if(what==='resetOK')return enter(g,false,false);
+    if(!arr[i])return;
+    const a=P.info(g,i,lang,arr);
+    if(what==='speak')return speak();
+    if(what==='hint'){ui.hint=!ui.hint;showPlay();return}
+    if(what==='ready'){ui.rest=false;showPlay();return}
+    if(what==='replace'){arr[i]=P.alt(g,i,arr);ui={};stage=0;remember();showPlay();return}
+    if(what==='skip')return next(false);
+    if(what==='answer'&&stage===2){if(j===0)ui.award=true;else ui.tried=j;showPlay();return}
+    if(what==='next'&&ui.award)return next(true);
+    if(what==='found'){if(!stage&&g.j&&a.more)stage=1;else if(a.quiz)stage=2;else ui.award=true;showPlay();return}
+    return
+  }
+  if(what==='noNet'){finishPlan();return}
+  if(what==='reroll'){generate(false);return}
+  if(what==='start'){enter({...plan.game,l:lang});return}
+  if(what==='print'){window.print();return}
+  if(what==='swap'){const g=plan.game;g.c[j]=P.alt(g,j,g.c);plan.list[j]={k:g.c[j][0]};plan.length=0;reviewPanel();map.paint();return}
+  if(what==='zoom'){const p=plan.list[j].place;if(p){map.focus(p.p,j);if(innerWidth<=760)el('area').scrollIntoView()}return}
+  if(what==='make'){generate();return}
+  if(what==='lookup'){geocode(el('placeOnly').value.trim(),loaded.ap);return}
+  if(what==='dismiss'){cancelSearch();return}
+  if(what==='result'){const s=suggest[j];if(s?.here){apply(s.ap);setZone(zone())}else if(s)usePlace(s);return}
+  if(what==='age'){opt.age=[[5,7],[8,10],[10,12],[12,14],[15,18]][j];customAge=false}
+  if(what==='ageToggle'){customAge=!customAge;if(!customAge&&!['5,7','8,10','10,12','12,14','15,18'].includes(String(opt.age)))opt.age=[8,10]}
+  if(what==='time'){timeSet(j);map.fit()}
+  if(what==='timeToggle'){customTime=!customTime;if(!customTime&&![10,20,30,45,60,90].includes(opt.time)){timeSet([10,20,30,45,60,90].sort((a,b)=>Math.abs(a-opt.time)-Math.abs(b-opt.time))[0]);map.fit()}}
+  if(what==='level')opt.level=j;
+  if(what==='circle'){zone().poly=null;zone().rad=E.radius(opt.time);zone().fixed=false;map.fit()}
+  if(what==='spot'){setZone(seedZone(j));scrollTop();return}
+  if(what==='zone'){active=j;setZone(zone());scrollTop();return}
+  if(what==='addArea'&&zones.length<5){
+    const s=zone();zones.push({anchor:[...s.anchor],theme:s.theme,rad:E.radius(opt.time)});active=zones.length-1;setZone(zone());scrollTop();toast(T('已保留上一片区域。搜索新地点，或移动地图后画圈。','Previous area kept. Search or move the map and draw a new loop.'));return
+  }
+  if(what==='removeArea'&&zones.length>1){zones.splice(active,1);active=Math.max(0,active-1);setZone(zone());return}
+  editPanel()
+ }
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act).catch(()=>toast(T('操作未完成，请重试。','That did not work. Try again.')))
+ });
+ map=mountMap(E,D,{el,T,html,esc,toast,zone,title,setPoint,setPoly,all:()=>zones,review:()=>mode==='review'?plan:null});
+ function route(){
+   const m=location.hash.match(/^#(demo|try)=([ncsp])(?:-(en|zh))?$/);
+   if(m){
+     lang=m[3]==='en'?1:0;let ix=E.spots.findIndex(s=>s[7]===m[2]);timeSet(10);zones=[seedZone(ix)];active=0;
+     opt.lang=lang;opt.theme=zone().theme;
+     if(m[1]==='try'){edit();return}
+     plan=P.choose(zone(),opt,[],5462+ix);enter(plan.game,true,true);return
+   }
+   const hash=location.hash.startsWith('#hunt=')?location.hash.slice(6):document.documentElement.dataset.game;
+   if(hash){const g=P.decode(hash);if(g){plan=null;enter(g,true,true);return}}
+   edit();if(hash)toast(T('这条游戏链接不完整，请重新分享。','Incomplete game link. Ask for a new one.'))
+ }
+ window.addEventListener('hashchange',route);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+ route()
+
+})();</script></body></html>
