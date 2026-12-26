@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>中美时间与农历 · Tian Liao</title><meta name="description" content="对照纽约和北京时间，寻找通话时段，换算农历生日。"><link rel="canonical" href="https://tianliao.me/time/">
+<meta property="og:title" content="中美时间与农历 · Tian Liao"><meta property="og:description" content="对照纽约和北京时间，寻找通话时段，换算农历生日。"><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/time/">
+<link rel="icon" href="/site-backups/tools/logo.svg"><link rel="stylesheet" href="/site-backups/tools/portal.css?v=6"><script src="/site-backups/tools/portal.js?v=6" defer></script><link rel="stylesheet" href="/site-backups/tools/utility.css"><link rel="stylesheet" href="/site-backups/tools/time/page.css"><script defer src="/site-backups/tools/utility.js"></script><script defer src="/site-backups/tools/time/calendar.js"></script><script defer src="/site-backups/tools/time/page.js"></script></head>
+<body><div class="wrap"><a class="sr skip" href="#main">跳至内容</a><header class="head"><a class="logo" href="/site-backups/"><img width="37" height="37" alt="" src="/site-backups/tools/logo.svg">Tian Liao</a><nav class="nav"><a href="https://tianliao.me/work/" class="mode" >Work</a><a href="https://tianliao.me/family/" class="mode" aria-current="page">家庭</a><a href="https://tianliao.me/catalog/" class="archive" >全部目录</a><a class="locklink" aria-label="密码专区" href="https://tianliao.me/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>密码专区</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>分享</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="https://tianliao.me/family/">家庭与生活</a><span>›</span><a href="https://tianliao.me/tools/">工具箱</a></nav><div class="kit-title"><h1>中美时间与农历</h1><p class="local">只在浏览器里处理，不上传。</p></div><section aria-label="世界时钟" class="stack">
+  <div class="clocks" id="clocks"></div>
+  <div class="bar add-city">
+    <p id="dst"></p>
+    <div class="rail"><select id="city" aria-label="选择其他城市"></select><button id="add">添加城市</button></div>
+  </div>
+</section>
+<div class="tabs" role="tablist" aria-label="时间工具">
+  <button role="tab" id="planTab" aria-selected="true" aria-controls="planner">通话时间</button>
+  <button role="tab" id="calTab" aria-selected="false" aria-controls="calendar" tabindex="-1">农历换算</button>
+  <button role="tab" id="listTab" aria-selected="false" aria-controls="dates" tabindex="-1">生日清单</button>
+</div>
+<section class="panel stack" role="tabpanel" aria-labelledby="planTab" id="planner">
+  <div class="bar"><h2>找一个都方便的时间</h2><div class="rail"><label>纽约日期<input type="date" id="planDate" min="2000-01-01" max="2100-12-31"></label><button id="todayPlan">今天</button></div></div>
+  <div class="choices">
+    <div class="group"><label>纽约 · 开始<input type="time" id="nyFrom" value="08:00"></label><label>纽约 · 结束<input type="time" id="nyTo" value="22:00"></label></div>
+    <div class="group"><label>北京 · 开始<input type="time" id="bjFrom" value="08:00"></label><label>北京 · 结束<input type="time" id="bjTo" value="22:00"></label></div>
+  </div>
+  <p class="hint" id="dayLabel"></p>
+  <div class="timeline" id="hours" aria-label="纽约和北京的 24 小时对照"></div>
+  <div class="key"><span>上排纽约，下排北京</span><span class="green">双方都合适</span><span>+1 表示北京次日</span></div>
+  <p id="overlap"></p>
+  <div class="chosen"><label>纽约通话时间<input type="time" id="when"></label><label hidden id="foldBox">重复时段<select id="fold"><option value="0">第一次</option><option value="1">第二次</option></select></label><p class="callout" role="status" id="moment"></p></div>
+  <p class="hint">点击任意小时，或直接输入分钟。时段含起点、不含终点。结束早于开始表示跨夜，起止相同表示全天。夏令时跳过的时刻不可选，重复的时刻可以选择第几次。</p>
+</section>
+<section class="twins" role="tabpanel" aria-labelledby="calTab" id="calendar" hidden>
+  <div class="panel stack">
+    <h2>公历转农历</h2>
+    <label>公历日期<input type="date" id="solar" min="1901-01-01" max="2100-12-31"></label>
+    <div class="rail"><button class="button" id="convert">换算农历</button><button id="today">用北京今天</button></div>
+    <div id="lunar" class="callout" role="status">请选择公历日期，支持 1901–2100 年。</div>
+    <p class="hint">按北京时间的日历日期换算，干支和生肖在农历正月初一换年。</p>
+  </div>
+  <div class="panel stack">
+    <h2>农历生日转公历</h2>
+    <div class="group"><label>农历月份<select id="month"></select></label><label>农历日期<select id="day"></select></label></div>
+    <label>闰月规则<select id="leap"><option value="normal">普通月生日</option><option value="strict">闰月生日 · 只过闰月</option><option value="fallback">闰月生日 · 无闰月改过同名普通月</option></select></label>
+    <button class="button" id="find">查看今年和明年</button>
+    <div id="answers" role="status"></div>
+    <p class="hint">按北京当前公历年和次年分别列出。只过闰月时，缺该闰月的年份会跳过。选择普通月替代时，仅在对应农历年没有该闰月才替代。没有三十的月份不提前过。</p>
+    <label>称呼（选填，请勿填全名）<input type="text" maxlength="20" id="nickname" autocomplete="off" spellcheck="false" placeholder="仅保存时填写"></label>
+    <button id="store">加入生日清单</button><p class="hint">称呼、农历月日与闰月规则仅本页有效，刷新即清除，可在生日清单里清除。</p>
+    <p id="saved" role="status" class="status"></p>
+  </div>
+</section>
+<section class="panel stack" role="tabpanel" aria-labelledby="listTab" id="dates" hidden>
+  <div class="bar"><h2>农历生日清单</h2><button id="clear">清除</button></div>
+  <p class="hint">仅本页有效，刷新即清除。请勿填写全名。倒计时以北京当地日期为准。</p>
+  <div id="people" class="stack"></div><p class="status" id="storageNote" role="status"></p><button id="back">添加农历生日</button>
+</section>
+<div class="sources"><details><summary>时间与农历的计算依据 · 2026-12-13</summary>
+  <p>实时钟读取本机时间，按浏览器的时区规则换算。2024–2031 年的农历按香港天文台月首数据计算，其余日期可使用浏览器的中国历法。浏览器时区或历法数据版本可能有差异，临近午夜的新月尤其需要复核。已用香港天文台对照表检查春节、闰月及跨年日期。最终以官方要求为准。</p>
+  <a href="https://www.hko.gov.hk/tc/gts/time/conversion1_text.htm">香港天文台 · 公历与农历对照表</a><a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst">美国 NIST · 夏令时</a>
+</details></div>
+<a class="cite" href="https://tianliao.me/live/">查看两地天气与汇率</a>
+</div><section id="share" class="sharebar"><div><div><h2>分享这一页</h2><p>https://tianliao.me/time/</p></div></div>
+ <div><button type="button" class="copy" hidden data-address="https://tianliao.me/time/">复制链接</button></div></section><p class="tip tool-safety">最近核对日期 2026-12-13 · 请勿在公用电脑上处理含个人信息的文件</p></main><footer class="foot"><a href="/site-backups/">Tian Liao</a><span><a href="https://tianliao.me/family/">家庭与生活</a><a href="https://tianliao.me/work/">Work &amp; Research</a><a href="/site-backups/">首页</a></span></footer></div></body></html>

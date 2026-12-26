@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i4r1Loac1XeehXid2oMlrjhUrhLjO1HFPGU6YcS+rwI=' 'sha256-Nkl2rswhPBZEL40A3DqxYMdj6+TMZ86u5tWlo2/y8tY=' 'sha256-UDhwrGSc2Hp91uZ6FgECp0TYXSF1eWWvS7rnNSd5tEU=' 'sha256-ni7p+2L4jf4Y23lALPvPsTbn0lnyajRq1sLeKC6SEX4=' 'sha256-NXD68QbTQvCui59FCKLi/w45seMF+zt6x2BzmDkodtQ=' 'sha256-hPY6kVkMOwsTI57LJ2zxF+xxPHOvytuxCqWZ0UU2PhY=' 'sha256-AxTX2UWJdvFj9QRSN3WzKLgeBZ2941PjxfKscoYoQYM=' 'sha256-69OZr5CVis7KxNo0KbSKpfeHF1RCtY4UT8fEKw2XZkA=' 'sha256-CuyYP/SVjOcZe8A2b02nLf/5vT7OzeBBvohwKARdZNs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="data:,"><title>Tian AI Lab</title><style>:root{
+  --bg:#f6f7f9;--paper:#fff;--ink:#18213a;--muted:#58637a;--line:#dfe3ec;--subtle:#f0f3f8;
+  --accent:#4439cb;--deep:#3025ab;--pale:#efedff;--green:#08745c;--mint:#e3f6ef;--amber:#885113;--warm:#fff2d8;--coral:#f8734b;
+  --shadow:0 3px 5px #17204c04,0 12px 30px #1a254406;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;
+  font-synthesis:none;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%
+}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+body{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a,button,input,select,textarea,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,summary,select{cursor:pointer}
+button:disabled,select:disabled{opacity:.58;cursor:not-allowed}
+a{text-decoration:none}
+a:hover{color:var(--accent)}
+svg{flex-shrink:0;vertical-align:middle}
+:focus-visible{outline:3px solid #f37841;outline-offset:3px}
+main:focus{outline:none}
+input:not([type=checkbox],[type=range],[type=radio]),select,textarea{
+  appearance:none;background:#fff;border:1px solid #cfd5e2;padding:10px 13px;border-radius:10px;width:100%;min-height:44px;font-weight:450
+}
+select{appearance:auto}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0;margin:0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+label,.label{display:grid;gap:7px;font-weight:600;font-size:.88rem;align-content:start}
+label:has([type=checkbox]),label:has([type=radio]){display:flex;align-items:center;font-weight:500;gap:9px;min-height:38px}
+textarea{resize:vertical;line-height:1.65}
+::placeholder{color:#737c90}
+h1,h2,h3,h4,.title{font-weight:720;text-wrap:balance;line-height:1.25;letter-spacing:-.035em}
+h1{font-size:clamp(1.65rem,3.4vw,2.18rem)}
+h2{font-size:1.27rem}
+h3{font-size:1.06rem}
+.small,small{font-size:.82rem}
+.sub{color:var(--muted);font-size:.9rem;line-height:1.65}
+.mono,.over{font-family:ui-monospace,SFMono-Regular,"Liberation Mono",monospace;font-size:.78rem;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.over{color:var(--accent);font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:flex;gap:9px;align-items:center}
+.over:before{content:"";display:block;width:19px;height:2px;background:currentColor}
+.strong,strong{font-weight:700}
+.accent{color:var(--accent)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:16px}
+.tight{gap:8px}
+.gap{gap:24px}
+.container{width:min(1176px,100% - clamp(32px,8vw,100px));margin-inline:auto}
+main.container{padding-top:34px;min-height:calc(100vh - 178px);padding-bottom:48px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast{min-height:74px;gap:clamp(14px,3.8vw,54px)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:1.275rem;letter-spacing:-.055em;font-weight:780;white-space:nowrap;line-height:1.1}
+.brand svg{color:var(--accent)}
+.topnav{margin-right:auto}
+.mast .btn,.product-nav summary{font-size:.89rem}
+.controls{gap:12px}
+.product-nav{position:relative}
+.product-nav summary{padding:10px;display:flex;gap:5px;align-items:center;font-weight:550;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+.product-nav .pop{position:absolute;inset:100% auto auto 0;padding:8px;z-index:10;border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 15px 50px #19204720;width:max-content;max-width:min(315px,85vw);display:grid}
+.pop .btn{justify-content:flex-start}
+.btn{
+  font-size:.9rem;line-height:1.42;display:inline-flex;gap:8px;border:1px solid #d5dbe6;border-radius:10px;align-items:center;
+  justify-content:center;background:white;padding:10px 16px;min-height:43px;text-align:center;font-weight:580;max-width:100%;transition:background .16s,border-color .16s,color .16s
+}
+.btn:hover:not(:disabled){background:var(--subtle);border-color:#c1c6d6;color:var(--accent)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);padding-inline:10px}
+.btn.ghost:hover:not(:disabled){border-color:transparent}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){background:var(--deep);color:white;border-color:var(--deep)}
+.btn.soft,.btn[aria-pressed="true"]{color:var(--accent);background:var(--pale);border-color:transparent}
+.btn.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.btn.square{width:42px;padding:8px;flex-shrink:0}
+.btn.compact{min-height:35px;padding:6px 10px;font-size:.84rem}
+.btn.language{padding:7px 12px;min-height:38px}
+.btn.back{padding:0;min-height:30px;margin-bottom:12px}
+.btn.back:hover{background:none}
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:26px;background:var(--subtle);color:var(--muted);padding:4px 9px;font-size:.76rem;font-weight:590;line-height:1.45;border-radius:7px}
+.badge.ink,.icon{background:var(--pale);color:var(--accent)}
+.badge.ok,.icon.access{background:var(--mint);color:var(--green)}
+.badge.hold,.icon.sports{background:var(--warm);color:var(--amber)}
+.icon{display:inline-grid;place-items:center;width:43px;height:43px;border-radius:12px;flex-shrink:0}
+.icon.voice{background:#e9efff;color:#245bb0}
+.icon.music{background:#ffe9e4;color:#bd442d}
+.panel{padding:clamp(18px,2.35vw,30px);border:1px solid var(--line);border-radius:19px;background:var(--paper);box-shadow:var(--shadow)}
+.inset{background:var(--subtle);padding:16px;border-radius:12px}
+.note,.warning,.notice{font-size:.88rem;line-height:1.65;padding:13px 16px;border-radius:11px;background:var(--pale);color:#3d3988}
+.warning{background:var(--warm);color:#774614}
+#save-alert{margin-top:14px}
+.notice{background:var(--mint);color:#075948}
+.rule{border:0;border-top:1px solid var(--line);height:0;width:100%;margin:2px 0}
+.cols,.two,.grid3,.grid4{display:grid;gap:20px;align-items:start}
+.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tool-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.tool-heading>.row{padding-bottom:5px}
+.tool-root{display:flex;flex-direction:column;gap:20px}
+.tool-root .row h2{margin-right:auto}
+details:not(.product-nav)>summary{font-weight:600;padding-block:8px;color:var(--ink)}
+details:not(.product-nav)[open]>summary{margin-bottom:6px}
+dialog{padding:24px;border:1px solid var(--line);border-radius:18px;max-width:min(680px,94vw);width:100%;max-height:86vh;color:var(--ink);box-shadow:0 25px 80px #141b4433}
+dialog::backdrop{background:#18213a66;backdrop-filter:blur(3px)}
+dialog form{margin-bottom:14px}
+.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:#18213a;box-shadow:var(--shadow);max-width:90vw;width:max-content;padding:13px 20px;border-radius:14px;pointer-events:none;font-size:.93rem}
+.toast.bad{background:#8c3527}
+.skip{position:fixed;top:-200px;left:12px;padding:12px;background:white;z-index:10}
+.skip:focus{top:10px}
+footer{border-top:1px solid var(--line);padding:23px 0 28px;font-size:.8rem;color:var(--muted)}
+ul,ol{padding-left:1.35em}
+li+li{margin-top:6px}
+.facts{display:grid;grid-template-columns:minmax(110px,.33fr) 1fr;gap:12px;font-size:.93rem}
+.facts dt{color:var(--muted)}
+@media(max-width:900px){
+  .cols{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast{gap:12px}
+  .mast .row{gap:4px}
+}
+@media(max-width:720px){
+  .container{width:calc(100% - 32px)}
+  main.container{padding-block:20px 34px}
+  .mast{min-height:64px;gap:0;padding:10px 0}
+  .brand{gap:4px;font-size:1.12rem}
+  .brand svg{width:29px}
+  .mast .navlink,.mast .backup{display:none}
+  .topnav{margin-left:auto;margin-right:7px}
+  .product-nav .pop{left:auto;right:-44px;max-width:calc(100vw - 40px)}
+  .product-nav summary,.mast .btn{padding-inline:7px;font-size:.82rem}
+  .tool-heading{margin-bottom:16px;gap:10px}
+  .tool-heading>.row{padding:0}
+  .tool-heading .icon{width:36px;height:36px}
+  .two,.grid3{grid-template-columns:1fr}
+  .cols,.two,.grid3,.grid4,.tool-root{gap:14px}
+  .panel{border-radius:16px}
+  .btn{padding-inline:13px;min-height:44px}
+  input,select,textarea{font-size:16px}
+  dialog{padding:16px}
+  .facts{grid-template-columns:1fr;gap:4px}
+  .facts dd+dt{margin-top:9px}
+}
+@media(max-width:380px){
+  .container{width:calc(100% - 24px)}
+  .mast .language svg{display:none}
+  .topnav{margin-right:3px}
+  .brand{font-size:1.04rem}
+  .panel{padding:15px}
+  h1{font-size:1.44rem}
+  .btn{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.btn,.toast{display:none!important}.container{width:auto}.panel{break-inside:avoid;box-shadow:none}}
+
+.hero{display:grid;grid-template-columns:1fr 1.11fr;align-items:center;gap:5%;padding:26px 0 58px}
+.story{gap:24px}
+.story h1{font-size:clamp(2.45rem,4.6vw,4.08rem);line-height:1.17;letter-spacing:-.06em}
+.story h1 span{color:var(--accent)}
+.story p{color:var(--muted);max-width:27em;font-size:1.05rem;line-height:1.8}
+.story .btn{min-height:48px}
+.stage{position:relative;padding:26px 32px 19px;background:radial-gradient(ellipse at 89% -20%,#7169ff 0,transparent 66%),linear-gradient(134deg,#292090,#4739cf);color:white;border-radius:24px;box-shadow:0 12px 36px #2e24b81b;gap:18px;overflow:hidden}
+.stage:before{content:"";position:absolute;pointer-events:none;top:-240px;right:-175px;width:480px;height:400px;transform:rotate(-15deg);background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#ffffff1c 10px 11px);mask-image:linear-gradient(#000,transparent 98%)}
+.stage>*{position:relative}
+.stage-title{font-size:1.1rem;font-weight:680}
+.stage .note-grid{background:#1b157353;border:1px solid #ffffff29;padding-block:5px}
+.stage .notes{background:linear-gradient(transparent calc(100% - 1px),#ffffff2e 0) 0 0/100% 15%;height:133px}
+.stage .note-button{color:#e9e6ff}
+.stage .pitch-dot{height:18px;border-radius:5px}
+.stage .letter,.stage .note-grid .bar-number{color:#e3e2ff}
+.stage .note-grid .bar+.bar{border-color:#ffffff4f}
+.stage .note-button:hover,.stage .note-button.now,.stage .note-button[aria-pressed=true]{color:#ffbc76;background:#ffffff14}
+.stage .btn{background:#ffffff12;color:white;border-color:#ffffff55}
+.stage .listen .btn:first-child{background:white;color:var(--deep)}
+.stage .listen .btn:hover{color:var(--deep);background:white}
+.stage .response{border-top:1px solid #ffffff40;padding-top:13px;font-size:.88rem}
+.stage .response .btn{background:transparent;color:#ebe9ff;border:none}
+.stage .response .btn:hover{color:white;background:#ffffff20}
+.stage .response b{color:#ffdf9c}
+#earFeedback{flex:1}
+#explore{outline:none;scroll-margin-top:22px}
+#explore h2{font-size:1.55rem}
+.tool-showcase{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.showcase{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.showcase:hover{box-shadow:0 10px 30px #2a235c12;border-color:#c0bbf6}
+.illustration{display:grid;place-items:center;color:var(--accent);background:#e2deff}
+.illustration.sports{background:#fceccd;color:#ad650a}
+.illustration.voice{background:#dceafc;color:#276dc6}
+.illustration.music{background:#ffe1d7;color:#ca5038}
+.illustration.access{background:#d3f1e8;color:#09826c}
+.illustration svg{width:100%;max-width:240px}
+.product-caption{padding:18px 16px;flex:1}
+.product-caption .row{align-items:flex-start;flex-wrap:nowrap;gap:5px}
+.product-caption h3{font-size:1.025rem;letter-spacing:-.02em}
+.product-caption .row svg{margin-top:2px}
+.product-caption p{font-size:.89rem;color:var(--ink);line-height:1.6;margin-bottom:10px}
+.product-scope{margin-top:auto;font-size:.78rem;color:var(--muted);line-height:1.6}
+.learn-more{font-size:.85rem;color:var(--muted)}
+.about-site{max-width:760px}
+@media(max-width:1050px){.tool-showcase{grid-template-columns:repeat(3,1fr)}.stage{padding:22px}.story h1{font-size:2.8rem}.hero{gap:26px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:6px}.tool-showcase{grid-template-columns:repeat(2,1fr)}.story p{max-width:37em}.story h1 br{display:none}.story{gap:15px}}
+@media(max-width:720px){
+ .hero{padding:10px 0 36px;gap:22px}.story h1{font-size:clamp(2.04rem,9.4vw,3rem);letter-spacing:-.045em}.story h1 br{display:block}.story p{font-size:.96rem}
+ .story .btn{font-size:.86rem;min-height:42px}.stage{padding:18px 15px 12px;gap:14px;border-radius:18px}.stage .notes{height:112px}
+ .stage .listen{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.stage .btn{padding:8px;font-size:.82rem;gap:5px}.response .btn{min-height:40px}
+ .stage .response{padding-top:9px;font-size:.8rem;gap:4px}.stage .letter{font-size:.72rem}
+ #explore h2{font-size:1.36rem}#explore>.row .sub{font-size:.75rem}.tool-showcase{grid-template-columns:1fr;gap:13px}
+ .showcase{display:grid;grid-template-columns:25% 1fr}.product-caption{padding:14px;gap:6px}.product-caption p{margin-bottom:0;font-size:.86rem}.product-scope br{display:none}.product-scope span:after{content:" · "}
+ .illustration svg{width:100%}.illustration{overflow:hidden}
+}
+@media(max-width:380px){.stage .listen .btn{font-size:.77rem;padding:6px;gap:3px}.story .row{gap:4px}.story .btn{padding-inline:10px}.story .btn.ghost{padding-inline:4px}}
+
+.scene-tabs{display:flex;gap:5px;background:var(--subtle);padding:4px;border-radius:13px}
+.scene-tabs .btn{flex:1;background:transparent;border:0;color:var(--muted)}
+.scene-tabs .btn[aria-pressed=true]{background:white;box-shadow:0 2px 5px #2737620e;color:var(--accent)}
+.phone .hand{overflow:hidden;padding:0;gap:0}
+.hand-top{padding:26px;background:radial-gradient(ellipse at right top,#675bec,transparent 75%),#3529b2;color:white;gap:9px}
+.hand-top blockquote{font:normal clamp(1.4rem,2.2vw,2rem)/1.25 Georgia,serif;letter-spacing:-.025em}
+.hand-top .identity{font-size:.91rem;color:#e1e0ff}
+.hand-bottom{padding:24px}
+.questions{font-size:.95rem;line-height:1.55}
+.questions li+li{margin-top:11px}
+.questions li::marker{color:var(--accent);font-weight:650}
+.questions .current{color:var(--accent);font-weight:600}
+.phone .answer{justify-content:flex-start;text-align:left;font-weight:550}
+.phone .answer small{display:block;margin-top:4px;color:var(--muted);font-weight:450}
+.progress{display:flex;gap:5px}
+.progress span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.progress .current{background:#b1acff}
+.progress .past{background:var(--accent)}
+@media(max-width:720px){.phone-grid .two{grid-template-columns:minmax(0,1.3fr) 1fr}.hand-top,.hand-bottom{padding:18px}}
+
+.sport-filters{display:grid;grid-template-columns:.55fr 1fr 1.28fr .85fr;gap:16px;padding:20px}
+.finder{display:grid;grid-template-columns:1fr auto;gap:5px}
+.game-view{background:#172544;color:#fff;position:relative;overflow:hidden}
+.game-view:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 44px,#ffffff0d 44px 45px),radial-gradient(ellipse at right bottom,#4443c869,transparent 65%)}
+.game-view>*{position:relative}
+.game-view .rule{border-color:#ffffff40}
+.game-view .btn{color:var(--ink)}
+.game-view .btn[aria-pressed=false]{color:white;background:transparent;border-color:#ffffff55}
+.game-view .btn[aria-pressed=true]{background:#ffc86b;border-color:#ffc86b}
+.matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.matchup>div:last-child{text-align:right}
+.matchup h2{font-size:clamp(1.2rem,2.1vw,1.75rem)}
+.matchup .small,.game-view .small,.game-view .mono{color:#d1d9f4}
+.big-prob{display:block;font-size:clamp(2.35rem,4.4vw,3.35rem);line-height:1.25;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#ffda94}
+.game-line{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.game-line>span{display:grid;font-size:.8rem;gap:5px;color:var(--muted);padding-block:7px;border-top:3px solid #8a81ef}
+.game-line b{color:var(--ink)}
+.game-line>span:last-child{border-color:var(--coral)}
+.scorebox{background:var(--subtle);border-radius:12px;padding:18px}
+.scorebox b{font-size:1.55rem}
+.prob-track{height:8px;background:var(--line);border-radius:20px;position:relative}
+.prob-track span{display:block;height:100%;background:#8993ab;border-radius:inherit}
+.prob-track:before{content:"";position:absolute;left:50%;width:2px;inset-block:-3px;background:var(--ink)}
+.probabilities>.stack:first-child .prob-track span{background:var(--accent)}
+.probabilities{font-size:.9rem}
+@media(max-width:950px){.sport-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sport-filters{padding:14px;gap:10px;grid-template-columns:1fr}.matchup{gap:9px}.game-line>span{font-size:.75rem}}
+
+.rule-source{padding:13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:.89rem}
+.rule-source.selected{border-color:#addbca;background:#f6fdfb}
+.rates{display:grid;grid-template-columns:minmax(70px,1fr) 1fr 1fr;align-items:center;gap:12px;text-align:center;font-size:.89rem}
+.rates b{font-weight:500;color:var(--muted)}
+.rates strong{color:var(--accent);text-align:left}
+.rates strong:last-of-type{color:var(--green)}
+.rates input{text-align:center;font-variant-numeric:tabular-nums}
+.delta-group{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.delta-group>div{padding:14px;border-radius:12px;background:var(--pale);color:var(--accent);font-size:.83rem}
+.delta-group>div:nth-child(2){background:var(--mint);color:var(--green)}
+.delta-group>div:last-child{background:var(--ink);color:white}
+.delta-group b{display:block;font-size:clamp(1.45rem,2.3vw,2rem);font-variant-numeric:tabular-nums}
+.slope{display:block;width:100%;height:auto;max-height:195px}
+@media(max-width:600px){.delta-group{gap:6px}.delta-group>div{padding:9px;font-size:.76rem}.rates{gap:7px}.rates input:not([type=checkbox]){padding-inline:4px}}
+
+.preline{white-space:pre-wrap}
+.voice textarea{line-height:1.8}
+.highlight{font-size:1.04rem;line-height:2.05}
+.highlight mark{padding:3px 2px;border-radius:4px;background:var(--warm);color:var(--amber)}
+.highlight .open{color:var(--accent);background:var(--pale)}
+.highlight .keep,.highlight .repair{color:var(--green);background:var(--mint)}
+.highlight .limit{color:#16419a;background:#e3edff}
+.project-num{font-size:.96rem;color:var(--accent);font-weight:700}
+.review-item{padding-top:16px;border-top:1px solid var(--line)}
+.refchips{gap:4px}
+.refchips .btn{font-size:.78rem;padding:6px 8px;border-radius:7px;background:var(--bg);text-align:left}
+.questions-only{padding:16px 16px 16px 32px}
+@media(max-width:940px){.voice-grid{grid-template-columns:1fr}}
+
+.music-options{display:grid;grid-template-columns:1.25fr 1fr 1.35fr auto;align-items:end;gap:24px}
+.music-options label:has(input[type=range]){display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.music-options input[type=range]{height:33px}
+.note-grid{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;background:#f5f4ff;overflow:hidden}
+.note-grid.mini{grid-template-columns:1fr 1fr}
+.note-grid .bar{position:relative;display:flex;flex-direction:column;gap:4px;padding:10px 8px}
+.note-grid .bar+.bar{border-left:1px solid #c7c4ed}
+.note-grid .bar-number{color:#605c8a;font-size:.72rem;padding-left:6px}
+.notes{display:flex;height:148px;background:linear-gradient(transparent calc(100% - 1px),#dad8f2 0) 0 0/100% 15%;background-clip:content-box;padding-bottom:24px;gap:3px}
+.note-button{border:0;position:relative;padding:0;flex-basis:0;color:#493cbd;background:transparent;border-radius:7px}
+.note-button:focus-visible{outline-offset:-1px}
+.pitch-dot{position:absolute;top:var(--y);background:currentColor;box-shadow:0 4px 8px #35248d17;width:85%;left:7.5%;height:17px;border-radius:6px;transition:transform .15s}
+.note-button:hover,.note-button.now{color:#ce4d23;background:#ffebe4a6}
+.note-button.now .pitch-dot{transform:scaleY(1.3)}
+.letter{position:absolute;text-align:center;font-size:.76rem;inset:auto 0 -19px;font-weight:600}
+.music-transport .btn[aria-pressed=true]{background:var(--deep);color:white}
+.pitch-view{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.pitch-col{text-align:center;color:var(--green);font-size:.84rem}
+.pitch-col.off,.pitch-col.missing{color:#b13d24}
+.pitch-gauge{background:var(--bg);height:112px;position:relative;margin-block:6px}
+.pitch-gauge:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px solid #bfc3d4}
+.pitch-gauge span{position:absolute;width:10px;height:10px;border-radius:50%;background:currentColor;top:calc(50% - var(--c));left:50%;transform:translate(-50%,-50%)}
+.off .pitch-gauge span{border-radius:2px}
+.missing .pitch-gauge span{background:none;border:2px solid}
+.pitch-col .mono{color:var(--muted)}
+.pitch-col b{font-size:.78rem;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.music-options{grid-template-columns:1fr 1fr;gap:14px}.note-grid{grid-template-columns:1fr 1fr}.note-grid .bar:nth-child(3){border-left:0}.notes{height:126px}}
+@media(max-width:600px){.pitch-view{grid-template-columns:repeat(6,1fr)}.pitch-gauge{height:74px}.music-options select{padding-inline:6px}.note-grid:not(.mini) .bar{padding-inline:3px}.music-transport{gap:7px}.music-transport .btn{padding-inline:12px}.letter{font-size:.69rem}.pitch-dot{height:14px}.music-options{align-items:start}}
+</style></head>
+<body><aside style="text-align:center;background:#102e2b;padding:8px 14px;font:600 14px/1.5 system-ui"><a lang="en" style="color:#fff;text-decoration:underline;text-underline-offset:3px" href="./en/">Tian AI Lab in English · Try Showing Notes</a></aside><div id="app"><p>请在支持 JavaScript 的现代浏览器打开本地文件。 Open locally in a modern browser with JavaScript enabled.</p></div>
+<div id="live" aria-live="polite" role="status" class="toast" hidden></div><dialog id="modal"></dialog>
+<script type="module">globalThis["TL_ui"] = function createUI(cfg) {
+  const local = cfg.mode==='console', key='tian.lab.'+cfg.mode+'.state'
+  const e = x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  const map={
+    phone:'M5 3h3l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v3a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z',
+    sports:'M2 12C3 4 10 1 19 3q2 0 2 2c2 9-2 16-12 17l-5-1q-2 0-2-2Zm6 4 8-8m-6 3 3 3m-1-5 3 3m-7 1 3 3M5 6l3 3m7 7 3 3',
+    access:'M4 19V5m0 14h16M7 14l4-5 4 3 6-8M7 17l4-3 4 2 6-4',
+    voice:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
+    music:'M9 18V5l12-3v13M9 9l12-3M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0Zm12-3a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0Z',
+    back:'M20 12H4m7-7-7 7 7 7',arrow:'M4 12h16m-7-7 7 7-7 7',diagonal:'M5 19 19 5M6 5h13v13',
+    check:'m4 12 5 5L20 6',search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2 6 6 6',
+    star:'m12 2 3 6.5L22 10l-5 5 1 7-6-3.5L6 22l1-7-5-5 7-1.5Z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
+    upload:'M12 16V3M6 9l6-6 6 6M4 15v5h16v-5',download:'M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5',
+    close:'M5 5l14 14M5 19 19 5',copy:'M9 9h12v12H9zM5 16H3V3h13v2',
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2',play:'M6 3v18l15-9Z',stop:'M5 5h14v14H5z',
+    reset:'M4 4v6h6M4 9a9 9 0 1 1 1 9',folder:'M3 5h7l2 3h9v12H3z',down:'m5 9 7 7 7-7',
+    book:'M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15',flag:'M5 22V3m0 1q5-3 10 0h5v11h-5q-5-3-10 0',
+    more:'M5 11h1v1H5zm6 0h1v1h-1zm6 0h1v1h-1z',pin:'M4 3h16v18l-8-5-8 5z',
+    globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z'
+  }
+  const i=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${map[name]||map.grid}"/></svg>`
+  const logo=`<svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M2 4h32l-4 6H6zm6 9h20l-4 6H12zm7 9h6v11h-6z"/><circle cx="29" cy="26" r="3" fill="#fb764b"/></svg>`
+  const $=(s,root=document)=>root.querySelector(s)
+  const c={cfg,local,key,e,i,$,logo,tools:{},error:'',blocked:false}
+  const t=(a,b)=>c.state?.lang==='en'?b:a
+  const l=arr=>arr?t(...arr):''
+  const opt=(v,s,x)=>`<option value="${e(v)}" ${String(v)===String(x)?'selected':''}>${e(s)}</option>`
+  const btn=(action,label,cls='',icon='',extra='')=>`<button type="button" class="btn ${cls}" data-action="${e(action)}" ${extra}>${icon?i(icon):''}${label}</button>`
+  const link=(url,label,cls='',icon='')=>`<a class="btn ${cls}" href="${e(url)}">${icon?i(icon):''}${label}</a>`
+  const badge=(txt,cls='')=>`<span class="badge ${cls}">${e(txt)}</span>`
+  const icon=(p)=>`<span class="icon ${e(p)}">${i(p,22)}</span>`
+  function act(root,actions) {
+    root.addEventListener('click',ev=>{
+      const el=ev.target.closest('[data-action]')
+      if(!el||el.disabled||!root.contains(el)||!Object.hasOwn(actions,el.dataset.action))return
+      try {const p=actions[el.dataset.action](el,ev); if(p?.catch)p.catch(err=>c.fail(err))} catch(err){c.fail(err)}
+    })
+  }
+  let timer
+  function flash(msg,bad=false) {
+    const a=$('#live')
+    clearTimeout(timer); a.textContent=msg; a.hidden=false; a.classList.toggle('bad',bad)
+    timer=setTimeout(()=>a.hidden=true,bad?6500:3000)
+  }
+  function download(name,txt,mime='text/plain') {
+    const url=URL.createObjectURL(new Blob([txt],{type:mime+';charset=utf-8'}))
+    const a=document.createElement('a')
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+  }
+  function dialog(title,html,bind=()=>{}) {
+    const d=$('#modal')
+    d.innerHTML=`<form method="dialog" class="row between"><h2 id="dtitle">${e(title)}</h2><button class="btn square ghost" aria-label="${t('关闭','Close')}">${i('close')}</button></form><div id="dialogBody">${html}</div>`
+    d.setAttribute('aria-labelledby','dtitle')
+    d.showModal();d.scrollTop=0
+    bind($('#dialogBody'))
+  }
+  async function copy(txt) {
+    try{await navigator.clipboard.writeText(txt);flash(t('已复制到剪贴板','Copied'))}
+    catch{dialog(t('请选择文字并手动复制','Select the text and copy manually'),`<textarea readonly rows="9">${e(txt)}</textarea>`,root=>{$('textarea',root).select()})}
+  }
+  const now=()=>new Date().toISOString()
+  const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
+  const str=(s,n=128)=>typeof s==='string'&&s.length<=n
+  const exact=(x,keys)=>record(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))
+  Object.assign(c,{t,l,opt,btn,link,badge,icon,act,flash,download,dialog,copy,now,record,str,exact})
+  return c
+}
+</script>
+<script type="module">globalThis["TL_home"] = function site(c){
+  const {t,l,e,i,link,btn,cfg,act,$}=c
+  const title=()=>t('工具体验','Explore tools')
+  const init=()=>({selection:-1,speed:88})
+  function validate(a){
+    if(c.exact(a,['scene'])&&['refund','rental'].includes(a.scene)){delete a.scene;Object.assign(a,init())}
+    if(!c.exact(a,['selection','speed'])||!Number.isInteger(a.selection)||a.selection< -1||a.selection>5||!Number.isInteger(a.speed)||a.speed<48||a.speed>168)throw Error('Invalid demo state')
+  }
+  const player=()=>({...c.tools.music.init(),bpm:c.state.home.speed,click:false})
+  function feedback(){
+    const sel=c.state.home.selection
+    if(sel<0)return `<span>${t('点选一个音符，核对你的判断。','Select a note to check your answer.')}</span>`
+    const event=c.tools.music.diagnostics(player()).alignment.events[sel]
+    return event.status==='off'?`<b>${i('check')} ${t('找到了','Correct')} · ${t('第 '+event.index+' 音','Note '+event.index)}　${event.cents} ${t('音分','cents')}</b>`:
+       `<span>${t('第 '+event.index+' 音高度相同，再试一次。','Note '+event.index+' matches. Try another.')}</span>`
+  }
+  function feature(){
+    const target=cfg.products.find(v=>v.slug==='music')
+    if(!target||!c.tools.music)return ''
+    try{
+      const state=player()
+      return `<section class="hero">
+        <div class="story stack">
+        <div class="over">${t('离线视唱练习','Sight-singing studio')}</div>
+        <h1>${t('听一段旋律，<br>找出<span>偏低的音。</span>','Can you hear<br>the <span>flat note?</span>')}</h1>
+        <p>${t('先听示范，再听对比。六个音里，只有一个音变低了。点选它，看看相差多少音分。','Play the reference, then the comparison. One of six notes is lower. Pick it to see the difference in cents.')}</p>
+        <div class="row">${link(target.route,t('进入完整练习','Full exercise')+i('arrow'),'primary')}
+        ${btn('explore',t('查看全部工具','All tools'),'ghost','down')}</div>
+        </div>
+        <div class="stage stack" id="studio">
+          <div class="row between"><span class="row stage-title">${i('music',22)} ${t('窗边的光','Window light')}</span><span class="mono">4⁄4　·　<span id="playing">${state.bpm} BPM</span></span></div>
+          ${c.tools.music.score(state,true)}
+          <div class="row listen">${btn('play',t('听示范','Reference'),'','play','id="musicPlay"')+btn('compare',t('听对比','Compare'),'','play')+btn('stop',t('停止','Stop'),'','stop')}</div>
+          <div class="response row between"><div id="earFeedback" role="status">${feedback()}</div>${btn('retry',t('重试','Reset'),'ghost compact','reset')}</div>
+        </div></section>`
+    }catch{return ''}
+  }
+  // Small original diagrams provide visual cues; no private content or made-up performance figures.
+  function art(slug){
+    const common=`<path d="M0 30h220m-220 30h220m-220 30h220M30 0v120M70 0v120M110 0v120M150 0v120M190 0v120" stroke="currentColor" stroke-width=".7" opacity=".14"/>`
+    const figures={
+      phone:`<g transform="rotate(-7,100,55)"><rect x="35" y="19" width="111" height="47" rx="14" fill="white"/><path d="M54 38h44m-44 10h70" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+        <path d="M106 48h61q12 0 12 12v19q0 11-11 11h-2v12l-15-12h-45q-12 0-12-12V60q0-12 12-12" fill="currentColor"/>
+        ${[119,136,153].map(x=>`<circle cx="${x}" cy="69" r="4" fill="white"/>`).join('')}`,
+      sports:`<g transform="rotate(-29 110 60)"><ellipse cx="110" cy="60" rx="71" ry="34" fill="white" opacity=".65"/>
+        <path d="M45 60Q110-7 175 60Q110 127 45 60Z" fill="currentColor"/>
+        <path d="M84 60h52M93 54v12m12-12v12m12-12v12m12-12v12M70 39v42m80-42v42" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`,
+      access:`<g fill="currentColor">${[33,50,47,68,75].map((h,k)=>`<rect x="${36+k*32}" y="${99-h}" width="19" height="${h}" rx="4" opacity=".25"/>`).join('')}</g>
+        <path d="M25 83L77 47L111 59L183 21" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g fill="white" stroke="currentColor" stroke-width="3">${[[25,83],[77,47],[111,59],[183,21]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`,
+      voice:`<g fill="currentColor">${[8,22,35,19,47,67,36,22,41,62,80,46,29,13,25,36,20,7].map((h,k)=>`<rect x="${22+10*k}" y="${60-h/2}" width="5" height="${h}" rx="3" opacity="${k<8?.45:1}"/>`).join('')}</g>`,
+      music:`<g fill="currentColor">${[60,62,65,67,64,62].map((n,k)=>`<rect x="${13+33*k}" y="${78-(n-60)*8}" width="28" height="15" rx="5"/>`).join('')}</g><g stroke="currentColor" opacity=".4"><path d="M18 20v85m92-85v85m92-85v85" stroke-dasharray="3 5"/></g>`
+    }
+    return `<span class="illustration ${e(slug)}"><svg viewBox="0 0 220 120" role="presentation" aria-hidden="true">${common}${figures[slug]||''}</svg></span>`
+  }
+  function render(where){
+    if(where==='#/about')return `${link('#/',t('返回官网','Back home'),'ghost back','back')}
+      <section class="panel stack about-site"><span class="over">Tian AI Lab</span><h1>${t('这些工具如何使用数据','How these tools use data')}</h1>
+        <p>${t('每个演示都使用虚构素材或原创旋律。通过改变输入，可以看到判断依据和结果如何变化。所有计算在当前浏览器完成。','Every demo uses fictional data or original melodies. Change an input to see how the reasoning and result change. All computation stays in this browser.')}</p>
+        <p>${t('本地存储会保留你的练习。请仅输入虚构内容，下载的文件由你保管。这里没有外部服务、录音或代办。','This browser saves your practice. Use fictional inputs and keep downloaded files safe. No connected services, recording or actions on your behalf.')}</p>
+        <div>${btn('clean',t('清除演示进度','Clear demo progress'),'','reset')}</div></section>`
+    if(where!=='#/')return
+    return `${feature()}
+      <section id="explore" class="stack" tabindex="-1"><div class="row between">
+        <h2>${t('全部工具','All tools')}</h2><span class="sub row">${i('lock',16)} ${t('原创样例 · 本地处理','Original samples · Local processing')}</span></div>
+        <div class="tool-showcase">${cfg.products.map(m=>`<a class="showcase" href="${m.route}">${art(m.slug)}
+        <div class="product-caption stack tight"><div class="row between"><h3>${e(l(m.name))}</h3>${i('diagonal',17)}</div>
+        <p>${e(l(m.summary))}</p><div class="product-scope"><span>${e(l(m.data))}</span><br>${e(l(m.limit))}</div></div></a>`).join('')}</div>
+        <div class="row between learn-more"><span>${t('本地练习会保存在当前浏览器。','Progress stays in this browser.')}</span>${link('#/about',t('数据说明','Data and privacy')+i('arrow',14),'ghost compact')}</div>
+      </section>`
+  }
+  function bind(root){
+    if($('#studio')){
+      try {
+        const stop=c.tools.music.attachPlayer(player(),$('#studio'),true)
+        const set=k=>{
+          c.state.home.selection=k;c.save()
+          $('#earFeedback').innerHTML=feedback()
+          root.querySelectorAll('[data-note]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.note===k)))
+        }
+        set(c.state.home.selection)
+        act(root,{note:el=>set(+el.dataset.note),retry:()=>{stop();set(-1)},explore:()=>{$('#explore').focus();$('#explore').scrollIntoView()}})
+      }catch{$('.hero')?.remove()}
+    }
+    act(root,{clean:()=>c.dialog(t('清除本地演示进度？','Clear local demo progress?'),`<p class="sub">${t('此操作会重置当前浏览器的演示练习。','This resets this browser’s demo exercises.')}</p><br>${btn('resetDemo',t('确定重置','Confirm reset'),'primary')}`,box=>act(box,{resetDemo:()=>{const fresh=c.fresh();fresh.lang=c.state.lang;c.restore(fresh)}}))})
+  }
+  return {title,init,validate,render,bind}
+}
+</script>
+<script type="module">globalThis["TL_mod_phone"] = function phone(c,data){
+  const {t,l,e,i,$,act,btn,badge,opt,flash,download,local}=c
+  const scenes=['refund','rental']
+  const codes=['R-104','T-208']
+  const stores=['Kite Mobility','KITE  MOBILITY','North Port Desk']
+  const norm=v=>v.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')
+  const caseOK=x=>typeof x==='string'&&/^[A-Za-z][A-Za-z0-9 -]{1,17}$/.test(x)&&norm(x).length>1
+  const key=s=>[norm(stores[s.store]),norm(s.code),s.scene].join('/')
+  const init=()=>({scene:'refund',store:0,code:codes[0],jobs:[]})
+  const labels=()=>({ready:t('准备中','Ready'),active:t('演练中','Active'),queue:t('模拟排队','In queue'),dropped:t('已掉线','Disconnected'),follow:t('待跟进','Follow up'),owner:t('须本人处理','Owner required'),done:t('已核对','Checked')})
+  function valid(s) {
+    if(!c.exact(s,['scene','store','code','jobs'])||!scenes.includes(s.scene)||![0,1,2].includes(s.store)||!c.str(s.code,18)||!Array.isArray(s.jobs)||s.jobs.length>80)return false
+    return new Set(s.jobs.map(j=>key(j))).size===s.jobs.length&&s.jobs.every(j=>c.exact(j,['scene','store','code','phase','answers','wait','drops'])&&
+      scenes.includes(j.scene)&&[0,1,2].includes(j.store)&&caseOK(j.code)&&Object.hasOwn(labels(),j.phase)&&j.phase!=='ready'&&
+      [j.wait,j.drops].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1000000)&&Array.isArray(j.answers)&&
+      j.answers.every((a,k)=>data[j.scene][k]?.options.some(o=>a===o[0]))&&
+      (j.phase!=='done'||j.answers.length===data[j.scene].length&&j.answers.every((a,k)=>data[j.scene][k].options.some(o=>o[0]===a&&o[1]==='y'))))
+  }
+  const fill=s=>s.replaceAll('{date}','October 12').replaceAll('{time}','8:30 a.m.')
+  const title=x=>x==='refund'?t('退款进度','Refund status'):t('租车咨询','Rental inquiry')
+  const details=s=>{
+    const refund=s.scene==='refund',job=s.jobs.find(x=>key(s)===key(x)),phase=job?.phase||'ready'
+    const questions=data[s.scene],answers=(job?.answers||[]).map((id,k)=>questions[k].options.find(a=>a[0]===id))
+    const opening=refund?`Hi, could we check the existing review for case ${s.code}?`:
+      `Hi, I’m checking the shuttle after a one-way rental return for case ${s.code}.`
+    const identity='I’m an AI assistant acting for the customer. I can only ask for information.'
+    const boundary='No charges, new requests, bookings or changes. Please pause for the customer if verification or consent is needed.'
+    const result=phase==='owner'?t('须本人处理。立即停止，不提供验证信息，不授权费用。','Stop for the owner. No credentials or charges authorized.'):
+      phase==='dropped'?t('连接中断。先核原进度，未安排重拨。','Connection lost. Check the current record before continuing. No redial.'):
+      phase==='queue'?t('模拟等待中。等待不产生受理证据。','Waiting. Time in queue is not proof of acceptance.'):
+      refund?(phase==='done'?t('模拟原渠道记录显示入账。仅限本练习。','Fictional record confirms a posted credit in this exercise.'):
+        answers.some(a=>a[0]==='refundNo')?t('申请遭拒，未见入账证据。','Declined. No proof of a credit.'):
+        answers.some(a=>a[0]==='refundYes')?t('获批不等于到账。仍须核对原渠道记录。','Approved. A posted credit still needs evidence.'):
+        answers.some(a=>a[0]==='opened')?t('已受理，未证实退款到账。','Accepted for review. A posted refund is unconfirmed.'):
+        t('先查受理记录。不得重复申请。','Check intake first. Do not submit another claim.')):
+        phase==='done'?t('虚构凭据齐全。未创建预约，实际送达未知。','Fictional records checked. No reservation made. Arrival unknown.'):
+          t('核实路线、资格、费用及排车凭据。没有凭据时保留交通预算。','Check the route, eligibility, fare and record. Keep a travel budget until confirmed.')
+    return {job,questions,answers,phase,opening,identity,boundary,result}
+  }
+  function summary(s){
+    const d=details(s)
+    return ['TIAN AI LAB   /   PHONE   /   FICTIONAL TEXT REHEARSAL',stores[s.store]+'   '+s.code+'   '+s.scene,
+      d.identity,d.opening,'',...d.questions.map((q,k)=>(k+1)+'. '+fill(q.ask)+'\n   '+(d.answers[k]?fill(d.answers[k][2]):'Unknown')),'',
+      d.boundary,'I will stop here so the customer can decide. Thank you.','',
+      'Status  '+d.phase,'Simulated wait (s)  '+(d.job?.wait||0),'Disconnects  '+(d.job?.drops||0),d.result,
+      'Simulation only. No call, booking, payment or external action.'].join('\n')
+  }
+  function render(s){
+    const {job,questions,answers,phase,opening,identity,result}=details(s)
+    const active=phase==='active', n=answers.length, q=questions[n]
+    const canResume=['follow','queue','dropped'].includes(phase)&&q
+    return `<div class="cols phone-grid">
+      <section class="panel stack">
+        <div class="row between"><h2>${t('练习案件','Practice case')}</h2>${badge(t('虚构 · 仅文字','Fiction · text only'))}</div>
+        <div class="scene-tabs">${scenes.map(k=>btn('scene',title(k),'','','aria-pressed="'+(k===s.scene)+'" data-key="'+k+'"')).join('')}</div>
+        <div class="two">
+          <label>${t('虚构商家','Fictional business')}<select id="merchant">${stores.map((v,k)=>opt(k,v+(k===1?t('（同店别名）',' (alias)'):''),s.store)).join('')}</select></label>
+          <label>${t('模拟案号','Fictional case ID')}<input id="case" maxlength="18" autocomplete="off" value="${e(s.code)}" spellcheck="false"></label>
+        </div>
+        <div id="assignment" class="stack tight">
+        ${!caseOK(s.code)?`<p class="warning" role="alert">${t('案号须以英文字母开头，使用 2–18 位字母、数字、空格或短横线。','Use 2–18 letters, digits, spaces or hyphens. Start with a letter.')}</p>`:''}
+        <div class="row between">${btn('start',t('生成手卡并指派','Create card and assign'),'primary','check',caseOK(s.code)?'':'disabled')}
+        ${s.jobs.length?btn('cases',t('案件记录','Cases')+' ('+s.jobs.length+')','ghost','book'):''}</div>
+        ${job?`<p id="lock-note" class="sub small">${i('lock',14)} ${t('已有此任务，按商家、案号与动作拦截重复指派。','Existing task. Business, case and action block duplicates.')}</p>`:''}</div>
+        <hr class="rule"><div class="row between"><h2>${t('文字演练','Text rehearsal')}</h2>${badge(labels()[phase],phase==='done'?'ok':phase==='active'?'ink':'hold')}</div>
+        <div class="row small sub">${i('clock',16)} ${t('模拟等候','Wait')} ${job?.wait||0}s　${t('掉线','Drops')} ${job?.drops||0}　·　${n} / ${questions.length} ${t('答复','answers')}</div>
+        <div class="progress" aria-hidden="true">${questions.map((r,k)=>`<span class="${k<n?'past':k===n?'current':''}"></span>`).join('')}</div>
+        <div id="outcome" class="${phase==='done'?'notice':['owner','dropped','follow'].includes(phase)?'warning':'note'}" role="status">${result}</div>
+        ${active&&q?`<div class="stack tight"><strong>${e(fill(q.ask))}</strong><p class="sub small">${t('选择虚构商家的答复','Choose the simulated reply')}</p>
+          ${q.options.map(a=>btn('answer',`<span>${e(fill(a[2]))}${t('<small>'+e(a[3])+'</small>','')}</span>`,'answer','','data-key="'+e(a[0])+'"')).join('')}</div>`:''}
+        <div class="row">
+        ${active||phase==='queue'?btn('queue',t('排队 +30 秒','Queue +30 s'),'','clock')+btn('drop',t('模拟掉线','Disconnect')):''}
+        ${canResume?btn('resume',phase==='queue'?t('模拟接起','Answer'):t('沿用原案继续','Resume case'),'primary','arrow'):''}
+        ${['active','dropped','queue'].includes(phase)?btn('follow',t('待跟进','Follow up')):''}
+        ${job&&!['owner','done'].includes(phase)?btn('owner',t('要求付款或核身','Payment or ID request'),'','lock'):''}
+        </div>
+        ${job&&n?`<details open><summary>${t('已留证据','Saved evidence')} · ${n}</summary><ol class="sub">${answers.map((a,k)=>`<li>${e(fill(a[2]))} ${t(e(a[3]),'')}</li>`).join('')}</ol></details>`:''}
+      </section>
+      <aside class="stack"><section class="panel stack hand">
+        <div class="hand-top stack"><div class="row between"><span class="mono">EN　/　${e(s.code)}</span>${i('phone',23)}</div>
+        <p class="small">${e(stores[s.store])}　·　${title(s.scene)}</p>
+        <p class="identity">${identity}</p><blockquote>“${e(opening)}”</blockquote></div>
+        <div class="hand-bottom stack">
+        <h3>${t('问题清单','Questions')}</h3><ol class="questions">${questions.map((r,k)=>`<li class="${k===n?'current':''}">${e(fill(r.ask))} ${k<n?i('check',15):''}</li>`).join('')}</ol>
+        <hr class="rule"><h3>${t('授权边界与转交','Boundaries and handoff')}</h3>
+        <p class="sub">${t('只询问现有记录。不付款、不新增、不改约。遇核身、验证码、费用或同意要求，立即停止并交本人。','Ask about existing records only. No payments, requests or changes. Stop for identity checks, codes, fees or consent.')}</p>
+        <div class="row">${btn('card',t('导出手卡','Export card'),'primary','download',caseOK(s.code)?'':'disabled')+btn('copy',t('复制','Copy'),'','copy',caseOK(s.code)?'':'disabled')}</div>
+        </div></section>
+        <p class="sub small">${local?t('复用文字问题与答复。防重只在当前浏览器内生效，不跨设备。','Adapted question and reply data. Duplicate checks apply in this browser only.'):t('原创离线样例。没有拨号、录音或交易。','Original offline example. No calls, recording or transactions.')}</p>
+      </aside>
+    </div>`
+  }
+  function bind(s,root){
+    const update=()=>{s.code=$('#case').value;s.store=Number($('#merchant').value);c.commit()}
+    $('#case').oninput=()=>{
+      const input=$('#case'),pos=input.selectionStart
+      s.code=input.value;c.commit()
+      $('#case').setSelectionRange(pos,pos)
+    }
+    $('#merchant').onchange=update
+    const job=details(s).job
+    function phase(next,desc){
+      if(!job)return
+      job.phase=next;c.commit(desc||['电话 · '+next,'Phone · '+next])
+    }
+    act(root,{
+      scene:el=>{const k=el.dataset.key;if(s.scene!==k){s.scene=k;s.code=codes[scenes.indexOf(k)];c.commit()}},
+      start:()=>{
+        if(!caseOK(s.code))return
+        if(s.jobs.some(j=>key(s)===key(j)))return flash(t('重复指派已拦截，请继续原案。','Duplicate blocked. Continue the existing case.'),true)
+        if(s.jobs.length>=80)return flash(t('已达 80 件上限，请先备份。','80-case limit reached. Back up first.'),true)
+        s.jobs.push({scene:s.scene,store:s.store,code:s.code,phase:'active',answers:[],wait:0,drops:0})
+        c.commit(['电话 · 创建演练','Phone · case created'])
+      },
+      queue:()=>{job.wait+=30;phase('queue',['电话 · 排队','Phone · waiting'])},
+      drop:()=>{job.drops++;phase('dropped',['电话 · 掉线','Phone · disconnected'])},
+      follow:()=>phase('follow',['电话 · 待跟进','Phone · follow-up']),
+      resume:()=>phase('active',['电话 · 继续','Phone · resumed']),
+      owner:()=>phase('owner',['电话 · 须本人处理','Phone · handoff']),
+      answer:el=>{
+        const questions=data[s.scene],q=questions[job.answers.length]
+        const a=q.options.find(o=>o[0]===el.dataset.key)
+        if(!a||job.phase!=='active')return
+        job.answers.push(a[0])
+        if(job.answers.length===questions.length||a[0]==='refundNo'){
+          const done=questions.length===job.answers.length&&details(s).answers.every(y=>y[1]==='y')
+          phase(done?'done':'follow',done?['电话 · 核对完成','Phone · checked']:['电话 · 待复核','Phone · review'])
+        }else c.commit(['电话 · 记录答复','Phone · reply saved'])
+      },
+      card:()=>{download('Phone-'+norm(s.code)+'-'+s.scene+'.txt',summary(s));c.commit(['电话 · 导出手卡','Phone · card exported'],false)},
+      copy:()=>c.copy(summary(s)),
+      cases:()=>c.dialog(t('已有案件','Saved cases'),`<div class="stack tight">${s.jobs.map((j,k)=>btn('open',e(stores[j.store]+' / '+j.code+' / '+title(j.scene)+' / '+labels()[j.phase]),'','','data-id="'+k+'"')).join('')}</div>`,body=>act(body,{open:el=>{
+        const {scene,store,code}=s.jobs[Number(el.dataset.id)]
+        Object.assign(s,{scene,store,code});c.commit()
+      }}))
+    })
+  }
+  return {init,valid,render,bind,key,details,summary}
+}
+</script>
+<script type="module">globalThis["TL_mod_sports"] = function sports(c,archive,meta){
+  const {local,t,l,e,i,$,act,btn,badge,opt,flash}=c
+  const {teams,pre}=archive
+  const byID=new Map(pre.map(g=>[g[0],g]))
+  const years=[...new Set(pre.map(g=>g[1]))].sort((a,b)=>b-a)
+  const first=byID.get(meta.defaultGame)||pre.at(-1)
+  const init=()=>({season:first[1],team:meta.defaultTeam||first[6][0],game:first[0],lag:24,revealed:false})
+  const valid=s=>{
+    if(!c.exact(s,['season','team','game','lag','revealed'])||![24,72].includes(s.lag)||typeof s.revealed!=='boolean')return false
+    const r=byID.get(s.game)
+    return !!r&&s.season===r[1]&&[r[6][0],r[7][0]].includes(s.team)
+  }
+  const games=(season,team)=>pre.filter(r=>r[1]===season&&(!team||r[6][0]===team||r[7][0]===team))
+  const options=year=>[...new Set(games(year).flatMap(g=>[g[6][0],g[7][0]]))].sort((a,b)=>teams[a].localeCompare(teams[b],'en'))
+  const pct=n=>(n*100).toFixed(2)+'%'
+  function estimate(s){
+    const r=byID.get(s.game)
+    if(!valid(s))throw Error('Invalid fixture')
+    const home=s.team===r[6][0],side=home?r[6]:r[7],op=home?r[7]:r[6],asTeam=x=>home?x:1-x
+    const model=asTeam(s.lag===24?r[8]:r[9])
+    return {team:teams[side[0]],opponent:teams[op[0]],site:r[5]?'neutral':home?'home':'away',week:r[2],cutoff:r[3],dayUTC:r[4],
+      strength:model,h24:asTeam(r[8]),h72:asTeam(r[9]),elo:asTeam(r[10]),homeBaseline:asTeam(r[11]),
+      sample:[side,op].map(a=>({name:teams[a[0]],rating:a[1],games24:a[2],games72:a[3],margin:a[4],schedule:a[5],rushes:a[6],prior:a[7]}))}
+  }
+  function result(s){
+    if(!s.revealed)return null
+    const g=byID.get(s.game),p=estimate(s)
+    const [h,a]=archive.results[s.game]
+    const [us,them]=g[6][0]===s.team?[h,a]:[a,h]
+    const y=Number(us[0]>them[0])
+    const loss=x=>(x-y)**2
+    return {us,them,y,brier:[p.strength,p.elo,p.homeBaseline].map(loss)}
+  }
+  function report(s){
+    return {type:local?'Frozen historical team-level snapshot':'Synthetic replay',game:s.game,season:s.season,lagHours:s.lag,pregame:estimate(s),
+      ...(s.revealed?{outcome:result(s),lossOrder:['strength','Elo (24h)','venue (24h)']}:{score:'hidden'}),limits:'Replay only. A single Brier loss cannot establish model performance.'}
+  }
+  function render(s){
+    const p=estimate(s),res=result(s),g=byID.get(s.game)
+    const sideText={home:t('主场','Home'),away:t('客场','Away'),neutral:t('中立场','Neutral')}
+    const chart=(name,x)=>`<div class="stack tight"><div class="row between"><span>${name}</span><strong>${pct(x)}</strong></div><div class="prob-track"><span style="width:${x*100}%"></span></div></div>`
+    const modelName=local?t('简化实力','Strength'):t('样例模型','Demo model')
+    const labels=[modelName,'Elo · 24 h',t('主场常数 · 24 h','Home constant · 24 h')]
+    const third=x=>x[2]>0?x[1]+'/'+x[2]:'Unknown'
+    return `<div class="sport-filters panel">
+      <label>${t('赛季','Season')}<select id="season">${years.map(k=>opt(k,k,s.season)).join('')}</select></label>
+      <label>${t('观察球队','Team perspective')}<select id="team">${options(s.season).map(id=>opt(id,teams[id],s.team)).join('')}</select></label>
+      <label>${t('比赛 · UTC','Game · UTC')}<select id="game">${games(s.season,s.team).map(r=>opt(r[0],r[4].slice(5)+' · '+teams[(r[6][0]===s.team?r[7]:r[6])[0]],s.game)).join('')}</select></label>
+      <label>${t('按比赛编号定位','Find game by ID')}<span class="row finder"><input id="lookup" maxlength="16" value="${e(s.game)}" spellcheck="false">${btn('lookup',i('search'),'square','','aria-label="'+t('查找比赛','Find game')+'"')}</span></label></div>
+      <div class="cols">
+        <section class="stack">
+          <div class="panel game-view stack gap"><div class="row between"><span class="mono">${s.season}　/　W${p.week}　/　${e(s.game)}</span>
+          ${badge(local?t('历史回放','Historical record'):t('合成样例','Synthetic fixture'),'hold')}</div>
+          <div class="matchup"><div class="stack tight"><span class="small">${sideText[p.site]}</span><h2>${e(p.team)}</h2></div><span>vs</span><div class="stack tight"><span class="small">${t('对手','Opponent')}</span><h2>${e(p.opponent)}</h2></div></div>
+          <hr class="rule"><div class="row between"><div><div class="small">${modelName} · ${t('赛前胜率','Pregame probability')}</div><strong class="big-prob" id="probability">${pct(p.strength)}</strong></div>
+          <div class="row">${[24,72].map(h=>btn('lag',h+' h','','','aria-pressed="'+(s.lag===h)+'" data-value="'+h+'"')).join('')}</div></div>
+          <div class="row between"><span class="small">${t('切换观察视角','Change perspective')}</span>${btn('switch',e(p.opponent),'compact','reset')}</div>
+          </div>
+          <div class="panel stack"><div class="row between"><h2>${t('赛前到赛后','From forecast to result')}</h2>${btn('reveal',s.revealed?t('重新隐藏','Hide result'):t('揭晓比分','Reveal score'),s.revealed?'':'primary',s.revealed?'reset':'arrow')}</div>
+          <div class="game-line"><span><b>${t('冻结','Freeze')}</b>${p.cutoff}</span><span><b>${t('比赛','Game')}</b>${p.dayUTC}</span><span><b>${t('比分','Score')}</b>${res?res.us[0]+' – '+res.them[0]:t('已隐藏','Hidden')}</span></div>
+          ${res?`<div class="scorebox stack" id="final" aria-live="polite"><div class="row between"><strong>${e(p.team)}</strong><b>${res.us[0]} – ${res.them[0]}</b></div>
+            ${local?`<p class="sub">${t('第三档成功 / 尝试','Third downs')}　${third(res.us)} · ${third(res.them)}</p>`:''}
+            <p class="small">${t('单场 Brier 损失，越低越好','Single-game Brier loss, lower is better')}　(p − ${res.y})²</p>
+            ${res.brier.map((v,k)=>`<div class="row between"><span>${labels[k]}</span><strong>${v.toFixed(5)}</strong></div>`).join('')}</div>`:
+            `<p class="sub">${t('先比较两种时延。揭晓后可查看两项基准与模型的单场概率误差。','Compare delays before revealing the score and the probability loss against two baselines.')}</p>`}
+          <div class="row">${btn('exportGame',t('导出回放','Export replay'),'','download')}</div></div>
+        </section>
+        <aside class="panel stack"><div class="row between"><h2>${t('赛前依据','Pregame evidence')}</h2><span class="mono">${s.lag} h</span></div>
+        <div class="stack probabilities">${chart(modelName+' · '+s.lag+' h',p.strength)}${chart(labels[1],p.elo)}${chart(labels[2],p.homeBaseline)}</div>
+        <p class="note">${t('资料时延','Data delay')} 24 h → 72 h<br><b>${pct(p.h24)} → ${pct(p.h72)}</b>　(${p.h72>=p.h24?'+':''}${((p.h72-p.h24)*100).toFixed(2)} pp)</p>
+        <p class="sub small">${local?t('历史周一美东零时冻结。两项基准固定在 24 小时，切换仅影响实力模型与可用场数。','Frozen at Monday midnight ET. Both baselines use 24 h. The delay changes the strength model and available game counts.'):t('教学用虚构概率，基于自设评分和两组场地调整值。','Synthetic probabilities from invented ratings and two venue adjustments.')}</p>
+        ${p.sample.map(a=>`<div class="stack tight"><strong>${e(a.name)}</strong><div class="row between small">${t('可用比赛','Games available')} <b>${s.lag===24?a.games24:a.games72}</b></div>
+          <div class="row between small">Elo · 24 h <b>${a.rating.toFixed(1)}</b></div>
+          ${s.lag===24&&local?`<div class="row between small">${t('调整分差 / 对手强度','Margin / schedule')} <b>${a.margin?.toFixed(1)??'—'} / ${a.schedule?.toFixed(1)??'—'}</b></div>
+          <div class="row between small">${t('近期主传手跑球 · 仅背景','Recent passer runs · context')} <b>${a.rushes.map(x=>x??'—').join(' · ')||'—'}</b></div>`:''}
+          ${s.lag===24&&a.prior.length?`<p class="sub small">${t('最近比赛编号','Recent IDs')}　${e(a.prior.join(' · '))}</p>`:''}</div>`).join('<hr class="rule">')}
+        <p class="sub small">${t('仅限复盘。单场表现不能证明模型优劣。不提供投注或实时预测。','Replay only. One game cannot establish superiority. No wagering or live predictions.')}</p></aside>
+      </div>`
+  }
+  function bind(s,root){
+    const choose=(r,team)=>{
+      if(!r)return flash(t('找不到比赛，保留原选择。','No matching game. Selection unchanged.'),true)
+      Object.assign(s,{game:r[0],season:r[1],team:[r[6][0],r[7][0]].includes(team)?team:r[6][0],revealed:false})
+      c.commit(['体育 · 选择比赛','Sports · selected game'])
+    }
+    const search=()=>choose(byID.get($('#lookup').value.trim().toUpperCase()),s.team)
+    $('#lookup').onkeydown=ev=>{if(ev.key==='Enter')search()}
+    $('#season').onchange=ev=>{
+      const season=Number(ev.target.value),ids=options(season)
+      const team=ids.includes(s.team)?s.team:ids[0]
+      choose(games(season,team)[0],team)
+    }
+    $('#team').onchange=ev=>{
+      const tm=ev.target.value,list=games(s.season,tm)
+      choose(list.find(g=>g[0]===s.game)||list[0],tm)
+    }
+    $('#game').onchange=ev=>choose(byID.get(ev.target.value),s.team)
+    act(root,{
+      lookup:search,
+      switch:()=>{const r=byID.get(s.game);choose(r,r[6][0]===s.team?r[7][0]:r[6][0])},
+      lag:el=>{s.lag=+el.dataset.value;c.commit(['体育 · 时延对比','Sports · delay comparison'])},
+      reveal:()=>{s.revealed=!s.revealed;c.commit(s.revealed?['体育 · 揭晓比分','Sports · score revealed']:['体育 · 隐藏比分','Sports · score hidden'])},
+      exportGame:()=>{c.download('Replay-'+s.game+'.json',JSON.stringify(report(s),null,2),'application/json');c.commit(['体育 · 导出回放','Sports · exported replay'],false)}
+    })
+  }
+  return {init,valid,estimate,result,report,render,bind}
+}
+</script>
+<script type="module">globalThis["TL_mod_access"] = function access(c,cases){
+  const {t,e,i,$,local,act,btn,opt,badge}=c
+  const demo=()=>({a:'20',b:'26',c:'18',d:'23',denominator:false,shock:false})
+  const init=()=>({id:cases[0].id,request:{...cases[0].request},did:demo()})
+  const valid=s=>c.exact(s,['id','request','did'])&&cases.some(f=>f.id===s.id)&&
+    c.exact(s.request,['date','contract','channel','phase','months'])&&Object.values(s.request).every(v=>c.str(v,48))&&
+    c.exact(s.did,['a','b','c','d','denominator','shock'])&&['a','b','c','d'].every(k=>c.str(s.did[k],24))&&
+    typeof s.did.denominator==='boolean'&&typeof s.did.shock==='boolean'
+  const messages={
+    missing:['字段缺失或月份无效。请补齐日期、合同、渠道、阶段和正整数月数。','Supply the date, contract, channel, phase and a positive whole month count.'],
+    identity:['合同标识不完整或不一致。请人工核对两端的完整合同号。','Check the complete contract on both sides. Missing, masked or different identifiers cannot match.'],
+    scope:['渠道或阶段冲突。请人工比对首页、条款页和请求。','Reconcile the request, cover and terms page. Channel or phase differs.'],
+    date:['日期无效或没有唯一生效版本。请补取对应服务日的有效条款。','Check the service date and obtain one applicable version.'],
+    met:['满足这项模拟期限条件。其他要求仍须人工核对。','The term component is met. Review all other requirements manually.'],
+    over:['超过该模拟期限上限。仅适用于当前条件，需人工核对例外。','Above this term cap. Review applicable exceptions manually.']
+  }
+  const dateOK=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
+  const known=x=>x&&!/unknown|not provided|redacted|缺失|null|\*|^n\/a$/i.test(x.trim())
+  function evaluate(s){
+    const r=s.request,docs=cases.find(f=>f.id===s.id).rules
+    const eligible=docs.filter(f=>f.start<=r.date&&f.end>=r.date)
+    const policy=eligible.length===1?eligible[0]:null
+    const unknown=why=>({status:'Unknown',why,policy})
+    if(Object.values(r).some(v=>!v.trim())||!/^[1-9]\d{0,3}$/.test(r.months))return unknown('missing')
+    if(!dateOK(r.date)||!policy)return unknown('date')
+    if(!known(r.contract)||!known(policy.contract)||policy.contract!==r.contract)return unknown('identity')
+    if(policy.channel!==policy.bodyChannel||policy.channel!==r.channel||r.phase!==policy.phase)return unknown('scope')
+    return +r.months<=policy.cap?{status:'Y',why:'met',policy}:{status:'N',why:'over',policy}
+  }
+  const num=x=>/^(?:\d+(?:\.\d{1,4})?|\.\d{1,4})$/.test(String(x).trim())&&Number(x)<=10000?Math.round(Number(x)*10000):null
+  const fmt=n=>n===null?'—':String(n)
+  const sign=n=>n===null?'—':(n>0?'+':'')+n
+  function difference(x){
+    const [a,b,c0,d]=[x.a,x.b,x.c,x.d].map(num)
+    const treated=a!==null&&b!==null?(b-a)/10000:null
+    const control=c0!==null&&d!==null?(d-c0)/10000:null
+    const diff=treated===null||control===null?null:((b-a)-(d-c0))/10000
+    const flags=[]
+    if(treated===null)flags.push('missingT')
+    if(control===null)flags.push('missingC')
+    if(x.denominator)flags.push('denominator')
+    if(x.shock)flags.push('shock')
+    return {treated,control,diff,flags}
+  }
+  const reasons={
+    missingT:['放宽组缺失或无效，无法计算差分。','Incomplete or invalid change group. Difference unavailable.'],
+    missingC:['缺少有效对照，无法计算差分。','Missing or invalid control. Difference unavailable.'],
+    denominator:['分母已变，仅列算术差，先统一人群和单位。','Denominators changed. Arithmetic only. Align populations and units first.'],
+    shock:['同期冲击可能解释变化，需要独立排查。','A concurrent shock may explain the change. Investigate separately.']
+  }
+  const caution=['差分是描述性比较。只有两个时点，无法验证平行趋势，也无法据此断言因果。','Descriptive comparison only. Two time points cannot verify parallel trends or establish causality.']
+  function summary(s){
+    const r=evaluate(s),d=difference(s.did),x=s.did
+    const docs=cases.find(f=>f.id===s.id).rules
+    return ['MARKET ACCESS   /   SYNTHETIC PRACTICE','Fictional terms only. No clinical or individual coverage decision.',
+      'Case   '+s.id,'Service date   '+(s.request.date||'Unknown'),'Contract, channel, phase   '+[s.request.contract,s.request.channel,s.request.phase].map(x=>x||'Unknown').join(' / '),
+      'Requested months   '+(s.request.months||'Unknown'),
+      ...docs.map(q=>q.ref+'   '+q.start+' to '+q.end+'   '+q.channel+' / '+q.bodyChannel+'   '+q.phase+'   cap '+q.cap+(q.row?'   evidence row '+q.row:'')),
+      'Term component   '+r.status+'   '+messages[r.why][1],'','SEPARATE AGGREGATE EXAMPLE   /   PER 10,000',
+      'Relaxed   '+(x.a||'NA')+' to '+(x.b||'NA')+'   change '+fmt(d.treated),'Control   '+(x.c||'NA')+' to '+(x.d||'NA')+'   change '+fmt(d.control),
+      'Difference in differences   '+(d.diff===null?'Unknown':d.diff),...d.flags.map(k=>reasons[k][1]),caution[1]].join('\n')
+  }
+  function ruleOutput(s){
+    const v=evaluate(s),p=v.policy,src=cases.find(f=>f.id===s.id)
+    return `<div class="row between"><h3>${t('期限分量','Term component')}</h3>${badge(v.status,v.status==='Y'?'ok':'hold')}</div>
+      <div class="${v.status==='Unknown'?'warning':'note'}">${v.status!=='Unknown'?`<strong>${e(s.request.months)} ${v.status==='Y'?'≤':'>'} ${p.cap} ${t('个月','months')}</strong><br>`:''}${t(...messages[v.why])}</div>
+      <div class="row between"><h3>${t('条件与证据','Terms and evidence')}</h3><span class="mono">${e(src.id)} ${local?' / '+t('逐例行 ','case row ')+src.row:''}</span></div>
+      ${src.rules.map(q=>`<div class="rule-source stack tight ${q===p?'selected':''}">
+       <div class="row between"><strong>${e(q.ref)} ${local?'· '+t('原文索引行 ','source row ')+q.row:''}</strong>${q===p?badge(t('日期命中','Date match'),'ok'):''}</div>
+       <div>${q.start} → ${q.end} · ≤ ${q.cap} ${t('个月','months')}</div>
+       <small>${t('首页','Cover')}　${e(q.contract)} / ${q.channel} / ${q.phase}<br>${t('条款页','Terms')}　${q.bodyChannel}</small></div>`).join('')}
+       <p class="sub small">${t('仅判断虚构案例中的期限。其他条件、例外及全部实际保障均未核实。','Fictional term check only. Other conditions, exceptions and actual coverage remain unverified.')}</p>`
+  }
+  function chart(values){
+    const max=Math.max(...values,1),min=Math.min(...values,0)
+    const y=x=>115-(x-min)/(max-min)*88
+    return `<svg class="slope" viewBox="0 0 320 144" role="img" aria-label="${t('两组每万人变化','Both groups per 10,000')}">
+      ${[27,56,85,115].map(z=>`<path d="M24 ${z}H296" stroke="#e0e5ef" stroke-dasharray="4 4"/>`).join('')}
+      ${['#4439cb','#12846a'].map((color,j)=>`<path d="M40 ${y(values[j*2])} L280 ${y(values[j*2+1])}" stroke="${color}" stroke-width="3.5" stroke-dasharray="${j?'6 4':'none'}"/>
+        ${[0,1].map(k=>`<circle cx="${40+240*k}" cy="${y(values[j*2+k])}" r="5" stroke="white" stroke-width="2" fill="${color}"/>`).join('')}`).join('')}
+      <g fill="#566078" font-size="12" text-anchor="middle"><text x="40" y="139">${t('调整前','Before')}</text><text x="280" y="139">${t('调整后','After')}</text></g></svg>`
+  }
+  function calcOutput(x,mini=false){
+    const v=difference(x)
+    return `<div class="delta-group">
+      ${[[t('放宽组增量','Relaxed'),v.treated],[t('对照组增量','Control'),v.control],[t('差分','Difference'),v.diff]].map(([k,n])=>`<div><span>${k}</span><b>${sign(n)}</b></div>`).join('')}</div>
+      ${v.diff!==null?chart([x.a,x.b,x.c,x.d].map(Number)):''}
+      ${v.flags.length?`<div class="warning">${v.flags.map(k=>t(...reasons[k])).join(' ')}</div>`:''}
+      ${mini?'':`<p class="sub small">${t(...caution)}</p>`}`
+  }
+  function fields(x) {
+    return `<div class="rates"><span></span><b>${t('调整前','Before')}</b><b>${t('调整后','After')}</b>
+      ${['a','b','c','d'].map((key,j)=>{
+        const group=j<2?t('放宽组','Relaxed'):t('对照组','Control')
+        return (j%2?'':`<strong>${group}</strong>`)+`<input data-rate="${key}" inputmode="decimal" maxlength="24" value="${e(x[key])}" aria-label="${group} ${j%2?t('调整后','after'):t('调整前','before')}">`
+      }).join('')}</div>`
+  }
+  function render(s){
+    const r=s.request,k=cases.find(f=>f.id===s.id),x=s.did
+    const drop=(id,label,vals)=>`<label>${label}<select data-rule="${id}">${[...new Set([k.request[id],...vals,''])].map(v=>opt(v,v||t('缺失','Missing'),r[id])).join('')}</select></label>`
+    return `<section class="panel stack gap">
+      <div class="row between"><div class="stack tight"><div class="over">01 / Evidence</div><h2>${t('虚构条款核对','Fictional term check')}</h2></div>
+      ${badge(local?t('修订版合成切片','Adapted synthetic subset'):t('原创虚构案例','Original example'),'ok')}</div>
+      <div class="two gap"><div class="stack">
+        <label>${t('选择案例','Case')}<select id="policy-case">${cases.map(d=>opt(d.id,d.id+' · '+(d.rules.some(q=>q.channel!==q.bodyChannel)?t('渠道冲突','Channel conflict'):!known(d.request.contract)?t('合同待核','Check contract'):t('期限变化','Term change')),s.id)).join('')}</select></label>
+        <div class="two">${drop('contract',t('虚构合同','Contract'),['DEMO-X'])}${drop('channel',t('福利渠道','Channel'),['Medical','Pharmacy'])}</div>
+        <div class="two">${drop('phase',t('阶段','Phase'),['initial','continuation'])}<label>${t('申请月数','Months requested')}<input inputmode="numeric" maxlength="4" data-rule="months" value="${e(r.months)}"></label></div>
+        <label>${t('服务日','Service date')}<input data-rule="date" type="date" value="${e(r.date)}"></label>
+        <div class="row">${btn('restoreCase',t('重置条件','Reset case'),'ghost','reset')}</div>
+      </div><div id="rule-output" class="stack" aria-live="polite">${ruleOutput(s)}</div></div></section>
+      <section class="panel stack gap">
+      <div class="row between"><div class="stack tight"><div class="over">02 / Difference in differences</div><h2>${t('独立差分计算器','Independent comparison')}</h2></div>${badge(t('每万人 · 合成汇总数','Synthetic counts per 10,000'))}</div>
+      <div class="two gap"><div class="stack">
+        ${fields(x)}
+        <p class="sub small">${t('各填 0 到 10,000，可保留四位小数。修改不会影响上方条款。','Use 0 to 10,000 with up to four decimals. These inputs do not affect the term check.')}</p>
+        <label><input type="checkbox" id="denominator" ${x.denominator?'checked':''}>${t('分母或人群构成有变化','Denominator or population changed')}</label>
+        <label><input type="checkbox" id="shock" ${x.shock?'checked':''}>${t('存在同期冲击','Concurrent shock')}</label>
+        <div class="row">${btn('resetRates',t('恢复示例','Reset example'),'ghost','reset')}</div>
+      </div><div id="calc-output" class="stack" aria-live="polite">${calcOutput(x)}</div></div>
+      <hr class="rule"><div class="row between"><p class="sub">${t('英文摘要分别列出条款与差分判断。','The summary reports the two exercises separately.')}</p>${btn('summary',t('导出英文摘要','Export English summary'),'primary','download')}</div>
+      </section>`
+  }
+  function bindRates(root,x,out,mini=false) {
+    root.querySelectorAll('[data-rate]').forEach(el=>el.oninput=()=>{
+      x[el.dataset.rate]=el.value
+      out.innerHTML=calcOutput(x,mini);c.save()
+    })
+  }
+  function bind(s,root){
+    const load=id=>{s.id=id;s.request={...cases.find(k=>k.id===id).request};c.commit(['准入 · 更换条件','Access · updated terms'])}
+    $('#policy-case').onchange=ev=>load(ev.target.value)
+    root.querySelectorAll('[data-rule]').forEach(el=>el.oninput=()=>{s.request[el.dataset.rule]=el.value;$('#rule-output').innerHTML=ruleOutput(s);c.save()})
+    bindRates(root,s.did,$('#calc-output'))
+    for(const id of ['denominator','shock'])$('#'+id).onchange=ev=>{s.did[id]=ev.target.checked;$('#calc-output').innerHTML=calcOutput(s.did);c.save()}
+    act(root,{
+      restoreCase:()=>load(s.id),
+      resetRates:()=>{s.did=demo();c.commit()},
+      summary:()=>{c.download('Access-'+s.id+'-EN.txt',summary(s));c.commit(['准入 · 导出英文摘要','Access · English summary'],false)}
+    })
+  }
+  return {init,valid,evaluate,difference,render,bind,summary,fields,calcOutput,bindRates}
+}
+</script>
+<script type="module">globalThis["TL_mod_voice"] = function voice(c,examples){
+  const {t,l,e,i,$,act,btn,badge,flash}=c
+  const init=()=>({text:t(examples.zh,examples.en),analyzed:true,confirmed:[]})
+  const labels={
+    open:['新开草稿','New draft'],hold:['暂缓','Hold'],repair:['原窗口续修','Revise in place'],
+    keep:['保持原运行','Keep running'],check:['只看进度','Status only']
+  }
+  const draft={
+    open:['仅新开这一项。','Open only this project.'],
+    hold:['暂缓新开。不要指派或启动。','Hold. Do not assign or start this project.'],
+    repair:['仅在原窗口续修。不另开，不重启。','Revise in the existing window only. Do not open a new one or restart.'],
+    keep:['保持原运行，不要重启或重复指派。','Keep the existing run. Do not restart or reassign.'],
+    check:['只查看进度，不做任何变更。','Check progress only. Make no changes.']
+  }
+  const budget=/预算|不超过|费用|美元|元(?:以内|以下)|[$¥￥]|\b(?:budget|cost|USD|dollars?|spend|cap)\b/i
+  const timing=/截止|之前|以前|时限|小时|分钟|明天|今晚|周[一二三四五六日]|星期|\d[年月日:]|\b(?:by|before|due|until|deadline|hours?|minutes?|tomorrow|ET|UTC|EST|EDT)\b/i
+  const danger=/别不|不要不|不是不|不许不|不能不|不用不|不不|不排除|\bnot\s+(?:not|never|to\s+not)\b|是不是|还是|[?？]|\b(?:or|maybe|either|should|could we|possibly)\b|或许|可能|要不要|改成|换成|改为|如果|除非|再决定|(?:^|\s)if\s|(?:^|\s)unless\s/i
+  const protectedNum=/(?:[$¥￥]\s*|(?:budget|cap|cost|USD|预算|费用|上限|不超过|round)\s*(?:is|为|≤|=|:|：|of|\$|不超过)?\s*)\d+(?:\.\d+)?|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}:\d\d(?::\d\d)?|\d+(?:\.\d+)?\s*(?:天|元|美金|美元|小时|分钟|轮|月|日|号前|点|时|days?\b|hours?\b|minutes?\b|USD\b|dollars?\b|am\b|pm\b|%)|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}\b/gi
+  function parse(text){
+    const rows=new Map(),spans=[],questions=[]
+    let last=[]
+    const ask=(zh,en)=>{questions.push([zh,en])}
+    for(const part of text.matchAll(/(?:[^,，。；;！!\n.？?]|\.(?=\d))+(?:[？?])?/gu)){
+      const raw=part[0],v=raw.trim()
+      if(!v)continue
+      const start=part.index+raw.indexOf(v),end=start+v.length
+      const unit={start,end,v,ids:[],kind:'unknown'}
+      spans.push(unit)
+      const scrub=v.normalize('NFKC').replace(protectedNum,' ')
+      const numbers=[...scrub.matchAll(/\d+/g)]
+      const ids=unit.ids=[...new Set(numbers.map(m=>m[0].padStart(2,'0')))]
+      const hasBudget=budget.test(v),hasTime=timing.test(v)
+      const negRestart=/(?:不要|别|不许|无需|不再|禁止|不)\s*(?:重新启动|重启|重跑)|(?:do not|don't|don’t|without (?:a )?|never|no)\s*(?:restart|re-run|rerun)/i.test(v)
+      const hold=/(?:别|不要|禁止|不许|暂不|不再|不开|先不)\s*(?:再)?(?:新开|开|启动|执行|跑|建)|暂停|暂缓|推迟|取消|先放着|不开|不(?:启动|执行|运行|新开|跑)|别动|(?:do not|don't|don’t|never|no)\s+(?:open|start|launch|run)|\b(?:hold|pause|defer|cancel|skip|wait)\b/i.test(v)
+      const repair=/(?:续修|只改|修复|修订|修正|只修|修第|接着改|原窗口改|修改|补修)|\b(?:fix|revise|repair|patch)\b/i.test(v)
+      const keep=/继续(?:跑|运行)?|保持(?:原|运行)|让它自己跑|照常跑|接着跑|维持|\b(?:keep|continue|resume|leave running)\b/i.test(v)
+      const check=/进度|查看|只看|\bstatus\b|\bcheck progress\b/i.test(v)
+      const open=/(?:新开|开一下|开启|启动|新建|开\s*(?:项目|第|#)?\s*\d|\d\s*(?:号)?\s*开)|\b(?:open|launch|start|create)\b/i.test(v)
+      const round=v.match(/第\s*[一二三四五六七八九十\d]+\s*轮|\bround\s*(?:\d+|one|two|three|four|five)\b/i)?.[0]
+      const verbs=scrub.match(/开|启动|暂缓|暂停|取消|继续|修|\b(?:open|start|launch|hold|pause|fix|keep|continue|cancel)\b/gi)||[]
+      if(!ids.length&&last.length===1&&((rows.get(last[0])?.kind==='repair'&&/^(别开新窗口|不另开|不要另开|禁止新开)$/.test(v))||
+        (rows.get(last[0])?.kind==='keep'&&/^(让它自己跑|不要重启|别重启)$/.test(v))||
+        (rows.get(last[0])?.kind==='hold'&&/^(先暂停|先别开|暂停)$/.test(v))||
+        (rows.get(last[0])?.kind==='check'&&/^(不要改|别改|不做修改)$/.test(v)))){
+        unit.kind='limit';unit.ids=[last[0]];const r=rows.get(last[0]);r.limits.push(v);r.spans.push(unit);continue
+      }
+      const ambiguous=danger.test(v)||(ids.length>1&&verbs.length>1)||ids.length>8||ids.some(id=>id==='00'||id.length>2)||
+        (ids.length>1&&!/(?:和|与|及|、|跟|以及|\band\b|&)/i.test(v))||
+        (ids.length>1&&(hold&&(repair||keep||check)||repair&&open||keep&&open))||
+        (/重启|重跑|\brestart\b/i.test(v)&&!negRestart)||
+        (/(?:执行|批准|授权|转账|付款|支付|登录|密码|删除|拨打|发送|\b(?:delete|send|pay|charge|authorize|password)\b)/i.test(v))||
+        (/(?:非|不|别)\s*(?:是)?\s*(?:修|改|继续|保持|查)|(?:do not|don't|don’t|never)\s+(?:fix|continue|revise|keep|check)/i.test(v))
+      if(ambiguous){
+        ask(`请确认「${v}」对应的唯一项目、动作及条件。`,`Which project, action and conditions should apply to “${v}”?`)
+        last=[];continue
+      }
+      if(!ids.length){
+        if(/^(等一下|等等|改口|不对|更正|sorry|correction|wait|actually|no)$/i.test(v)){unit.kind='edit';continue}
+        if(last.length>1&&(hasBudget||hasTime)){
+          ask('请明确这项预算或时限分配给哪些项目，是合计还是逐项？','Which projects share this limit? Is it per project or a total?')
+          last=[];continue
+        }
+        if(last.length&&(hasBudget||hasTime||negRestart||/仅限|才用|只读|不写入|不得|禁止|read.only/i.test(v))&&!open&&!hold&&!repair&&!check){
+          unit.kind='limit'
+          for(const id of last){
+            const r=rows.get(id)
+            unit.ids.push(id);r.limits.push(v);r.spans.push(unit)
+          }
+          continue
+        }
+        ask(`「${v}」指哪个项目？请写明编号和动作。`,`Which ID and action does “${v}” refer to?`)
+        continue
+      }
+      const kind=hold?'hold':repair?'repair':check?'check':keep||negRestart?'keep':open?'open':null
+      if(!kind||(!hold&&[repair,check,open,keep&&!repair].filter(Boolean).length>1)){
+        ask(`请明确 ${ids.join('、')} 的动作，是否只需保留原运行？`,`Clarify the action for ${ids.join(', ')}. Should the existing run stay unchanged?`)
+        continue
+      }
+      unit.kind=kind
+      for(const id of ids){
+        const old=rows.get(id)
+        if(old&&old.kind!==kind&&kind!=='hold'&&old.kind!=='hold'&&!/改口|更正|actually|instead/i.test(v)){
+          ask(`项目 ${id} 的前后动作不同，最后保留哪一个？`,`Project ${id} has conflicting actions. Which one stands?`)
+        }
+        if(old?.kind==='hold'&&kind==='open'&&!/改口|更正|改回|actually|instead|确认/i.test(v)){
+          ask(`项目 ${id} 曾要求暂缓。确定恢复新开吗？`,`Project ${id} was paused. Confirm opening it?`)
+        }
+        const limits=kind==='hold'?[]:old?.limits.slice()||[]
+        if(hasBudget||hasTime||/只读|不写入|禁止|不得|read.only/i.test(v)){
+          if(ids.length>1)ask('限制条件属于哪一项，还是合计约束？','Which item does the constraint apply to, or is it shared?')
+          else if(!hold)limits.push(v)
+        }
+        rows.set(id,{id,kind,round:round||'',prior:old?.kind,limits,spans:[...(old?.spans||[]),unit]})
+      }
+      last=ids
+    }
+    if(!spans.length)ask('请写明模拟项目编号和动作。','Provide a fictional project ID and an action.')
+    return {rows:[...rows.values()],spans,questions}
+  }
+  function valid(s){
+    if(!c.exact(s,['text','analyzed','confirmed'])||!c.str(s.text,2000)||typeof s.analyzed!=='boolean'||!Array.isArray(s.confirmed)||s.confirmed.length>99||new Set(s.confirmed).size!==s.confirmed.length)return false
+    const res=parse(s.text)
+    return s.confirmed.every(id=>s.analyzed&&!res.questions.length&&res.rows.some(r=>r.id===id))
+  }
+  const draftFor=r=>`#${r.id}　${l(draft[r.kind])}${r.round&&r.kind==='repair'?' '+t('范围','Scope')+' '+r.round:''}${r.limits.length?'\n'+t('按原文保留限制','Constraints verbatim')+'　'+r.limits.join(' / '):''}`
+  function exportText(s) {
+    if(!s.analyzed)return ''
+    const v=parse(s.text)
+    return v.questions.length?v.questions.map(q=>l(q)).join('\n'):v.rows.filter(r=>s.confirmed.includes(r.id)).map(draftFor).join('\n\n')
+  }
+  function highlight(text,v){
+    let cursor=0,out=''
+    v.spans.forEach((s,k)=>{
+      out+=e(text.slice(cursor,s.start))+`<mark class="${s.kind}" id="span-${k}">${e(text.slice(s.start,s.end))}</mark>`
+      cursor=s.end
+    })
+    return out+e(text.slice(cursor))
+  }
+  function output(s) {
+    if(!s.analyzed)return `<div class="inset">${t('请先校对。修改原文后需重新确认。','Review the edited text. Previous confirmations have been cleared.')}</div>`
+    const v=parse(s.text)
+    const rows=v.rows.map(r=>{
+      const checked=s.confirmed.includes(r.id)
+      return `<article class="review-item stack tight" data-project="${r.id}">
+        <div class="row between"><div class="row"><span class="project-num mono">#${r.id}</span><strong>${l(labels[r.kind])}</strong></div>
+        ${r.prior?badge(t('已改口','Corrected'),'hold'):''}</div>
+        <p class="small preline">${e(draftFor(r))}</p>
+        <div class="row refchips">${r.spans.map(u=>btn('locate',e(u.v)+'　'+(u.start+1)+'–'+u.end,'ghost compact','','data-index="'+v.spans.indexOf(u)+'"')).join('')}</div>
+        <div class="row between"><label><input type="checkbox" data-confirm="${r.id}" ${checked?'checked':''}>${t('已核对本条','Reviewed')}</label>
+        ${btn('copyOne',t('复制草稿','Copy draft'),'compact','copy','data-id="'+r.id+'" '+(checked?'':'disabled'))}</div></article>`
+    }).join('')
+    return `<div class="row between"><h2>${v.questions.length?t('需要澄清','Clarify first'):t('逐条确认','Review each item')}</h2>
+      ${badge(v.questions.length?t('暂停生成','Drafts paused'):s.confirmed.length+' / '+v.rows.length,v.questions.length?'hold':'ink')}</div>
+      ${v.questions.length?`<ol class="warning questions-only">${v.questions.map(q=>`<li>${e(l(q))}</li>`).join('')}</ol>${btn('copyAll',t('复制澄清问题','Copy questions'),'','copy')}`:rows}
+      <div class="row">${btn('exportDraft',v.questions.length?t('导出问题','Export questions'):t('导出已确认项','Export reviewed items'),'primary','download',exportText(s)?'':'disabled')}</div>`
+  }
+  function render(s){
+    const v=parse(s.text)
+    return `<div class="two voice-grid"><div class="panel stack">
+      <div class="row between"><h2>${t('原始口述文本','Original transcript')}</h2>${badge(t('仅文字 · 本地规则','Text only · local rules'),'ink')}</div>
+      <div class="row">${Object.entries({zh:'中文',en:'English',limits:t('预算与时限','Budget & time'),unclear:t('有歧义','Ambiguity')}).map(([k,v])=>btn('example',v,'compact','','data-key="'+k+'"')).join('')}</div>
+      <label>${t('输入或修改虚构指令','Enter or edit fictional instructions')}<textarea rows="5" maxlength="2000" id="transcript" spellcheck="false">${e(s.text)}</textarea></label>
+      <div class="row between">${btn('review',t('校对指令','Review instructions'),'primary','check')+btn('empty',t('清空输入','Clear'),'ghost')}</div>
+      <div class="stack tight" id="sourceText" ${s.analyzed?'':'hidden'}><h3>${t('原文定位','Source positions')}</h3>
+      <p class="highlight preline">${highlight(s.text,v)}</p><p class="sub small">${t('点击右侧原句查看对应位置。编号按原文字符位置标出。','Use a source excerpt to locate the words. Ranges are 1-based UTF-16 offsets.')}</p></div>
+      <p class="sub small">${t('每句写明项目号。复杂条件、代词和多重否定请人工改写。仅生成草稿，不访问麦克风、不读取剪贴板、不执行派工。','State the ID in each clause. Rewrite complex conditions, pronouns and negations. Drafts only. No microphone, clipboard reads or dispatch.')}</p>
+      </div><div class="panel stack" id="review-output">${output(s)}</div></div>`
+  }
+  function bind(s,root){
+    const area=$('#transcript')
+    const edit=(text,analyzed)=>{
+      s.text=text;s.analyzed=analyzed;s.confirmed=[]
+      if(analyzed)c.commit(['口述 · 校对文本','Review · parsed text'])
+      else{
+        $('#sourceText').hidden=true;$('#review-output').innerHTML=output(s);c.save()
+      }
+    }
+    area.oninput=()=>edit(area.value,false)
+    root.querySelectorAll('[data-confirm]').forEach(el=>el.onchange=()=>{
+      const id=el.dataset.confirm
+      s.confirmed=el.checked?[...s.confirmed,id]:s.confirmed.filter(x=>x!==id)
+      c.commit(['口述 · 更新核对项','Review · updated selection'])
+      $('[data-confirm="'+id+'"]')?.focus({preventScroll:true})
+    })
+    act(root,{
+      review:()=>edit(area.value,true),
+      example:el=>edit(examples[el.dataset.key],true),
+      empty:()=>{area.value='';edit('',false);area.focus()},
+      locate:el=>{const v=parse(s.text).spans[+el.dataset.index];area.focus();area.setSelectionRange(v.start,v.end);area.scrollIntoView({block:'center'})},
+      copyOne:el=>{
+        const id=el.dataset.id,res=parse(s.text)
+        if(s.analyzed&&s.confirmed.includes(id)&&!res.questions.length)c.copy(draftFor(res.rows.find(r=>r.id===id)))
+      },
+      copyAll:()=>{const q=parse(s.text).questions;if(q.length)c.copy(q.map(l).join('\n'))},
+      exportDraft:()=>{const txt=exportText(s);if(txt){c.download('Review-drafts.txt',txt);c.commit(['口述 · 导出文字','Review · text exported'],false)}}
+    })
+  }
+  return {init,valid,parse,render,bind,draftFor,exportText}
+}
+</script>
+<script type="module">globalThis["TL_mod_music"] = function music(c){
+  const {t,l,e,i,$,act,btn,badge,opt}=c
+  // Original 4/4 miniatures. Durations are quarter-note beats.
+  const songs=[
+    {name:['窗边的光','Window light'],notes:[60,62,65,67,64,62,64,67,69,65,62,60],beats:[1,1,2,2,1,1,1,1,2,1,1,2]},
+    {name:['纸风车','Paper windmill'],notes:[64,67,72,71,67,65,62,65,69,67,64,60],beats:[1,2,1,2,1,1,1,2,1,1,1,2]}
+  ]
+  const init=()=>({song:0,bpm:88,shift:0,mode:'low',relative:false,range:'all',loop:false,click:true,custom:''})
+  const valid=s=>c.exact(s,Object.keys(init()))&&[0,1].includes(s.song)&&Number.isInteger(s.bpm)&&s.bpm>=48&&s.bpm<=168&&
+    Number.isInteger(s.shift)&&s.shift>=-7&&s.shift<=7&&['low','up','match','edit'].includes(s.mode)&&
+    ['relative','loop','click'].every(k=>typeof s[k]==='boolean')&&['all','first','second','focus'].includes(s.range)&&c.str(s.custom,300)
+  const freq=midi=>440*2**((midi-69)/12)
+  const note=midi=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][Math.round(midi)%12]+(Math.floor(Math.round(midi)/12)-1)
+  function decode(raw){
+    if(!raw.trim())return null
+    const parts=raw.trim().split(/[\s,，]+/)
+    if(parts.length<2||parts.length>32||parts.some(n=>!/^\d{1,3}(?:\.\d{1,3})?$/.test(n)||+n<36||+n>96))return null
+    return parts.map(Number)
+  }
+  function sequence(s){
+    const ref=songs[s.song].notes.map(n=>n+s.shift)
+    const actual=s.mode==='edit'?decode(s.custom):ref.map((n,i)=>n+(s.mode==='up'?2:s.mode==='low'&&i===3?-.7:0))
+    return {ref,actual}
+  }
+  // Global sequence alignment, explicit gaps. Relative mode fits a whole-semitone offset.
+  function align(ref,actual,relative){
+    if(!actual?.length||!ref?.length||[...ref,...actual].some(v=>!Number.isFinite(v)))return null
+    function fit(offset){
+      // Same number of events means known beat positions. Do not trade register errors for missing notes.
+      if(ref.length===actual.length){
+        const events=ref.map((v,k)=>{
+          const cents=Math.round(100*(actual[k]-offset-v))
+          return {index:k+1,source:k+1,cents,status:Math.abs(cents)>=50?'off':'ok'}
+        })
+        return {offset,events,extra:[],cost:events.reduce((sum,q)=>sum+Math.abs(q.cents)/100,0)}
+      }
+      const m=ref.length,n=actual.length,cell=()=>Array(n+1).fill(0),d=Array.from({length:m+1},cell)
+      for(let k=0;k<=m;k++)d[k][0]=k
+      for(let k=0;k<=n;k++)d[0][k]=k
+      const cost=(i,j)=>Math.min(1.65,Math.abs(actual[j]-offset-ref[i])/1.1)
+      for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+        d[i][j]=Math.min(d[i-1][j-1]+cost(i-1,j-1),d[i-1][j]+1,d[i][j-1]+1)
+      let i=m,j=n
+      const events=[],extra=[]
+      while(i||j){
+        if(i&&j&&Math.abs(d[i][j]-d[i-1][j-1]-cost(i-1,j-1))<1e-8){
+          const cents=Math.round(100*(actual[j-1]-offset-ref[i-1]))
+          events.unshift({index:i,source:j,cents,status:Math.abs(cents)>=50?'off':'ok'});--i;--j
+        }else if(i&&d[i][j]===d[i-1][j]+1){
+          events.unshift({index:i,source:null,cents:null,status:'missing'});--i
+        }else{extra.unshift(j);--j}
+      }
+      return {offset,events,extra,cost:d[m][n]}
+    }
+    let best=fit(0)
+    if(relative)for(let k=1;k<=12;k++)for(const offset of [k,-k]){
+      const result=fit(offset)
+      if(result.cost<best.cost-1e-8)best=result
+    }
+    return best
+  }
+  const signed=n=>n>0?'+'+n:String(n)
+  const indices=(s,feedback)=>{
+    const firstBad=feedback?.events.find(x=>x.status!=='ok')?.index||4
+    const start=s.range==='first'?0:s.range==='second'?6:s.range==='focus'?Math.max(0,Math.min(10,firstBad-2)):0
+    return Array.from({length:s.range==='all'?12:s.range==='focus'?2:6},(_,i)=>i+start)
+  }
+  function diagnostics(s){
+    const {ref,actual}=sequence(s)
+    return {reference:ref,comparison:actual,relative:s.relative,bpm:s.bpm,durations:songs[s.song].beats,alignment:align(ref,actual,s.relative),
+      scope:'Synthesized note sequences. No recording or real audio analysis. Absolute error of 50 cents or more is flagged.'}
+  }
+  function wav(notes,beats,bpm){
+    const rate=22050,duration=beats.reduce((a,b)=>a+b,0)*60/bpm
+    const count=Math.ceil(duration*rate),buf=new ArrayBuffer(44+count*2),view=new DataView(buf)
+    function tag(at,s){for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i))}
+    function u32(at,n){view.setUint32(at,n,true)}
+    function u16(at,n){view.setUint16(at,n,true)}
+    tag(0,'RIFF');u32(4,36+count*2);tag(8,'WAVE');tag(12,'fmt ');u32(16,16);u16(20,1);u16(22,1);u32(24,rate);u32(28,2*rate);u16(32,2);u16(34,16);tag(36,'data');u32(40,count*2)
+    let start=0
+    notes.forEach((n,k)=>{
+      const len=beats[k]*60/bpm,stop=start+len
+      for(let a=Math.round(start*rate);a<Math.round(stop*rate);a++){
+        const x=a/rate-start,env=Math.max(0,Math.min(1,x/.02,(len*.95-x)/.08))
+        view.setInt16(44+2*a,Math.round(Math.sin(2*Math.PI*freq(n)*x)*env*10000),true)
+      }
+      start=stop
+    })
+    return buf
+  }
+  function score(s,small=false){
+    const {ref}=sequence(s),beats=songs[s.song].beats
+    return `<div class="note-grid ${small?'mini':''}">${[0,1,2,3].slice(0,small?2:4).map(b=>{
+      const start=3*b
+      return `<div class="bar"><span class="bar-number mono">0${b+1}</span>
+      <div class="notes">${ref.slice(start,start+3).map((n,idx)=>{
+        const k=start+idx,y=74-(n-s.shift-60)*4.4
+        return `<button class="note-button" data-action="note" data-note="${k}" style="--y:${y}%;flex-grow:${beats[k]}" aria-label="${t('第 '+(k+1)+' 音','Note '+(k+1))+' '+note(n)}"><span class="pitch-dot"></span><span class="letter">${note(n)}</span></button>`
+      }).join('')}</div></div>`
+    }).join('')}</div>`
+  }
+  function transport(s,small=false){
+    return `<div class="row music-transport">${btn('play',t('播放示范','Play melody'),'primary','play','id="musicPlay"')+btn('stop',t('停止','Stop'),'','stop','id="musicStop"')}
+      ${small?'':btn('compare',t('听对比','Play comparison'),'','music',sequence(s).actual?'':'disabled')}
+      <span class="mono" aria-live="polite" id="playing">${s.bpm} BPM</span></div>`
+  }
+  function feedbackPanel(s){
+    const {alignment:a,comparison:b}=diagnostics(s)
+    if(!a)return `<p class="warning">${t('请填写 2–32 个音，用空格分隔。MIDI 值须在 36 至 96 之间，可带小数。','Enter 2–32 space-separated MIDI notes between 36 and 96. Decimals are allowed.')}</p>`
+    const issues=a.events.filter(ev=>ev.status!=='ok')
+    return `<div class="row between"><h3>${t('逐音偏差','Per-note deviation')}</h3>
+      ${badge(t('整体偏移 ','Global shift ')+signed(a.offset)+t(' 半音',' semitones'),'ink')}</div>
+      <div class="pitch-view">${a.events.map(ev=>`<div class="pitch-col ${ev.status}"><span class="mono">${ev.index}</span>
+        <div class="pitch-gauge"><span style="--c:${Math.min(42,Math.max(-42,ev.cents/2))}%"></span></div>
+        <b>${ev.cents===null?'—':signed(ev.cents)}</b></div>`).join('')}</div>
+      <div id="pitch-report" class="${issues.length||a.extra.length?'warning':'notice'}" role="status">${issues.map(ev=>{
+        const k=ev.index-1,bar=Math.floor(k/3)+1,beat=1+songs[s.song].beats.slice(3*(bar-1),k).reduce((a,b)=>a+b,0)
+        return `<p>${t('第 '+ev.index+' 音 · 第 '+bar+' 小节第 '+beat+' 拍','Note '+ev.index+' · bar '+bar+', beat '+beat)}　<strong>${ev.status==='missing'?t('未对齐','Missing'):signed(ev.cents)+t(' 音分',' cents')}</strong></p>`
+      }).join('')}${a.extra.length?t('多余音符位置','Unmatched positions')+' '+a.extra.join(', '):''}
+      ${!issues.length&&!a.extra.length?t('当前模式下，所有音符都在容差内。','All notes are within tolerance in this mode.'):''}</div>
+      <p class="sub small">${t('单位为音分。偏差绝对值达到 50 时标记。允许整体移调时，在 ±12 半音内寻找最合适的整数偏移。','Values in cents. Absolute deviations of 50 or more are flagged. Relative mode fits an integer offset up to ±12 semitones.')}</p>`
+  }
+  function render(s){
+    const {ref}=sequence(s)
+    return `<div class="panel stack player">
+      <div class="row between"><div class="stack tight"><span class="over">Original études　/　4⁄4</span><h2>${l(songs[s.song].name)}</h2></div>
+      <div class="row">${songs.map((song,k)=>btn('tune',l(song.name),'compact','','data-song="'+k+'" aria-pressed="'+(s.song===k)+'"')).join('')}</div></div>
+      ${score(s)}
+      <div class="row between">${transport(s)}<span class="sub small">${t('点击每个音试听 · 长度表示拍数','Tap a note to listen · width shows beats')}</span></div>
+      <hr class="rule"><div class="music-options">
+        <label>${t('速度','Tempo')}　<output id="tempoVal">${s.bpm} BPM</output><input type="range" min="48" max="168" step="1" id="tempo" value="${s.bpm}"></label>
+        <label>${t('示范移调','Transpose')}<select id="transpose">${Array.from({length:15},(_,k)=>opt(k-7,signed(k-7)+t(' 半音',' semitones'),s.shift)).join('')}</select></label>
+        <label>${t('播放范围','Phrase')}<select id="phrase">${[['all',t('全部','All')],['first',t('第 1–2 小节','Bars 1–2')],['second',t('第 3–4 小节','Bars 3–4')],['focus',t('首个偏差附近两音','Two notes near deviation')]].map(([k,v])=>opt(k,v,s.range)).join('')}</select></label>
+        <div><label><input type="checkbox" id="loop" ${s.loop?'checked':''}>${t('分句循环','Loop phrase')}</label>
+        <label><input type="checkbox" id="metronome" ${s.click?'checked':''}>${t('节拍器','Metronome')}</label></div>
+      </div></div>
+      <div class="cols">
+      <section class="panel stack"><div class="row between"><h2>${t('比较两段音符','Compare note sequences')}</h2>${badge(t('本地合成','Synthesized'),'ink')}</div>
+        <label>${t('比较样本','Comparison')}<select id="variant">${[['low',t('局部偏低','One flat note')],['up',t('整段升高两个半音','Up two semitones')],['match',t('与参照相同','Same as reference')],['edit',t('自定义音符序列','Edit note sequence')]].map(([v,n])=>opt(v,n,s.mode)).join('')}</select></label>
+        <div class="inset stack tight"><span class="small">${t('参照 · MIDI','Reference · MIDI')}</span><span class="mono">${ref.join(' ')}</span>
+        ${s.mode!=='edit'?`<span class="small">${t('比较 · MIDI','Comparison · MIDI')}</span><span class="mono">${sequence(s).actual.join(' ')}</span>`:''}</div>
+        ${s.mode==='edit'?`<label>${t('比较 · MIDI 数字，用空格分隔','Comparison · space-separated MIDI')}<textarea maxlength="300" rows="2" id="customNotes">${e(s.custom)}</textarea></label>`:''}
+        <label><input type="checkbox" id="relative" ${s.relative?'checked':''}>${t('允许整体移调','Allow global transposition')}</label>
+        <p class="sub small">${t('这是音符序列对齐，未分析实际音频。没有麦克风或人声测试。','This aligns note sequences. No audio analysis, microphone or human voice testing.')}</p>
+        <div class="row">${btn('report',t('导出报告','Export report'),'primary','download',sequence(s).actual?'':'disabled')+btn('wav',t('示范 WAV','Reference WAV'),'','music')}</div>
+      </section>
+      <section class="panel stack" id="feedback">${feedbackPanel(s)}</section></div>`
+  }
+  function attachPlayer(s,root,small=false){
+    let ac=null,handles=[],nodes=[],run=0
+    const status=$('#playing',root)
+    function stop(){
+      run++;handles.forEach(clearTimeout);handles=[]
+      for(const n of nodes)try{n.stop();n.disconnect()}catch{}
+      nodes=[]
+      root.querySelectorAll('.note-button.now').forEach(el=>el.classList.remove('now'))
+      if(status)status.textContent=s.bpm+' BPM'
+      $('#musicPlay',root)?.removeAttribute('aria-pressed')
+    }
+    function tone(hz,when,length,volume,type='sine'){
+      const wave=ac.createOscillator(),envelope=ac.createGain()
+      wave.type=type;wave.frequency.value=hz
+      const g=envelope.gain
+      g.setValueAtTime(0,when);g.linearRampToValueAtTime(volume,when+.009)
+      g.exponentialRampToValueAtTime(volume*.68,when+length*.52)
+      g.exponentialRampToValueAtTime(.0001,when+length)
+      wave.connect(envelope);envelope.connect(ac.destination);wave.start(when);wave.stop(when+length+.006)
+      nodes.push(wave);wave.onended=()=>{wave.disconnect();envelope.disconnect();nodes=nodes.filter(n=>n!==wave)}
+    }
+    async function play(mode,one){
+      stop()
+      const tag=run
+      try{
+        ac??=new (window.AudioContext||window.webkitAudioContext)()
+        if(ac.state!=='running')await ac.resume()
+        if(tag!==run)return
+        const {reference,comparison,alignment}=diagnostics(s)
+        if(mode==='compare'&&!comparison)return
+        const ks=typeof one==='number'?[one]:small?[0,1,2,3,4,5]:indices(s,alignment)
+        const beat=60/s.bpm
+        const schedule=()=>{
+          if(tag!==run)return
+          handles=[]
+          let elapsed=0
+          const start=ac.currentTime+.04
+          const list=mode==='compare'&&s.range==='all'&&!small?comparison.map((n,k)=>({n,k:alignment.events.find(ev=>ev.source===k+1)?.index-1})):
+            ks.map(k=>({k,n:mode==='compare'?comparison[alignment.events[k].source-1]:reference[k]}))
+          for(const {k,n} of list){
+            const ticks=one!==undefined?1:songs[s.song].beats[k]||1
+            if(Number.isFinite(n))tone(freq(n),start+elapsed,ticks*beat*.93,.16)
+            if(s.click&&one===undefined)for(let j=0;j<ticks;j++)tone(k%3===0&&j===0?1450:1050,start+elapsed+j*beat,.031,.048)
+            handles.push(setTimeout(()=>{
+              if(tag!==run)return
+              root.querySelectorAll('.note-button.now').forEach(el=>el.classList.remove('now'))
+              $('[data-note="'+k+'"]',root)?.classList.add('now')
+              status.textContent=Number.isFinite(n)?note(n)+' · '+Math.round(freq(n))+' Hz':'—'
+            },(elapsed+.04)*1000))
+            elapsed+=ticks*beat
+          }
+          handles.push(setTimeout(()=>{if(tag===run){if(s.loop&&!small&&one===undefined)schedule();else stop()}},(elapsed+.04)*1000))
+        }
+        $('#musicPlay',root)?.setAttribute('aria-pressed','true');schedule()
+      }catch{stop();c.flash(t('当前浏览器无法播放。可在工具中保存 WAV。','Playback unavailable. Save the WAV from the tool.'),true)}
+    }
+    act(root,{play:()=>play('reference'),stop,note:el=>play('one',+el.dataset.note),compare:()=>play('compare')})
+    const previous=c.cleanup
+    c.cleanup=()=>{stop();if(ac&&ac.state!=='closed')ac.close().catch(()=>{});previous?.()}
+    return stop
+  }
+  function bind(s,root){
+    const stop=attachPlayer(s,root)
+    $('#tempo').oninput=ev=>{s.bpm=+ev.target.value;stop();$('#tempoVal').textContent=s.bpm+' BPM';c.save()}
+    for(const [id,k] of Object.entries({transpose:'shift',phrase:'range',loop:'loop',metronome:'click',variant:'mode',relative:'relative'})){
+      $('#'+id).onchange=ev=>{
+        const el=ev.target
+        if(k==='mode'&&el.value==='edit'&&!s.custom)s.custom=sequence(s).actual.join(' ')
+        s[k]=el.type==='checkbox'?el.checked:k==='shift'?+el.value:el.value
+        c.commit(['视唱 · 更新练习','Music · exercise changed'])
+      }
+    }
+    if($('#customNotes'))$('#customNotes').oninput=ev=>{
+      stop();s.custom=ev.target.value;c.save();$('#feedback').innerHTML=feedbackPanel(s)
+      for(const id of ['compare','report'])$('[data-action="'+id+'"]').disabled=!sequence(s).actual
+    }
+    act(root,{
+      tune:el=>{s.song=+el.dataset.song;c.commit()},
+      report:()=>{c.download('Pitch-'+s.song+'.json',JSON.stringify(diagnostics(s),null,2),'application/json');c.commit(['视唱 · 导出报告','Music · exported report'],false)},
+      wav:()=>{c.download('Melody-'+s.song+'-'+s.bpm+'.wav',wav(sequence(s).ref,songs[s.song].beats,s.bpm),'audio/wav');c.commit(['视唱 · 合成示范','Music · rendered melody'],false)}
+    })
+  }
+  return {init,valid,align,render,bind,sequence,diagnostics,score,transport,attachPlayer,decode,wav}
+}
+</script>
+<script type="module">globalThis["TL_main"] = function start(cfg) {
+  const c=globalThis.TL_ui(cfg), {t,l,i,e,$,btn,link,act,flash}=c
+  const home=globalThis.TL_home(c), mods=cfg.products
+  const app=$('#app')
+  for (const meta of mods) {
+    const id=meta.slug
+    try{
+      const module=globalThis['TL_mod_'+id](c,cfg.dataset[id],meta)
+      if(!module.valid(module.init()))throw Error('Invalid module defaults')
+      c.tools[id]=module
+    }catch(err){c.tools[id]=null}
+  }
+  function fresh(){
+    return {schema:'tian.local.v1',mode:cfg.mode,lang:'zh',tools:Object.fromEntries(mods.map(({slug})=>[slug,c.tools[slug]?.init()??{}])),home:home.init()}
+  }
+  c.fresh=fresh
+  function validate(x) {
+    if(!c.exact(x,['schema','mode','lang','home','tools'])||x.schema!=='tian.local.v1'||x.mode!==cfg.mode||!['zh','en'].includes(x.lang)||!c.record(x.tools))throw Error(t('备份版本或环境不符','Incompatible backup version or environment'))
+    home.validate(x.home)
+    for(const [k,v] of Object.entries(x.tools)) {
+      if(!mods.some(m=>m.slug===k)) throw Error(t('未知工具，原状态保留','Unknown tool. Current data retained.'))
+      if(c.tools[k]&&!c.tools[k].valid(v))throw Error(t('工具数据损坏','Invalid tool data')+' · '+k)
+    }
+    for(const {slug} of mods)if(!Object.hasOwn(x.tools,slug))x.tools[slug]=c.tools[slug]?.init()??{}
+    return x
+  }
+  c.validate=validate
+  c.state=fresh()
+  let raw=null, damaged=false,previous=null,conflict=false
+  try {
+    previous=raw=localStorage.getItem(c.key)
+    if(raw!==null)c.state=validate(JSON.parse(raw))
+    localStorage.setItem(c.key+'.test','1');localStorage.removeItem(c.key+'.test')
+  }catch(err){
+    try{ if(raw!==null)validate(JSON.parse(raw));c.blocked=true }catch{damaged=true}
+  }
+  function warnings(){
+    return damaged?t('本地记录损坏，已暂停写入。可下载原始记录，再导入有效备份。','Damaged local data. Writes paused. Save the original and restore a valid backup.'):
+      conflict?t('另一窗口更新了记录，已暂停保存。先导出当前工作，再刷新。','Another window saved changes. Export this work and reload.'):
+      c.blocked?t('浏览器无法保存。当前工作只在内存中，离开前请导出。','Storage unavailable. Export your work before leaving.'):''
+  }
+  function showProblem(){
+    const box=$('#save-alert')
+    if(box){box.hidden=!warnings();$('span',box).textContent=warnings()}
+  }
+  c.save=()=>{
+    if(damaged||conflict||c.blocked)return false
+    try{
+      if(localStorage.getItem(c.key)!==previous){conflict=true;showProblem();return false}
+      const s=JSON.stringify(c.state)
+      if(s!==previous){localStorage.setItem(c.key,s);previous=s}
+      return true
+    }catch{c.blocked=true;showProblem();return false}
+  }
+  c.restore=value=>{
+    c.state=validate(value);damaged=false
+    c.save();render()
+  }
+  c.backup=()=>c.download('Tian-'+cfg.mode+'-'+Date.now()+'.json',JSON.stringify(c.state,null,2),'application/json')
+  window.addEventListener('storage',ev=>{if(ev.key===c.key||ev.key===null){conflict=true;showProblem()}})
+  const brand=()=>`<a class="brand" href="#/">${c.logo}<span>Tian AI Lab</span></a>`
+  const top=()=>`<a href="#content" id="skip" class="skip">${t('跳至内容','Skip to content')}</a>
+    <header><div class="container row between mast">${brand()}
+      <nav class="row topnav" aria-label="${t('主菜单','Main menu')}">
+      ${c.local?link('#/',t('项目库','Library'),'ghost navlink','grid'):''}
+      <details class="product-nav"><summary>${t('工具','Tools')} ${i('down',15)}</summary><div class="pop">
+      ${mods.map(m=>link(m.route,e(l(m.name)),'ghost',m.slug)).join('')}</div></details>
+      ${link('#/about',t('关于','About'),'ghost navlink')}
+      </nav>
+      <div class="row controls">${c.local&&c.meta?btn('backup',t('导出备份','Backup'),'ghost backup','download'):''}
+        ${btn('lang',t('EN','中文'),'language','globe','aria-label="'+t('English','中文')+'"')}
+      </div></div></header>
+    <div class="container warning row" id="save-alert" role="alert" ${warnings()?'':'hidden'}><span>${e(warnings())}</span>
+    ${damaged?btn('raw',t('保留损坏原件','Save damaged file'))+btn('clearBroken',t('留存后重新开始','Save and restart')):''}
+    ${btn('backup',t('导出当前工作','Export current work'))}</div>`
+  function fallback(msg) {
+    return `<section class="panel stack"><h1>${msg}</h1><p>${t('可以返回首页打开其他工具。遇到文件损坏时，请从已校验的压缩包恢复。','Return home to try another tool. Restore a verified copy if a file is damaged.')}</p>${link('#/',t('返回首页','Back home'),'primary','back')}</section>`
+  }
+  c.fail=()=>{if(c.cleanup)try{c.cleanup()}catch{}c.cleanup=null;$('#content').innerHTML=fallback(t('这个模块暂时不可用','This module is unavailable'))}
+  function goTool(meta) {
+    const {slug}=meta
+    const mod=c.tools[slug]
+    if(!mod)return fallback(t('模块加载失败','Module failed to load'))
+    const s=c.state.tools[slug]
+    return `<div class="tool-heading"><div>
+      ${link('#/',c.local?t('返回控制台','Back to console'):t('返回官网','Back home'),'ghost back','back')}
+      <div class="row">${c.icon(slug)}<h1>${e(l(meta.name))}</h1></div></div>
+      <div class="row"><span class="sub mono">v${e(meta.version)}</span>${c.badge(c.local?home.level(meta):l(meta.data),'ink')}</div></div>
+      <div class="tool-root ${slug}" id="workspace">${mod.render(s)}</div>`
+  }
+  let last=''
+  function render(focus=false){
+    const saved=document.activeElement?.id
+    const where=location.hash||'#/'
+    const meta=mods.find(x=>x.route===where)
+    if(c.cleanup)try{c.cleanup()}catch{}
+    c.cleanup=null;c.meta=meta
+    if($('#modal').open)$('#modal').close()
+    document.documentElement.lang=t('zh-Hans','en')
+    document.title=(meta?l(meta.name):home.title())+' · Tian AI Lab'
+    app.innerHTML=top()+`<main id="content" tabindex="-1" class="container"></main>
+      <footer class="container between row"><span class="mono">TIAN AI LAB　/　V${cfg.version}</span><span class="row">${i('lock',15)}${c.local?t('仅限本地 · 未接入身份验证','Local only · No authentication'):t('离线演示 · 仅含样例','Offline demo · Sample data')}</span></footer>`
+    const body=$('#content')
+    const changed=last!==where
+    if(changed)$('#live').hidden=true
+    last=where
+    try{
+      if(meta&&changed&&c.tools[meta.slug])home.opened?.(meta)
+      body.innerHTML=meta?goTool(meta):home.render(where)??fallback(t('没有找到这个入口','Entry not found'))
+      if(meta&&c.tools[meta.slug])c.tools[meta.slug].bind(c.state.tools[meta.slug],$('#workspace'))
+      else if(!meta)home.bind(body,where)
+    }catch(err){console.error('Render failure',err);c.fail()}
+    if(changed||focus===true){window.scrollTo(0,0);body.focus({preventScroll:true})}
+    else if(saved)document.getElementById(saved)?.focus({preventScroll:true})
+  }
+  c.render=render
+  c.commit=(desc='',draw=true)=>{
+    if(desc&&c.meta)home.updated?.(c.meta,desc)
+    c.save();if(draw)render()
+  }
+  act(app,{
+    lang:()=>{c.state.lang=t('en','zh');c.save();render()},
+    backup:c.backup,
+    raw:()=>c.download('Tian-recovery-original.txt',raw),
+    clearBroken:()=>{c.download('Tian-recovery-original.txt',raw);damaged=false;c.save();render()}
+  })
+  document.addEventListener('click',ev=>{if(!ev.target.closest('.product-nav'))$('.product-nav')?.removeAttribute('open')})
+  window.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('.product-nav')?.removeAttribute('open')})
+  window.addEventListener('hashchange',()=>render(true))
+  window.addEventListener('pagehide',()=>c.cleanup?.())
+  render(true)
+}
+</script>
+<script type="module">globalThis.TL_main({"mode":"site","version":"1.0.0","products":[{"slug":"phone","route":"#/tools/phone","name":["电话事务演练","Phone rehearsal"],"version":"1.0.0","summary":["用虚构案件练习英语开场，判断何时转交本人。","Practice an opening line and decide when to hand off."],"data":["虚构对话","Fictional dialogue"],"limit":["仅文字模拟，不拨号，不办理业务。","Text only. No calls or transactions."]},{"slug":"sports","route":"#/tools/sports","name":["大学橄榄球回放","College football replay"],"version":"1.0.0","summary":["先比较赛前估计，再揭晓比分，看看哪个基准误差更小。","Compare pregame estimates, then reveal the score and measure the error."],"data":["虚构球队与赛季","Fictional teams and seasons"],"limit":["仅供回放练习，无实时预测或投注。","Replay only. No live forecasts or wagering."]},{"slug":"access","route":"#/tools/access","name":["市场准入证据与决策","Market access evidence"],"version":"1.0.0","summary":["调整两组汇总数，分清观察增量与组间差分。","Change two groups of counts to separate observed change from the net difference."],"data":["虚构条款与汇总数","Fictional rules and counts"],"limit":["不能用于个人保障或因果判定。","No individual coverage or causal decisions."]},{"slug":"voice","route":"#/tools/voice","name":["口述派工校对","Instruction review"],"version":"1.0.0","summary":["给一段中英混合指令标出改口和限制，逐条确认。","Spot corrections and constraints in mixed-language text, then confirm each item."],"data":["虚构口述文本","Fictional transcript"],"limit":["规则解析可能有误，只生成草稿。","Rule-based drafts require review. Nothing is sent."]},{"slug":"music","route":"#/tools/music","name":["离线视唱练习","Sight-singing studio"],"version":"1.0.0","summary":["点击音符、循环短句，在两段合成旋律间找出音高差。","Play individual notes and loop a phrase to find a pitch difference."],"data":["原创旋律与合成音符","Original synthesized melodies"],"limit":["比较音符序列，不采集声音。","Compares note sequences. No audio capture."]}],"sources":{},"dataset":{"phone":{"refund":[{"id":"review","label":"受理进度","ask":"Is my return request in the review queue?","options":[["opened","y","It is in the review queue.","申请已进入审核"],["mail","c","We have an email, but no case yet.","仅收到邮件"]]},{"id":"approval","label":"审批结果","ask":"Is there a decision on the return?","options":[["refundYes","y","The return is approved.","申请已批准"],["hold","c","A decision is still pending.","审批中"],["refundNo","n","We declined the return.","申请遭拒"]]},{"id":"posting","label":"原路核对","ask":"Does your ledger show a completed credit to the payment source?","options":[["refundPosted","y","A credit entry has cleared on the original method.","虚构账本显示已入账"],["later","c","We expect a credit next week.","只有预计时间"]]}],"rental":[{"id":"route","label":"目的地","ask":"Does the shuttle serve Pine Lodge?","options":[["covered","y","Pine Lodge is on this route.","目的地在路线内"],["outside","n","This route ends before Pine Lodge.","超出路线"]]},{"id":"availability","label":"时段","ask":"Is there space on the ten o’clock shuttle?","options":[["space","y","One place is available at ten.","十点有一个位置"],["maybe","c","Space is subject to change.","座位待核"]]},{"id":"fee","label":"费用","ask":"Is the fare included in a one-way rental?","options":[["included","y","This rental includes that fare.","车费已包含"],["paid","n","It requires a separate ticket.","需另购车票"]]},{"id":"record","label":"记录","ask":"Can you see a seat on the existing file?","options":[["onList","y","The file shows one seat at ten.","记录中有一个座位"],["notSet","n","The file has no seat listed.","未见座位记录"]]}]},"sports":{"teams":{"b":"Blue Harbor Owls","l":"Lakeview Pines","f":"Frost Hill Foxes","r":"Red Peak Comets"},"pre":[["D100",2030,1,"2030-08-29","2030-09-02",false,["b",1570,0,0,null,null,[],[]],["l",1520,0,0,null,null,[],[]],0.604912902,0.610402422,0.571463117,0.55],["D101",2030,1,"2030-08-29","2030-09-02",false,["f",1470,0,0,null,null,[],[]],["r",1490,0,0,null,null,[],[]],0.515824985,0.50431724,0.471249436,0.55],["D102",2030,2,"2030-09-05","2030-09-09",false,["l",1520,1,0,null,null,[],["D100"]],["f",1470,1,0,null,null,[],["D101"]],0.624001759,0.596629173,0.571463117,0.55],["D103",2030,2,"2030-09-05","2030-09-09",false,["r",1490,1,0,null,null,[],["D101"]],["b",1570,1,0,null,null,[],["D100"]],0.42010024,0.40475696,0.38686318,0.55],["D104",2030,3,"2030-09-12","2030-09-16",false,["b",1570,2,1,null,null,[],["D100","D103"]],["f",1470,2,1,null,null,[],["D101","D102"]],0.680070676,0.672509643,0.640065,0.55],["D105",2030,3,"2030-09-12","2030-09-16",false,["l",1520,2,1,null,null,[],["D100","D102"]],["r",1490,2,1,null,null,[],["D101","D103"]],0.596629173,0.571463117,0.543066492,0.55],["D106",2030,4,"2030-09-19","2030-09-23",false,["l",1520,3,2,null,null,[],["D100","D102","D105"]],["b",1570,3,2,null,null,[],["D100","D103","D104"]],0.462652683,0.449800647,0.428536883,0.55],["D107",2030,4,"2030-09-19","2030-09-23",false,["r",1490,3,2,null,null,[],["D101","D103","D105"]],["f",1470,3,2,null,null,[],["D101","D102","D104"]],0.572872251,0.567228844,0.528750564,0.55],["D108",2030,5,"2030-09-26","2030-09-30",false,["f",1470,4,3,null,null,[],["D102","D104","D107"]],["l",1520,4,3,null,null,[],["D102","D105","D106"]],0.482737476,0.459791772,0.428536883,0.55],["D109",2030,5,"2030-09-26","2030-09-30",false,["b",1570,4,3,null,null,[],["D103","D104","D106"]],["r",1490,4,3,null,null,[],["D103","D105","D107"]],0.64535245,0.6360769,0.61313682,0.55],["D110",2030,6,"2030-10-03","2030-10-07",false,["f",1470,5,4,null,null,[],["D104","D107","D108"]],["b",1570,5,4,null,null,[],["D104","D106","D109"]],0.401986234,0.375998241,0.359935,0.55],["D111",2030,6,"2030-10-03","2030-10-07",false,["r",1490,5,4,null,null,[],["D105","D107","D109"]],["l",1520,5,4,null,null,[],["D105","D106","D108"]],0.511510891,0.491366164,0.456933508,0.55],["D112",2031,1,"2031-08-29","2031-09-02",false,["b",1548,0,0,null,null,[],[]],["l",1520,0,0,null,null,[],[]],0.574280204,0.57989976,0.540208228,0.55],["D113",2031,1,"2031-08-29","2031-09-02",false,["f",1492,0,0,null,null,[],[]],["r",1534,0,0,null,null,[],[]],0.484175015,0.472684027,0.439849855,0.55],["D114",2031,2,"2031-09-05","2031-09-09",false,["l",1520,1,0,null,null,[],["D112"]],["f",1492,1,0,null,null,[],["D113"]],0.593855385,0.565815203,0.540208228,0.55],["D115",2031,2,"2031-09-05","2031-09-09",false,["r",1534,1,0,null,null,[],["D113"]],["b",1548,1,0,null,null,[],["D112"]],0.514387184,0.498560888,0.479863278,0.55],["D116",2031,3,"2031-09-12","2031-09-16",false,["b",1548,2,1,null,null,[],["D112","D115"]],["f",1492,2,1,null,null,[],["D113","D114"]],0.622650196,0.614501361,0.57989976,0.55],["D117",2031,3,"2031-09-12","2031-09-16",false,["l",1520,2,1,null,null,[],["D112","D114"]],["r",1534,2,1,null,null,[],["D113","D115"]],0.534483945,0.508633836,0.479863278,0.55],["D118",2031,4,"2031-09-19","2031-09-23",false,["l",1520,3,2,null,null,[],["D112","D114","D117"]],["b",1548,3,2,null,null,[],["D112","D115","D116"]],0.494243792,0.481300222,0.459791772,0.55],["D119",2031,4,"2031-09-19","2031-09-23",false,["r",1534,3,2,null,null,[],["D113","D115","D117"]],["f",1492,3,2,null,null,[],["D113","D114","D116"]],0.603536319,0.598013766,0.560150145,0.55],["D120",2031,5,"2031-09-26","2031-09-30",false,["f",1492,4,3,null,null,[],["D114","D116","D119"]],["l",1520,4,3,null,null,[],["D114","D117","D118"]],0.514387184,0.491366164,0.459791772,0.55],["D121",2031,5,"2031-09-26","2031-09-30",false,["b",1548,4,3,null,null,[],["D115","D116","D118"]],["r",1534,4,3,null,null,[],["D115","D117","D119"]],0.554469374,0.544494573,0.520136722,0.55],["D122",2031,6,"2031-10-03","2031-10-07",false,["f",1492,5,4,null,null,[],["D116","D119","D120"]],["b",1548,5,4,null,null,[],["D116","D118","D121"]],0.464084073,0.437015272,0.42010024,0.55],["D123",2031,6,"2031-10-03","2031-10-07",false,["r",1534,5,4,null,null,[],["D117","D119","D121"]],["l",1520,5,4,null,null,[],["D117","D118","D120"]],0.574280204,0.554469374,0.520136722,0.55]],"results":{"D100":[[21,null,null],[17,null,null]],"D101":[[10,null,null],[24,null,null]],"D102":[[14,null,null],[20,null,null]],"D103":[[31,null,null],[28,null,null]],"D104":[[24,null,null],[10,null,null]],"D105":[[34,null,null],[31,null,null]],"D106":[[7,null,null],[21,null,null]],"D107":[[28,null,null],[26,null,null]],"D108":[[23,null,null],[17,null,null]],"D109":[[17,null,null],[31,null,null]],"D110":[[27,null,null],[24,null,null]],"D111":[[22,null,null],[20,null,null]],"D112":[[24,null,null],[28,null,null]],"D113":[[21,null,null],[14,null,null]],"D114":[[16,null,null],[23,null,null]],"D115":[[24,null,null],[10,null,null]],"D116":[[14,null,null],[27,null,null]],"D117":[[31,null,null],[28,null,null]],"D118":[[24,null,null],[20,null,null]],"D119":[[31,null,null],[13,null,null]],"D120":[[21,null,null],[17,null,null]],"D121":[[18,null,null],[16,null,null]],"D122":[[34,null,null],[23,null,null]],"D123":[[24,null,null],[21,null,null]]}},"access":[{"id":"Blue","request":{"date":"2032-03-01","contract":"DEMO-A","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-01-01","end":"2032-05-31","cap":5,"ref":"Blue · A"},{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-06-01","end":"2032-12-31","cap":3,"ref":"Blue · B"}]},{"id":"Cedar","request":{"date":"2032-03-01","contract":"","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Medical","phase":"initial","start":"2032-01-01","end":"2032-12-31","cap":5,"ref":"Cedar · A"}]},{"id":"Hill","request":{"date":"2032-03-01","contract":"DEMO-A","channel":"Medical","phase":"initial","months":"4"},"rules":[{"contract":"DEMO-A","channel":"Medical","bodyChannel":"Pharmacy","phase":"initial","start":"2032-01-01","end":"2032-12-31","cap":5,"ref":"Hill · A"}]}],"voice":{"zh":"新开61和62，62先别开，74只修第二轮，85继续跑不要重启","en":"Start 61 and 62, hold 62, only fix round 2 for 74, keep 85 running without a restart.","limits":"Open 68, budget $12, by 2031-06-04 15:00 ET. Keep 73 running.","unclear":"开63还是65？接着修那个。"}}});</script>
+</body></html>

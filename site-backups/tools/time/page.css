@@ -1,0 +1,39 @@
+.clocks,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.clock{background:#e9efff;color:#1d3779;padding:20px 24px;border-radius:17px;position:relative;overflow:hidden}
+.clock.bj{background:#e2f5ec;color:#12534c}
+.clock.extra{background:#f3f6fb;color:#384866}
+.clock h2{font-size:1.08rem}
+.clock time{display:block;font-weight:670;font-size:clamp(2rem,4.5vw,3.12rem);font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.45}
+.clock p{font-size:.95rem}
+.clock .symbol{position:absolute;top:18px;right:20px;width:65px;height:65px;opacity:.75}
+.clock button{position:absolute;top:14px;right:14px}
+.add-city{margin-bottom:18px}
+#dst{font-size:.97rem;color:#385172}
+.add-city select{width:auto;flex:auto}
+.add-city>.rail{min-width:min(100%,245px)}
+.kit .bar>.rail:has(#planDate){align-items:flex-end}
+.timeline{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.timeline .slot{display:grid;text-align:center;gap:6px;align-content:center;position:relative;font-size:1rem;border-radius:10px;padding:12px 2px;color:var(--ink);font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+.slot b{font-weight:650}
+.slot span{color:#526580;font-weight:470}
+.slot sup{font-size:.66rem;position:absolute;margin-left:1px;line-height:1.1}
+.timeline .slot.good,.key .green{color:#12604d;background:#ddf6e9;border-color:#c4ebdc}
+.slot.good span{color:#12604d}
+.timeline .slot[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:0}
+.timeline .slot:focus-visible{outline-offset:2px}
+.key,.chosen{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap;color:var(--muted);font-size:.91rem}
+.key .green{padding:3px 9px;border-radius:6px}
+.chosen label{min-width:120px}
+.chosen p{flex:1 1 280px;font-size:1rem}
+#lunar strong,#answers strong{display:block;font-size:1.28rem;margin-bottom:7px}
+#answers>div+div{margin-top:10px}
+#people article{padding-top:12px;border-top:1px solid var(--line)}
+#people p{color:var(--muted)}
+.kit :is(input[type=time],input[type=date]){display:block;min-height:46px;min-width:0;width:100%;line-height:1.4}
+@media(min-width:1300px){.timeline{grid-template-columns:repeat(24,minmax(0,1fr));gap:1px}.timeline .slot{font-size:.91rem;border-radius:7px}.slot sup{margin-left:0}}
+@media(max-width:900px){.choices{grid-template-columns:1fr;gap:12px}.timeline{grid-template-columns:repeat(8,minmax(0,1fr))}.clocks{gap:10px}.clock{padding:16px}.clock .symbol{width:34px;height:34px}}
+@media(max-width:740px){.clock .symbol{width:23px;height:23px;top:13px;right:12px}.clock{padding:12px 10px}.clock h2{font-size:1rem}.clock time{font-size:clamp(1.55rem,6.9vw,2rem)}.clock p{font-size:.84rem}.kit .clock button{position:static;margin-top:8px;padding:7px 10px}.add-city>.rail{width:100%}.timeline{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.timeline .slot{font-size:.91rem}.slot sup{margin-left:0;font-size:.61rem}.kit .tabs button{padding-inline:0}.kit :is(input[type=time],input[type=date]){padding-inline:8px}.kit .group{gap:7px}}
+@media(max-width:360px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}.kit .tabs button{font-size:.9rem}}
+.clock .symbol{text-align:center;font:52px/1.1 system-ui,sans-serif}
+@media(max-width:900px){.clock .symbol{font-size:30px}}
+@media(max-width:740px){.clock .symbol{font-size:21px}}

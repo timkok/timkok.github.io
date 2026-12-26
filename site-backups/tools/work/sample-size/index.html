@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sample size &amp; power calculator · Tian Liao</title><meta name="description" content="Plan two independent groups or estimate the smallest detectable change for fixed group sizes."><link rel="canonical" href="https://tianliao.me/work/sample-size/">
+<meta property="og:title" content="Sample size &amp; power calculator · Tian Liao"><meta property="og:description" content="Plan two independent groups or estimate the smallest detectable change for fixed group sizes."><meta property="og:type" content="website"><meta property="og:url" content="https://tianliao.me/work/sample-size/">
+<link rel="icon" href="/site-backups/tools/logo.svg"><link rel="stylesheet" href="/site-backups/tools/portal.css?v=6"><script src="/site-backups/tools/portal.js?v=6" defer></script><link rel="stylesheet" href="/site-backups/tools/utility.css"><link rel="stylesheet" href="/site-backups/tools/work/sample-size/page.css"><script defer src="/site-backups/tools/utility.js"></script><script defer src="/site-backups/tools/work/sample-size/power.js"></script><script defer src="/site-backups/tools/work/sample-size/page.js"></script></head>
+<body><div class="wrap"><a class="sr skip" href="#main">Skip to content</a><header class="head"><a class="logo" href="/site-backups/"><img width="37" height="37" alt="" src="/site-backups/tools/logo.svg">Tian Liao</a><nav class="nav"><a href="https://tianliao.me/work/" class="mode" aria-current="page">Work</a><a href="https://tianliao.me/family/" class="mode" >Family</a><a href="https://tianliao.me/work/projects/" class="archive" >Projects</a><a class="locklink" aria-label="Password area" href="https://tianliao.me/members/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg><span>Members</span></a><a class="share" href="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M8 11l7-5m-7 8 7 4"/></svg>Share</a></nav></header><main class="content" id="main"><div class="kit"><nav class="trail"><a href="https://tianliao.me/work/">Work &amp; Research</a><span>›</span><a href="https://tianliao.me/work/projects/">Projects</a></nav><div class="kit-title"><h1>Sample size &amp; power calculator</h1><p class="local">All calculations run in your browser. Inputs stay on this device.</p></div><div class="tabs" role="tablist" aria-label="Comparison">
+  <button role="tab" id="propTab" aria-selected="true" aria-controls="prop">Two proportions</button>
+  <button role="tab" id="meanTab" aria-selected="false" aria-controls="means" tabindex="-1">Two means</button>
+</div>
+<div class="design">
+  <section class="panel stack" aria-label="Design inputs">
+    <div class="choice" aria-label="Solve for">
+      <button aria-pressed="true" id="size">Sample size</button>
+      <button aria-pressed="false" id="mde">Detectable effect</button>
+    </div>
+    <div class="stack" id="prop" role="tabpanel" aria-labelledby="propTab">
+      <div class="group"><label>Baseline A (%)<input type="number" id="base" step="any" min="0" max="100" value="20"></label>
+        <label>Direction<select id="direction"><option value="1">Increase</option><option value="-1">Decrease</option></select></label></div>
+      <div class="stack" id="difference">
+        <label>Effect units<select id="scale"><option value="abs">Absolute · percentage points</option><option value="rel">Relative · % of baseline</option></select></label>
+        <label>Minimum detectable effect <span id="unit">(pp)</span><input type="number" id="delta" min="0" step="any" value="5"></label>
+      </div>
+    </div>
+    <div class="stack" id="means" role="tabpanel" aria-labelledby="meanTab" hidden>
+      <label>Common standard deviation<input type="number" min="0" step="any" id="sd" value="10"></label>
+      <label id="diffLabel">Absolute mean difference<input type="number" min="0" step="any" id="diff" value="5"></label>
+    </div>
+    <div class="group" id="fixed" hidden>
+      <label>Group A size<input type="number" step="1" min="2" id="nA" value="500"></label>
+      <label>Group B size<input type="number" step="1" min="2" id="nB" value="500"></label>
+    </div>
+    <div class="group">
+      <label>Significance (α)<input type="number" id="alpha" step="any" min="0" max="1" value="0.05"></label>
+      <label>Power (%)<input type="number" step="any" id="power" min="0" max="100" value="80"></label>
+    </div>
+    <div class="group">
+      <label id="ratioLabel">Ratio B / A<input type="number" step="any" min="0" id="ratio" value="1"></label>
+      <label>Test<select id="tails"><option value="2">Two-sided</option><option value="1">One-sided</option></select></label>
+    </div>
+    <div class="bar"><button id="reset">Reset</button><p class="hint">Updates as you type</p></div>
+  </section>
+  <section class="stack" aria-label="Results">
+    <div id="results" role="status"></div>
+    <div class="panel stack" id="chartBox">
+      <h2>Sample size by detectable effect</h2>
+      <p class="hint">Total across both groups, with the same allocation, α and power.</p>
+      <div id="chart"></div>
+      <div class="point" id="point"></div>
+    </div>
+  </section>
+</div>
+<section class="sources">
+  <details open><summary>Formulas and assumptions</summary>
+    <p>Plan two independent groups with a fixed allocation r = n<sub>B</sub> / n<sub>A</sub>. For proportions, use the arcsine normal approximation with Cohen’s h = 2 |asin(√p<sub>B</sub>) − asin(√p<sub>A</sub>)|. For means, use a normal test with a known common standard deviation σ and d = |μ<sub>B</sub> − μ<sub>A</sub>| / σ.</p>
+    <p>Let E be h or d and λ = E / √(1/n<sub>A</sub> + 1/n<sub>B</sub>). For a two-sided test, z = Φ⁻¹(1 − α/2) and power = Φ(λ − z) + Φ(−λ − z). For a one-sided test, z = Φ⁻¹(1 − α) and power = Φ(λ − z). Φ is the standard normal cumulative distribution function. Specify the direction in advance.</p>
+    <p>Solve for λ numerically. Then n<sub>A</sub> = (1 + 1/r)(λ/E)² and n<sub>B</sub> = rn<sub>A</sub>. Round each unrounded size up independently, with at least two observations per group. For fixed sizes, solve E = λ√(1/n<sub>A</sub> + 1/n<sub>B</sub>) and invert the effect transformation. One percentage point (pp) is an absolute change of 0.01. Relative change divides the absolute change by the baseline.</p>
+    <p>These estimates assume independent observations and a single planned test. Small samples, rare events or uncertain variance may require a different method. No adjustments are made for attrition, clustering or multiple testing.</p>
+    <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.power.NormalIndPower.solve_power.html">statsmodels · normal power</a>
+    <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_effectsize.html">Proportion effect size</a>
+  </details>
+</section>
+<aside class="disclosure">These are my personal views, based only on public information. They do not represent my employer. Examples use illustrative data.</aside></div><section id="share" class="sharebar"><div><div><h2>Share this page</h2><p>https://tianliao.me/work/sample-size/</p></div></div>
+ <div><button type="button" class="copy" hidden data-address="https://tianliao.me/work/sample-size/">Copy link</button></div></section><p class="tip tool-safety">Last checked 2026-12-13 · Avoid processing files with personal information on public computers.</p></main><footer class="foot"><a href="/site-backups/">Tian Liao</a><span><a href="https://tianliao.me/work/">Work &amp; Research</a><a href="https://tianliao.me/work/projects/">Projects</a><a href="/site-backups/">Home</a></span></footer></div></body></html>
